@@ -1,0 +1,115 @@
+metric_configs:
+#####################################################################
+# Metric (1, 100, 1)
+#
+# DEPRECATED: Please use Metric (1, 100, 2) instead.
+#
+# Name:  Rare event occurrences.
+# Description: Occurrences of several events that are expected to occur
+#              rarely if ever.
+# Parts: This metric has one part named "Event name"
+# Notes: At least initially, we plan to use Basic RAPPOR with no privacy to
+#        collect this metric. Each category will be one of the rare events.
+######################################################################
+- id: 1
+  name: "Deprecated: Rare event occurrences"
+  description: "Occurrences of several events that are expected to occur rarely if ever."
+  time_zone_policy: UTC
+  parts:
+    "Event name":
+      description: "Which rare event occurred?"
+
+#####################################################################
+# Metric (1, 100, 2)
+# Name:  Rare event occurrences.
+# Description: Occurrences of several events that are expected to occur
+#              rarely if ever.
+# Parts: This metric has one part named "event-index"
+# Notes: At least initially, we plan to use Basic RAPPOR with no privacy to
+#        collect this metric. The events are specified by a zero-based index.
+#        The meaning of each index is not specified here. See the definition
+#        of report config (1, 100, 2).
+######################################################################
+- id: 2
+  name: "Rare event occurrences"
+  description: "Occurrences of several events that are expected to occur rarely if ever."
+  time_zone_policy: UTC
+  parts:
+    event-index:
+      description: "The index of the rare event that occurred."
+      data_type: INDEX
+
+encoding_configs:
+#####################################################################
+# EncodingConfig (1, 100, 1)
+#
+# DEPRECATED: Please use EncodingConfig 2 instead.
+#
+# Name:  Basic RAPPOR for Rare Event Occurrences
+# Description: A Configuration of Basic RAPPOR with no privacy, with string
+#              category names, and with one category for each rare event.
+######################################################################
+- id: 1
+  basic_rappor:
+    prob_0_becomes_1: 0.0
+    prob_1_stays_1: 1.0
+    string_categories:
+      category:
+      - "Ledger-startup"
+      - "Commits-received-out-of-order"
+      - "Commits-merged"
+      - "Merged-commits-merged"
+      - "Commits-received-out-of-order-not-recovered"
+
+#####################################################################
+# EncodingConfig(1, 100, 2)
+# Name:  Basic RAPPOR for Rare Event Occurrences
+# Description: A Configuration of Basic RAPPOR with no privacy, with 128
+#              indexed categories.
+######################################################################
+- id: 2
+  basic_rappor:
+    prob_0_becomes_1: 0.0
+    prob_1_stays_1: 1.0
+    indexed_categories:
+      num_categories: 128
+
+report_configs:
+#####################################################################
+# Report Config (1, 100, 1)
+#
+# DEPRECATED: Please use Report Config (1, 100, 2) instead.
+#
+# Name:  Daily rare event counts
+# Description: A daily report of the daily counts of rare events.
+######################################################################
+- id: 1
+  name: "Deprecated: Fuchsia Ledger Daily Rare Event Counts"
+  description: "A daily report of the daily counts of rare events."
+  metric_id: 1
+  variable:
+    - metric_part: "Event name"
+  aggregation_epoch_type: DAY
+  report_delay_days: 1
+
+#####################################################################
+# Report Config (1, 100, 2)
+# Name:  Daily rare event counts
+# Description: A daily report of the daily counts of rare events.
+######################################################################
+- id: 2
+  name: "Fuchsia Ledger Daily Rare Event Counts"
+  description: "A daily report of the daily counts of rare events."
+  metric_id: 2
+  variable:
+    - metric_part: "event-index"
+      index_labels:
+        labels:
+          0: "ledger startup"
+          1: "commits received out-of-order"
+          2: "commits merged"
+          3: "merged-commits merged"
+          4: "commits received out-of-order: not-recovered"
+          5: "ledger leveldb state corrupted"
+  aggregation_epoch_type: DAY
+  report_delay_days: 1

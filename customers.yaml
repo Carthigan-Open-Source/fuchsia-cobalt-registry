@@ -1,0 +1,6 @@
+- customer_name: fuchsia
+  customer_id: 1
+  projects:
+    - name: ledger
+      id: 100
+      contact: qsr@google.com
