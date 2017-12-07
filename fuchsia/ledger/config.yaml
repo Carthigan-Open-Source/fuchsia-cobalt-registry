@@ -89,8 +89,6 @@ report_configs:
   metric_id: 1
   variable:
     - metric_part: "Event name"
-  aggregation_epoch_type: DAY
-  report_delay_days: 1
 
 #####################################################################
 # Report Config (1, 100, 2)
@@ -111,5 +109,3 @@ report_configs:
           3: "merged-commits merged"
           4: "commits received out-of-order: not-recovered"
           5: "ledger leveldb state corrupted"
-  aggregation_epoch_type: DAY
-  report_delay_days: 1
