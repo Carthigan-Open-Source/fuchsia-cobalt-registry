@@ -1,0 +1,172 @@
+metric_configs:
+#####################################################################
+# Metric (1, 2, 1)
+# Name:  Daily rare event counts
+# Description: Daily counts of several events that are expected to occur
+#              rarely if ever.
+# Parts: This metric has one part name "Event name"
+# Notes: At least initially, we plan to use Basic RAPPOR with no privacy to
+#        collect this metric. Each category will be one of the rare events.
+######################################################################
+- id: 1
+  name: "Daily rare event counts"
+  description: "Daily counts of several events that are expected to occur rarely if ever."
+  time_zone_policy: UTC
+  parts:
+    "Event name":
+      description: "Which rare event occurred?"
+
+#####################################################################
+# Metric (1, 2, 2)
+# Name:  Module views
+# Description: Tracks each incidence of viewing a module by its URL.
+# Parts: This metric has one part named "url"
+# Notes: At least initially, we plan to use Forculus with threshold set
+#        to 2 to collect this. (Forculus doesn't support threshold=1.)
+######################################################################
+- id: 2
+  name: "Module views"
+  description: "Tracks each incidence of viewing a module by its URL."
+  time_zone_policy: UTC
+  parts:
+    "url":
+      description: "The URL of the module being launched."
+
+#####################################################################
+# Metric (1, 2, 3)
+# Name:  Rare event occurrences using indexes.
+# Description: Occurrences of several events that are expected to occur
+#              rarely if ever.
+# Parts: This metric has one part named "event-index"
+# Notes: At least initially, we plan to use Basic RAPPOR with no privacy to
+#        collect this metric. Each category will be one of the rare events.
+######################################################################
+- id: 3
+  name: "Rare event occurrences"
+  description: "Occurrences of several events that are expected to occur rarely if ever."
+  time_zone_policy: UTC
+  parts:
+    "event-index":
+      description: "The index of the rare event that occurred."
+      data_type: INDEX
+
+encoding_configs:
+#####################################################################
+# EncodingConfig(1, 2, 1)
+# Name:  Basic RAPPOR for Daily Rare Event Counts
+# Description: A Configuration of Basic RAPPOR with no privacy, with string
+#              category names, and with one category for each rare event.
+######################################################################
+- id: 1
+  basic_rappor:
+    prob_0_becomes_1: 0.0
+    prob_1_stays_1: 1.0
+    string_categories:
+      category:
+      - "Ledger-startup"
+      - "Commits-received-out-of-order"
+      - "Commits-merged"
+      - "Merged-commits-merged"
+
+#####################################################################
+# EncodingConfig(1, 2, 2)
+# Name:  Forculus with minimal privacy
+# Description:  We are using Forculus to collect arbitrary strings. We don't
+#               need privacy at this time so we use a threshold of 2 and
+#               an aggregation epoch of a month. This means that a string
+#               will be decoded as long as it as sent by at least two differnt
+#               devices in any given calendar month. At the time of this writing
+#               we have not yet implemented persistent device identity so
+#               every re-start of the Cobalt Client process on a Fuchsia
+#               system counts as a new device.
+######################################################################
+- id: 2
+  forculus:
+    threshold: 2
+    epoch_type: MONTH
+
+#####################################################################
+# EncodingConfig(1, 2, 3)
+# Name:  Basic RAPPOR for Rare Event Occurrences
+# Description: A Configuration of Basic RAPPOR with no privacy, with 128
+#              indexed categories.
+######################################################################
+- id: 3
+  basic_rappor:
+    prob_0_becomes_1: 0.0
+    prob_1_stays_1: 1.0
+    indexed_categories:
+      num_categories: 128
+
+report_configs:
+#####################################################################
+# Report Config (1, 2, 1)
+# Name:  Daily rare event counts
+# Description: A Daily report of Rare Events metric.
+# Parts: This metric has one part name "Event name"
+# Notes: At least initially, we plan to use Basic RAPPOR with no privacy to
+#        collect this metric. Each category will be one of the rare events.
+######################################################################
+- id: 1
+  name: "Fuchsia Ledger Daily Rare Events"
+  description: "A daily report of events that are expected to happen rarely."
+  metric_id: 1
+  variable:
+  - metric_part: "Event name"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: null
+  - gcs:
+      bucket: "fuchsia-cobalt-reports-p2-test-app"
+
+#####################################################################
+# Report Config (1, 2, 2)
+# Name:  Daily module view counts.
+# Description: A daily report of the daily counts of module views.
+#              Note that because we use Forculus to collect the Observations
+#              for this report, a given URL will not appear in the report
+#              unless it was used by at least two different devices in
+#              the same calendar month. (At this time each reboot of Fuchsia
+#              counts as a different device for this purpose.)
+######################################################################
+- id: 2
+  name: "Fuchsia Module Daily Launch Counts"
+  description: "A daily report of the daily counts of module launches by URL."
+  metric_id: 2
+  variable:
+  - metric_part: "url"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: null
+  - gcs:
+      bucket: "fuchsia-cobalt-reports-p2-test-app"
+
+#####################################################################
+# Report Config (1, 2, 3)
+# Name:  Daily rare event counts
+# Description: A daily report of the daily counts of rare events.
+######################################################################
+- id: 3
+  name: "Fuchsia Ledger Daily Rare Event Counts"
+  description: "A daily report of the daily counts of rare events."
+  metric_id: 3
+  variable:
+  - metric_part: "event-index"
+    index_labels:
+      labels:
+        0: "ledger startup"
+        1: "commits received out-of-order"
+        2: "commits merged"
+        3: "merged-commits merged"
+        4: "commits received out-of-order: not-recovered"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: null
+  - gcs:
+      bucket: "fuchsia-cobalt-reports-p2-test-app"

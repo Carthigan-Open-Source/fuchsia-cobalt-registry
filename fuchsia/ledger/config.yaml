@@ -109,3 +109,10 @@ report_configs:
           3: "merged-commits merged"
           4: "commits received out-of-order: not-recovered"
           5: "ledger leveldb state corrupted"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: null
+  - gcs:
+      bucket: "fuchsia-cobalt-reports-p100-ledger"

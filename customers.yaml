@@ -1,6 +1,21 @@
 - customer_name: fuchsia
   customer_id: 1
   projects:
+    - name: e2e_test
+      id: 1
+      contact: cobalt-core@google.com
+    - name: fuchsia_test_app
+      id: 2
+      contact: cobalt-core@google.com
+################################################################################
+#      ***  NOTICE: Above this line are testing-only projects. ***
+#
+#           These project must all use project IDs less than 100.
+#           Projects below must all use project IDs above 100.
+################################################################################
     - name: ledger
       id: 100
       contact: qsr@google.com
+    - name: module_usage_tracking
+      id: 101
+      contact: jwnichols@google.com

@@ -1,0 +1,59 @@
+metric_configs:
+#####################################################################
+# Metric (1, 101, 1)
+# Name:  Module views
+# Description: Tracks each incidence of viewing a module by its URL.
+# Parts: This metric has one part named "url"
+# Notes: At least initially, we plan to use Forculus with threshold set
+#        to 2 to collect this. (Forculus doesn't support threshold=1.)
+######################################################################
+- id: 1
+  name: "Module views"
+  description: "Tracks each incidence of viewing a module by its URL."
+  time_zone_policy: UTC
+  parts:
+    "url":
+      description: "The URL of the module being launched."
+
+encoding_configs:
+#####################################################################
+# EncodingConfig(1, 101, 1)
+# Name:  Forculus with minimal privacy
+# Description:  We are using Forculus to collect arbitrary strings. We don't
+#               need privacy at this time so we use a threshold of 2 and
+#               an aggregation epoch of a month. This means that a string
+#               will be decoded as long as it as sent by at least two differnt
+#               devices in any given calendar month. At the time of this writing
+#               we have not yet implemented persistent device identity so
+#               every re-start of the Cobalt Client process on a Fuchsia
+#               system counts as a new device.
+######################################################################
+- id: 1
+  forculus:
+    threshold: 2
+    epoch_type: MONTH
+
+report_configs:
+#####################################################################
+# Report Config (1, 101, 1)
+# Name:  Daily module launch counts.
+# Description: A daily report of the daily counts of module launches.
+#              Note that because we use Forculus to collect the Observations
+#              for this report, a given URL will not appear in the report
+#              unless it was used by at least two different devices in
+#              the same calendar month. (At this time each reboot of Fuchsia
+#              counts as a different device for this purpose.)
+######################################################################
+- id: 1
+  name: "Fuchsia Module Daily Launch Counts"
+  description: "A daily report of the daily counts of module launches by URL."
+  metric_id: 1
+  variable:
+  - metric_part: "url"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: null
+  - gcs:
+      bucket: "fuchsia-cobalt-reports-p101-mod-usage"
