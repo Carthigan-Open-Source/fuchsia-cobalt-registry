@@ -1,3 +1,6 @@
+# This file contains the registered metric, encoding and report configurations for Cobalt for
+# customer: fuchsia (customer_id = 1)
+# project: fuchsia_test_app (project_id = 2)
 metric_configs:
 #####################################################################
 # Metric (1, 2, 1)
