@@ -110,7 +110,7 @@ encoding_configs:
 
 # Encoding (1, 1, 6) is the No-Op encoding.
 - id: 6
-  no_op_encoding: null
+  no_op_encoding: {}
 
 report_configs:
 #### ReportConfig (1, 1, 1)

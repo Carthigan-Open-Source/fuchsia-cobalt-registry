@@ -57,6 +57,6 @@ report_configs:
     report_finalization_days: 3
     aggregation_epoch_type: DAY
   export_configs:
-  - csv: null
+  - csv: {}
   - gcs:
       bucket: "fuchsia-cobalt-reports-p101-mod-usage"
