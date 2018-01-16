@@ -18,6 +18,25 @@ metric_configs:
     "url":
       description: "The URL of the module being launched."
 
+#####################################################################
+# Metric (1, 101, 2)
+# Name:  Module pairs in story
+# Description: Records pairs of modules (a, b) such that |a| was already part
+#              of a story at the time that |b| was added to that story.
+# Parts: This metric has two parts: one for the existing module and one
+#
+# Notes: We will use the no-op encoding with both parts.
+#######################################################################
+- id: 2
+  name: "Module pairs in story"
+  description: "Records pairs of modules (a, b) such that |a| was already part of a story at the time that |b| was added to that story."
+  time_zone_policy: UTC
+  parts:
+    "existing_module":
+      description: "The URL of a module that was already in the story"
+    "added_module":
+      description: "The URL of the module that was addded to a story"
+
 encoding_configs:
 #####################################################################
 # EncodingConfig(1, 101, 1)
@@ -35,6 +54,14 @@ encoding_configs:
   forculus:
     threshold: 2
     epoch_type: MONTH
+
+#####################################################################
+# EncodingConfig(1, 101, 2)
+# Name:  NoOp encoding
+# Description:  Observations are sent unencoded.
+#####################################################################
+- id: 2
+  no_op_encoding: {}
 
 report_configs:
 #####################################################################

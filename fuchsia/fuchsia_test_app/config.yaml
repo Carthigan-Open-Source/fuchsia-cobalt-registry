@@ -53,6 +53,57 @@ metric_configs:
       description: "The index of the rare event that occurred."
       data_type: INDEX
 
+#####################################################################
+# Metric (1, 2, 4)
+# Name:  Module pairs in story
+# Description: Records pairs of modules (a, b) such that |a| was already part
+#              of a story at the time that |b| was added to that story.
+# Parts: This metric has two parts: one for the existing module and one
+#
+# Notes: We will use the no-op encoding with both parts.
+######################################################################
+- id: 4
+  name: "Module pairs in story"
+  description: "Records pairs of modules (a, b) such that |a| was already part of a story at the time that |b| was added to that story."
+  time_zone_policy: UTC
+  parts:
+    "existing_module":
+      description: "The URL of a module that was already in the story"
+    "added_module":
+      description: "The URL of the module that was addded to a story"
+
+#####################################################################
+# Metric (1, 2, 5)
+# Name:  Num_stars_in_sky
+# Description: Records the number of stars in the sky each time we count.
+# Parts: This metric has one part.
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 5
+  name: "Num_stars_in_sky"
+  description: "Records the number of stars in the sky each time we count."
+  time_zone_policy: UTC
+  parts:
+    "num_stars":
+      description: "The number of stars."
+      data_type: INT
+
+#####################################################################
+# Metric (1, 2, 6)
+# Name:  Average frob read time
+# Description: Records the average time in seconds of all frob reads in the last hour.
+# Parts: This metric has one part.
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 6
+  name: "Average frob read time"
+  description: "Records the average time in seconds of all frob reads in the last hour."
+  time_zone_policy: UTC
+  parts:
+    "avg_time_s":
+      description: "Average time in seconds."
+      data_type: DOUBLE
+
 encoding_configs:
 #####################################################################
 # EncodingConfig(1, 2, 1)
@@ -173,3 +224,11 @@ report_configs:
   - csv: {}
   - gcs:
       bucket: "fuchsia-cobalt-reports-p2-test-app"
+
+#####################################################################
+# EncodingConfig(1, 2, 4)
+# Name:  NoOp encoding
+# Description:  Observations are sent unencoded.
+######################################################################
+- id: 4
+  no_op_encoding: {}
