@@ -152,6 +152,14 @@ encoding_configs:
     indexed_categories:
       num_categories: 128
 
+#####################################################################
+# EncodingConfig(1, 2, 4)
+# Name:  NoOp encoding
+# Description:  Observations are sent unencoded.
+######################################################################
+- id: 4
+  no_op_encoding: {}
+
 report_configs:
 #####################################################################
 # Report Config (1, 2, 1)
@@ -224,11 +232,3 @@ report_configs:
   - csv: {}
   - gcs:
       bucket: "fuchsia-cobalt-reports-p2-test-app"
-
-#####################################################################
-# EncodingConfig(1, 2, 4)
-# Name:  NoOp encoding
-# Description:  Observations are sent unencoded.
-######################################################################
-- id: 4
-  no_op_encoding: {}
