@@ -9,9 +9,6 @@
 metric_configs:
 #####################################################################
 # Metric (1, 101, 1)
-# Name:  Module views
-# Description: Tracks each incidence of viewing a module by its URL.
-# Parts: This metric has one part named "url"
 # Notes: At least initially, we plan to use Forculus with threshold set
 #        to 2 to collect this. (Forculus doesn't support threshold=1.)
 ######################################################################
@@ -25,11 +22,6 @@ metric_configs:
 
 #####################################################################
 # Metric (1, 101, 2)
-# Name:  Module pairs in story
-# Description: Records pairs of modules (a, b) such that |a| was already part
-#              of a story at the time that |b| was added to that story.
-# Parts: This metric has two parts: one for the existing module and one
-#
 # Notes: We will use the no-op encoding with both parts.
 #######################################################################
 - id: 2
@@ -44,9 +36,6 @@ metric_configs:
 
 #####################################################################
 # Metric (1, 101, 3)
-# Name:  Modular events
-# Description: Occurences of several events: device runner booted, user runner
-#              booted, etc.
 # Notes: We'll use no-op encoding for this metric. The meaning of each index is
 #        not specified here. See the definition of report config (1, 101, 2).
 #######################################################################
@@ -58,6 +47,34 @@ metric_configs:
     "event_index":
       description: "The index of the event that occurred."
       data_type: INDEX
+
+######################################################################
+# Metric (1, 101, 4)
+# Notes: We will use the no-op encoding with both parts.
+######################################################################
+- id: 4
+  name: "Module launch time"
+  description: "Records launch time in microseconds of every module"
+  time_zone_policy: UTC
+  parts:
+    "module_url":
+      description: "The URL of the module"
+    "launch_time_micros":
+      description: "Launch time in microseconds"
+      data_type: INT
+
+#####################################################################
+# Metric (1, 101, 5)
+# Notes: We will use the no-op encoding with both parts.
+######################################################################
+- id: 5
+  name: "Story launch time"
+  description: "Records launch time in microseconds of every story"
+  time_zone_policy: UTC
+  parts:
+    "launch_time_micros":
+      description: "Launch time in microseconds"
+      data_type: INT
 
 #####################################################################
 # Encodings
