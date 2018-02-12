@@ -1,6 +1,6 @@
 # This file contains the registered metric, encoding and report configurations for Cobalt for
 # customer: fuchsia (customer_id = 1)
-# project: module_config_usage (project_id = 101)
+# project: module_usage_tracking (project_id = 101)
 
 #####################################################################
 # Metrics
@@ -47,10 +47,8 @@ metric_configs:
 # Name:  Modular events
 # Description: Occurences of several events: device runner booted, user runner
 #              booted, etc.
-# Notes: At least initially, we plan to use Basic RAPPOR with no privacy to
-#        collect this metric. The events are specified by a zero-based index.
-#        The meaning of each index is not specified here. See the definition
-#        of report config (1, 101, 3).
+# Notes: We'll use no-op encoding for this metric. The meaning of each index is
+#        not specified here. See the definition of report config (1, 101, 2).
 #######################################################################
 - id: 3
   name: "Modular events"
@@ -92,19 +90,6 @@ encoding_configs:
   no_op_encoding: {}
 
 #####################################################################
-# EncodingConfig(1, 100, 3)
-# Name:  Basic RAPPOR for Rare Event Occurrences
-# Description: A Configuration of Basic RAPPOR with no privacy, with 128
-#              indexed categories.
-######################################################################
-- id: 3
-  basic_rappor:
-    prob_0_becomes_1: 0.0
-    prob_1_stays_1: 1.0
-    indexed_categories:
-      num_categories: 128
-
-#####################################################################
 # Reports
 ######################################################################
 
@@ -144,6 +129,27 @@ report_configs:
   variable:
   - metric_part: "existing_module"
   - metric_part: "added_module"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-p101-mod-usage"
+
+#####################################################################
+# Report Config (1, 101, 3)
+#####################################################################
+- id: 3
+  name: "Fuchsia Modular Daily Event Counts"
+  description: "A daily report of the daily counts of events."
+  metric_id: 3
+  variable:
+    - metric_part: "event_index"
+      index_labels:
+        labels:
+          0: "booted to device runner"
+          1: "booted to user runner"
   scheduling:
     report_finalization_days: 3
     aggregation_epoch_type: DAY
