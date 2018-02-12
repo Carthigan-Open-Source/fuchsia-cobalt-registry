@@ -1,6 +1,11 @@
 # This file contains the registered metric, encoding and report configurations for Cobalt for
 # customer: fuchsia (customer_id = 1)
 # project: module_config_usage (project_id = 101)
+
+#####################################################################
+# Metrics
+######################################################################
+
 metric_configs:
 #####################################################################
 # Metric (1, 101, 1)
@@ -56,6 +61,10 @@ metric_configs:
       description: "The index of the event that occurred."
       data_type: INDEX
 
+#####################################################################
+# Encodings
+######################################################################
+
 encoding_configs:
 #####################################################################
 # EncodingConfig(1, 101, 1)
@@ -95,6 +104,10 @@ encoding_configs:
     indexed_categories:
       num_categories: 128
 
+#####################################################################
+# Reports
+######################################################################
+
 report_configs:
 #####################################################################
 # Report Config (1, 101, 1)
@@ -112,6 +125,25 @@ report_configs:
   metric_id: 1
   variable:
   - metric_part: "url"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-p101-mod-usage"
+
+#####################################################################
+# Report Config (1, 101, 2)
+######################################################################
+- id: 2
+  name: "Fuchsia Module Daily Launch Counts"
+  description: "A daily raw-dump report of metric 2: pairs of modules (a, b) such that |a| was already part of a story at the time that |b| was added to that story."
+  metric_id: 2
+  report_type: RAW_DUMP
+  variable:
+  - metric_part: "existing_module"
+  - metric_part: "added_module"
   scheduling:
     report_finalization_days: 3
     aggregation_epoch_type: DAY
