@@ -96,13 +96,10 @@ encoding_configs:
 report_configs:
 #####################################################################
 # Report Config (1, 101, 1)
-# Name:  Daily module launch counts.
-# Description: A daily report of the daily counts of module launches.
-#              Note that because we use Forculus to collect the Observations
-#              for this report, a given URL will not appear in the report
-#              unless it was used by at least two different devices in
-#              the same calendar month. (At this time each reboot of Fuchsia
-#              counts as a different device for this purpose.)
+# Note:  Because we use Forculus to collect the Observations for this report,
+#        a given URL will not appear in the report unless it was used by at
+#        least two different devices in the same calendar month. (At this time
+#        each reboot of Fuchsia counts as a different device for this purpose.)
 ######################################################################
 - id: 1
   name: "Fuchsia Module Daily Launch Counts"
@@ -122,7 +119,7 @@ report_configs:
 # Report Config (1, 101, 2)
 ######################################################################
 - id: 2
-  name: "Fuchsia Module Daily Launch Counts"
+  name: "Module pairs in story"
   description: "A daily raw-dump report of metric 2: pairs of modules (a, b) such that |a| was already part of a story at the time that |b| was added to that story."
   metric_id: 2
   report_type: RAW_DUMP
