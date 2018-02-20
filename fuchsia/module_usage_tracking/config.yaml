@@ -171,3 +171,40 @@ report_configs:
   - csv: {}
     gcs:
       bucket: "fuchsia-cobalt-reports-p101-mod-usage"
+
+#####################################################################
+# Report Config (1, 101, 4)
+######################################################################
+- id: 4
+  name: "Module launch time latency"
+  description: "A daily raw-dump report of metric 4: launch time latency in microseconds of a module"
+  metric_id: 4
+  report_type: RAW_DUMP
+  variable:
+  - metric_part: "module_url"
+  - metric_part: "launch_time_micros"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-p101-mod-usage"
+
+#####################################################################
+# Report Config (1, 101, 5)
+######################################################################
+- id: 5
+  name: "Story launch time latency"
+  description: "A daily raw-dump report of metric 5: launch time latency in microseconds of a story"
+  metric_id: 5
+  report_type: RAW_DUMP
+  variable:
+  - metric_part: "launch_time_micros"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-p101-mod-usage"
