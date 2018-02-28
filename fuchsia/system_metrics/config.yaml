@@ -2,13 +2,7 @@
 # customer: fuchsia (customer_id = 1)
 # project: system_metrics (project_id = 102)
 
-#####################################################################
-# Metrics
-######################################################################
-
-#####################################################################
 # Metric (1, 102, 1)
-######################################################################
 metric_configs:
 - id: 1
   name: "System Uptime"
@@ -19,24 +13,28 @@ metric_configs:
       description: "How long since the system booted in minutes?"
       data_type: INT
 
-#####################################################################
-# Encodings
-######################################################################
+# Metric (1, 102, 2)
+- id: 2
+  name: "Memory Usage"
+  description: "Log of memory usage statistics every 5 minutes."
+  time_zone_policy: UTC
+  parts:
+    "system_uptime_minutes":
+      description: "How long since the system booted in minutes?"
+      data_type: INT
+    "total_system_memory":
+      description: "How much memory is on the system in bytes?"
+      data_type: INT
+    "free_memory":
+      description: "How much free memory is there in bytes?"
+      data_type: INT
 
-#####################################################################
 # Encoding Config (1, 102, 1)
-######################################################################
 encoding_configs:
 - id: 1
   no_op_encoding: {}
 
-#####################################################################
-# Reports
-######################################################################
-
-#####################################################################
 # Report Config (1, 102, 1)
-######################################################################
 report_configs:
 - id: 1
   name: "Fuchsia Uptime"
