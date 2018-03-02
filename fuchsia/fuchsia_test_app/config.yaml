@@ -104,6 +104,23 @@ metric_configs:
       description: "Average time in seconds."
       data_type: DOUBLE
 
+#####################################################################
+# Metric (1, 2, 5)
+#####################################################################
+- id: 7
+  name: "Spaceship velocity"
+  description: "Velocity of spaceships when they pass through the checkpoint."
+  time_zone_policy: UTC
+  parts:
+    "spaceship_velocity":
+      description: "Velocity in parsec per second in checkpoint frame."
+      data_type: INT
+      int_buckets:
+        linear:
+          floor: 10
+          num_buckets: 20
+          step_size: 5
+
 encoding_configs:
 #####################################################################
 # EncodingConfig(1, 2, 1)
