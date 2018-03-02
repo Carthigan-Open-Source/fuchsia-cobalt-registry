@@ -50,3 +50,21 @@ report_configs:
   - csv: {}
     gcs:
       bucket: "fuchsia-cobalt-reports-default"
+
+# Report Config (1, 102, 2)
+- id: 2
+  name: "Memory Usage"
+  description: "A faily report of how much memory is used by Fuchsia instances."
+  metric_id: 2
+  report_type: RAW_DUMP
+  variable:
+  - metric_part: "system_uptime_minutes"
+  - metric_part: "total_system_memory"
+  - metric_part: "free_memory"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
