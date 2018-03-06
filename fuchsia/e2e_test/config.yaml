@@ -7,6 +7,8 @@ metric_configs:
   name: "Fuchsia Popular URLs"
   description: "This is a fictional metric used for the development of Cobalt."
   time_zone_policy: LOCAL
+  system_profile_field:
+    - "BOARD_NAME"
   parts:
     "url":
       description: "A URL."
