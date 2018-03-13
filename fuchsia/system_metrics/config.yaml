@@ -8,6 +8,8 @@ metric_configs:
   name: "System Uptime"
   description: "The system metrics daemon will log system uptime after 0, 1, 2, 4, 8... minutes."
   time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
   parts:
     "system_uptime_minutes":
       description: "How long since the system booted in minutes?"
@@ -64,6 +66,23 @@ report_configs:
   scheduling:
     report_finalization_days: 3
     aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+- id: 3
+  name: "Fuchsia Uptime (grouped by board name)"
+  description: "A daily report of how long Fuchsia instances have been running. (grouped by board name)"
+  metric_id: 1
+  report_type: HISTOGRAM
+  variable:
+  - metric_part: "system_uptime_minutes"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  system_profile_field:
+    - BOARD_NAME
   export_configs:
   - csv: {}
     gcs:
