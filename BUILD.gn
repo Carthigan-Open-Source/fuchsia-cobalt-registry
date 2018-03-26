@@ -22,6 +22,9 @@ action("cobalt_config") {
   config_parser_target = "//third_party/cobalt/config/config_parser/src:bin($host_toolchain)"
   config_parser_bin = get_label_info(config_parser_target, "root_out_dir") + "/config_parser"
 
+  config_validator_target = "//third_party/cobalt/config/validation:validate($host_toolchain)"
+  config_validator_bin = get_label_info(config_validator_target, "root_out_dir") + "/validate"
+
   config_dir = get_path_info(rebase_path(get_label_info("$target_name", "dir")), "dir")
 
   script = config_parser_bin
@@ -30,7 +33,9 @@ action("cobalt_config") {
     rebase_path(output_file),
     "-config_dir",
     config_dir,
+    "-config_validator_bin",
+    rebase_path(config_validator_bin),
   ]
 
-  deps = [ config_parser_target ]
+  deps = [ config_parser_target, config_validator_target ]
 }
