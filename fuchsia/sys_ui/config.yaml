@@ -1,0 +1,152 @@
+# This file contains the registered metric, encoding and report configurations
+# for Cobalt for
+# customer: fuchsia (customer_id = 1)
+# project: sys_ui (project_id = 103)
+
+#####################################################################
+# Metrics
+######################################################################
+
+metric_configs:
+#####################################################################
+# Metric (1, 103, 1)
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 1
+  name: "Dugonglass time to first frame"
+  description: "Time between the start of Dugonglass' main to the end of its first frame as reported by flutter."
+  time_zone_policy: UTC
+  parts:
+    "elapsed_millis":
+      description: "Elapsed time in milliseconds"
+      data_type: INT
+
+#####################################################################
+# Metric (1, 103, 2)
+# Notes: We will use the no-op encoding.
+#######################################################################
+- id: 2
+  name: "Dugonglass time to ready"
+  description: "Time between the start of Dugonglass' main to start of its User Shell ready callback."
+  time_zone_policy: UTC
+  parts:
+    "elapsed_millis":
+      description: "Elapsed time in milliseconds"
+      data_type: INT
+
+#####################################################################
+# Metric (1, 103, 3)
+# Notes: We will use the no-op encoding.
+#######################################################################
+- id: 3
+  name: "Basic card time to first frame"
+  description: "Time between the start of Basic card's main to the end of its first frame as reported by flutter."
+  time_zone_policy: UTC
+  parts:
+    "elapsed_millis":
+      description: "Elapsed time in milliseconds"
+      data_type: INT
+
+######################################################################
+# Metric (1, 103, 4)
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 4
+  name: "Basic card time to link data"
+  description: "Time between the start of Basic card's main to the time it gets its link data."
+  time_zone_policy: UTC
+  parts:
+    "elapsed_millis":
+      description: "Elapsed time in milliseconds"
+      data_type: INT
+
+
+#####################################################################
+# Encodings
+######################################################################
+
+encoding_configs:
+#####################################################################
+# EncodingConfig(1, 103, 1)
+# Name:  NoOp encoding
+# Description:  Observations are sent unencoded.
+#####################################################################
+- id: 1
+  no_op_encoding: {}
+
+#####################################################################
+# Reports
+######################################################################
+
+report_configs:
+#####################################################################
+# Report Config (1, 103, 1)
+######################################################################
+- id: 1
+  name: "Dugonglass time to first frame"
+  description: "A raw dump of Dugonglass time to first frame"
+  report_type: RAW_DUMP
+  metric_id: 1
+  variable:
+  - metric_part: "elapsed_millis"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 103, 2)
+######################################################################
+- id: 2
+  name: "Dugonglass time to ready"
+  description: "A raw dump of Dugonglass time to ready"
+  report_type: RAW_DUMP
+  metric_id: 2
+  variable:
+  - metric_part: "elapsed_millis"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 103, 3)
+#####################################################################
+- id: 3
+  name: "Basic card time to first frame"
+  description: "A raw dump of Basic card time to first frame"
+  report_type: RAW_DUMP
+  metric_id: 3
+  variable:
+  - metric_part: "elapsed_millis"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 103, 4)
+######################################################################
+- id: 4
+  name: "Basic card time to link data"
+  description: "A raw dump of Basic card time to link data"
+  report_type: RAW_DUMP
+  metric_id: 4
+  variable:
+  - metric_part: "elapsed_millis"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
