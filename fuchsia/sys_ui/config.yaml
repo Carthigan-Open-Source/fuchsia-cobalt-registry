@@ -16,6 +16,8 @@ metric_configs:
   name: "Dugonglass time to first frame"
   description: "Time between the start of Dugonglass' main to the end of its first frame as reported by flutter."
   time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
   parts:
     "elapsed_millis":
       description: "Elapsed time in milliseconds"
@@ -29,6 +31,8 @@ metric_configs:
   name: "Dugonglass time to ready"
   description: "Time between the start of Dugonglass' main to start of its User Shell ready callback."
   time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
   parts:
     "elapsed_millis":
       description: "Elapsed time in milliseconds"
@@ -42,6 +46,8 @@ metric_configs:
   name: "Basic card time to first frame"
   description: "Time between the start of Basic card's main to the end of its first frame as reported by flutter."
   time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
   parts:
     "elapsed_millis":
       description: "Elapsed time in milliseconds"
@@ -55,11 +61,117 @@ metric_configs:
   name: "Basic card time to link data"
   description: "Time between the start of Basic card's main to the time it gets its link data."
   time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
   parts:
     "elapsed_millis":
       description: "Elapsed time in milliseconds"
       data_type: INT
 
+######################################################################
+# Metric (1, 103, 5)
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 5
+  name: "Dugonglass Story fill fps"
+  description: "The fps of the story fill animation on Dugonglass."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+  parts:
+    "fps":
+      description: "Frames per second"
+      data_type: DOUBLE
+
+######################################################################
+# Metric (1, 103, 6)
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 6
+  name: "Dugonglass Story reset fps"
+  description: "The fps of the story reset animation on Dugonglass."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+  parts:
+    "fps":
+      description: "Frames per second"
+      data_type: DOUBLE
+
+######################################################################
+# Metric (1, 103, 7)
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 7
+  name: "Dugonglass Listening dot animation fps"
+  description: "The fps of the listening dot animation on Dugonglass."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+  parts:
+    "fps":
+      description: "Frames per second"
+      data_type: DOUBLE
+
+######################################################################
+# Metric (1, 103, 8)
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 8
+  name: "Dugonglass Ask bar show fps"
+  description: "The fps of the ask bar show animation on Dugonglass."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+  parts:
+    "fps":
+      description: "Frames per second"
+      data_type: DOUBLE
+
+######################################################################
+# Metric (1, 103, 9)
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 9
+  name: "Dugonglass Ask bar hide fps"
+  description: "The fps of the ask bar hide animation on Dugonglass."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+  parts:
+    "fps":
+      description: "Frames per second"
+      data_type: DOUBLE
+
+######################################################################
+# Metric (1, 103, 10)
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 10
+  name: "Dugonglass Quick Settings show fps"
+  description: "The fps of the Quick Settings show animation on Dugonglass."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+  parts:
+    "fps":
+      description: "Frames per second"
+      data_type: DOUBLE
+
+######################################################################
+# Metric (1, 103, 11)
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 11
+  name: "Dugonglass Quick Settings hide fps"
+  description: "The fps of the Quick Settings hide animation on Dugonglass."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+  parts:
+    "fps":
+      description: "Frames per second"
+      data_type: DOUBLE
 
 #####################################################################
 # Encodings
@@ -143,6 +255,146 @@ report_configs:
   metric_id: 4
   variable:
   - metric_part: "elapsed_millis"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 103, 5)
+######################################################################
+- id: 5
+  name: "Dugonglass Story fill fps"
+  description: "A raw dump of Dugonglass Story fill fps"
+  report_type: RAW_DUMP
+  metric_id: 5
+  variable:
+  - metric_part: "fps"
+  system_profile_field:
+    - BOARD_NAME
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 103, 6)
+######################################################################
+- id: 6
+  name: "Dugonglass Story reset fps"
+  description: "A raw dump of Dugonglass Story reset fps"
+  report_type: RAW_DUMP
+  metric_id: 6
+  variable:
+  - metric_part: "fps"
+  system_profile_field:
+    - BOARD_NAME
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 103, 7)
+######################################################################
+- id: 7
+  name: "Dugonglass Listening dot animation fps"
+  description: "A raw dump of Dugonglass Listening dot animation fps"
+  report_type: RAW_DUMP
+  metric_id: 7
+  variable:
+  - metric_part: "fps"
+  system_profile_field:
+    - BOARD_NAME
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 103, 8)
+######################################################################
+- id: 8
+  name: "Dugonglass Ask bar show fps"
+  description: "A raw dump of Dugonglass Ask bar show fps"
+  report_type: RAW_DUMP
+  metric_id: 8
+  variable:
+  - metric_part: "fps"
+  system_profile_field:
+    - BOARD_NAME
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 103, 9)
+######################################################################
+- id: 9
+  name: "Dugonglass Ask bar hide fps"
+  description: "A raw dump of Dugonglass Ask bar hide fps"
+  report_type: RAW_DUMP
+  metric_id: 9
+  variable:
+  - metric_part: "fps"
+  system_profile_field:
+    - BOARD_NAME
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 103, 10)
+######################################################################
+- id: 10
+  name: "Dugonglass Quick Settings show fps"
+  description: "A raw dump of Dugonglass Quick Settings show fps"
+  report_type: RAW_DUMP
+  metric_id: 10
+  variable:
+  - metric_part: "fps"
+  system_profile_field:
+    - BOARD_NAME
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 103, 11)
+######################################################################
+- id: 11
+  name: "Dugonglass Quick Settings hide fps"
+  description: "A raw dump of Dugonglass Quick Settings hide fps"
+  report_type: RAW_DUMP
+  metric_id: 11
+  variable:
+  - metric_part: "fps"
+  system_profile_field:
+    - BOARD_NAME
   scheduling:
     report_finalization_days: 3
     aggregation_epoch_type: DAY
