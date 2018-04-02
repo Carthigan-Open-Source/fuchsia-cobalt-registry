@@ -173,6 +173,21 @@ metric_configs:
       description: "Frames per second"
       data_type: DOUBLE
 
+######################################################################
+# Metric (1, 103, 12)
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 12
+  name: "Photo frame ken burns fps"
+  description: "The fps of the Photo Frame Cover story's ken burns animation."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+  parts:
+    "fps":
+      description: "Frames per second"
+      data_type: DOUBLE
+
 #####################################################################
 # Encodings
 ######################################################################
@@ -391,6 +406,26 @@ report_configs:
   description: "A raw dump of Dugonglass Quick Settings hide fps"
   report_type: RAW_DUMP
   metric_id: 11
+  variable:
+  - metric_part: "fps"
+  system_profile_field:
+    - BOARD_NAME
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 103, 12)
+######################################################################
+- id: 12
+  name: "Photo frame ken burns fps"
+  description: "A raw dump of Photo frame ken burns fps"
+  report_type: RAW_DUMP
+  metric_id: 12
   variable:
   - metric_part: "fps"
   system_profile_field:
