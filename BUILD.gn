@@ -12,7 +12,8 @@ action("cobalt_config") {
     "fuchsia/fuchsia_test_app/config.yaml",
     "fuchsia/ledger/config.yaml",
     "fuchsia/module_usage_tracking/config.yaml",
-    "fuchsia/sys_ui/config.yaml",
+    "fuchsia/modules/config.yaml",
+    "fuchsia/sysui/config.yaml",
   ]
 
   output_file = "$target_gen_dir/cobalt_config.binproto"
