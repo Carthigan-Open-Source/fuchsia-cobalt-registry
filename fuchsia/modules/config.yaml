@@ -22,6 +22,9 @@ metric_configs:
     "module_name":
       description: "Name of module"
       data_type: STRING
+    "link_name":
+      description: "Name of the link"
+      data_type: STRING
     "elapsed_millis":
       description: "Elapsed time in milliseconds"
       data_type: INT
@@ -54,6 +57,7 @@ report_configs:
   metric_id: 1
   variable:
   - metric_part: "module_name"
+  - metric_part: "link_name"
   - metric_part: "elapsed_millis"
   scheduling:
     report_finalization_days: 3
