@@ -1,0 +1,97 @@
+# This file contains the registered metric, encoding and report configurations
+# for Cobalt for
+# customer: fuchsia (customer_id = 1)
+# project: agents (project_id = 105)
+
+#####################################################################
+# Metrics
+######################################################################
+
+metric_configs:
+#####################################################################
+# Metric (1, 105, 1)
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 1
+  name: "FIDL message size from query handler is too large"
+  description: "The queries that cause the response from query handlers to exceed the fidl message size."
+  time_zone_policy: UTC
+  parts:
+    "query_handler_name":
+      description: "Name of query handler"
+      data_type: STRING
+    "query":
+      description: "The query that failed"
+      data_type: STRING
+
+#####################################################################
+# Metric (1, 105, 2)
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 2
+  name: "Response timeout from query handler"
+  description: "The queries for which the response timed out from a query handler."
+  time_zone_policy: UTC
+  parts:
+    "query_handler_name":
+      description: "Name of query handler"
+      data_type: STRING
+    "query":
+      description: "The query that failed"
+      data_type: STRING
+
+#####################################################################
+# Encodings
+######################################################################
+
+encoding_configs:
+#####################################################################
+# EncodingConfig(1, 105, 1)
+# Name:  NoOp encoding
+# Description:  Observations are sent unencoded.
+#####################################################################
+- id: 1
+  no_op_encoding: {}
+
+#####################################################################
+# Reports
+######################################################################
+
+report_configs:
+#####################################################################
+# Report Config (1, 105, 1)
+######################################################################
+- id: 1
+  name: "FIDL message size from query handler is too large"
+  description: "A raw dump of The queries that cause the response from query handlers to exceed the fidl message size."
+  report_type: RAW_DUMP
+  metric_id: 1
+  variable:
+  - metric_part: "query_handler_name"
+  - metric_part: "query"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 105, 2)
+######################################################################
+- id: 2
+  name: "Response timeout from query handler"
+  description: "A raw dump of the queries for which the response timed out from a query handler."
+  report_type: RAW_DUMP
+  metric_id: 2
+  variable:
+  - metric_part: "query_handler_name"
+  - metric_part: "query"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
