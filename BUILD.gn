@@ -9,13 +9,9 @@
 action("cobalt_config") {
   inputs = [
     "projects.yaml",
-    "fuchsia/fuchsia_test_app/config.yaml",
-    "fuchsia/agents/config.yaml",
-    "fuchsia/ledger/config.yaml",
-    "fuchsia/module_usage_tracking/config.yaml",
-    "fuchsia/modules/config.yaml",
-    "fuchsia/sysui/config.yaml",
   ]
+
+  depfile = "$target_gen_dir/cobalt_config.d"
 
   output_file = "$target_gen_dir/cobalt_config.binproto"
   outputs = [ output_file ]
@@ -40,5 +36,35 @@ action("cobalt_config") {
     rebase_path(config_validator_bin),
   ]
 
-  deps = [ config_parser_target, config_validator_target ]
+  deps = [
+    config_parser_target,
+    config_validator_target,
+    ":cobalt_config_depfile",
+  ]
+}
+
+action("cobalt_config_depfile") {
+  # This target refers to the configuration parser as checked out in the
+  # Fuchsia build.
+  config_parser_target = "//third_party/cobalt/config/config_parser/src:bin($host_toolchain)"
+  config_parser_bin = get_label_info(config_parser_target, "root_out_dir") + "/config_parser"
+
+  config_dir = get_path_info(rebase_path(get_label_info("$target_name", "dir")), "dir")
+
+  inputs = [
+    "projects.yaml",
+  ]
+
+  output_file = "$target_gen_dir/cobalt_config.d"
+  outputs = [ output_file ]
+
+  script = config_parser_bin
+
+  args = [
+    "-config_dir",
+    config_dir,
+    "-output_file",
+    rebase_path(output_file),
+    "-gen_dep_file",
+  ]
 }
