@@ -188,6 +188,51 @@ metric_configs:
       description: "Frames per second"
       data_type: DOUBLE
 
+######################################################################
+# Metric (1, 103, 13)
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 13
+  name: "Story Time to first frame"
+  description: "The time between launching a story and the painting of its first frame."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+  parts:
+    "elapsed_millis":
+      description: "Elapsed time in milliseconds"
+      data_type: INT
+
+######################################################################
+# Metric (1, 103, 14)
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 14
+  name: "User Shell login time to first frame"
+  description: "The time between pressing the login button and the first frame of the user shell."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+  parts:
+    "elapsed_millis":
+      description: "Elapsed time in milliseconds"
+      data_type: INT
+
+######################################################################
+# Metric (1, 103, 15)
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 15
+  name: "User Shell log out time"
+  description: "The time between the user indicating they want to log out and the base shell receiving the logout notification."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+  parts:
+    "elapsed_millis":
+      description: "Elapsed time in milliseconds"
+      data_type: INT
+
 #####################################################################
 # Encodings
 ######################################################################
@@ -428,6 +473,68 @@ report_configs:
   metric_id: 12
   variable:
   - metric_part: "fps"
+  system_profile_field:
+    - BOARD_NAME
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 103, 13)
+######################################################################
+- id: 13
+  name: "Story Time to first frame"
+  description: "The time between launching a story and the painting of its first frame."
+  report_type: RAW_DUMP
+  metric_id: 13
+  variable:
+  - metric_part: "elapsed_millis"
+  system_profile_field:
+    - BOARD_NAME
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+
+#####################################################################
+# Report Config (1, 103, 14)
+######################################################################
+- id: 14
+  name: "User Shell login time to first frame"
+  description: "The time between pressing the login button and the first frame of the user shell."
+  report_type: RAW_DUMP
+  metric_id: 14
+  variable:
+  - metric_part: "elapsed_millis"
+  system_profile_field:
+    - BOARD_NAME
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+
+#####################################################################
+# Report Config (1, 103, 15)
+######################################################################
+- id: 15
+  name: "User Shell log out time"
+  description: "The time between the user indicating they want to log out and the base shell receiving the logout notification."
+  report_type: RAW_DUMP
+  metric_id: 15
+  variable:
+  - metric_part: "elapsed_millis"
   system_profile_field:
     - BOARD_NAME
   scheduling:
