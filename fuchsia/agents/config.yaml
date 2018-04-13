@@ -46,7 +46,7 @@ metric_configs:
 
 encoding_configs:
 #####################################################################
-# EncodingConfig(1, 105, 1)
+# EncodingConfig (1, 105, 1)
 # Name:  NoOp encoding
 # Description:  Observations are sent unencoded.
 #####################################################################
