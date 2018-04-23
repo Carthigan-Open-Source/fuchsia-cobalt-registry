@@ -13,31 +13,18 @@ metric_configs:
 # Notes: We will use the no-op encoding.
 ######################################################################
 - id: 1
-  name: "FIDL message size from query handler is too large"
-  description: "The queries that cause the response from query handlers to exceed the fidl message size."
+  name: "Query and response for a query handler."
+  description: "The queries and responses for a given query handler."
   time_zone_policy: UTC
   parts:
     "query_handler_name":
       description: "Name of query handler"
       data_type: STRING
     "query":
-      description: "The query that failed"
+      description: "The query from the user"
       data_type: STRING
-
-#####################################################################
-# Metric (1, 105, 2)
-# Notes: We will use the no-op encoding.
-######################################################################
-- id: 2
-  name: "Response timeout from query handler"
-  description: "The queries for which the response timed out from a query handler."
-  time_zone_policy: UTC
-  parts:
-    "query_handler_name":
-      description: "Name of query handler"
-      data_type: STRING
-    "query":
-      description: "The query that failed"
+    "response":
+      description: "The response from the query handler"
       data_type: STRING
 
 #####################################################################
@@ -62,32 +49,14 @@ report_configs:
 # Report Config (1, 105, 1)
 ######################################################################
 - id: 1
-  name: "FIDL message size from query handler is too large"
-  description: "A raw dump of The queries that cause the response from query handlers to exceed the fidl message size."
+  name: "Query and response for a query handler"
+  description: "A raw dump of the queries and responses for a given query handler."
   report_type: RAW_DUMP
   metric_id: 1
   variable:
   - metric_part: "query_handler_name"
   - metric_part: "query"
-  scheduling:
-    report_finalization_days: 3
-    aggregation_epoch_type: DAY
-  export_configs:
-  - csv: {}
-    gcs:
-      bucket: "fuchsia-cobalt-reports-default"
-
-#####################################################################
-# Report Config (1, 105, 2)
-######################################################################
-- id: 2
-  name: "Response timeout from query handler"
-  description: "A raw dump of the queries for which the response timed out from a query handler."
-  report_type: RAW_DUMP
-  metric_id: 2
-  variable:
-  - metric_part: "query_handler_name"
-  - metric_part: "query"
+  - metric_part: "response"
   scheduling:
     report_finalization_days: 3
     aggregation_epoch_type: DAY
