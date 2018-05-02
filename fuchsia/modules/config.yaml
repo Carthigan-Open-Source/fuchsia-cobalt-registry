@@ -30,6 +30,87 @@ metric_configs:
       data_type: INT
 
 #####################################################################
+# Metric (1, 104, 2)
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 2
+  name: "Entity serialization time in Dart"
+  description: "The time it takes to serialize or deserialize an entity in Dart."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+  parts:
+    "entity_type":
+      description: "Type of the entity"
+      data_type: STRING
+    "serialization_type":
+      description: "Whether we are encoding or decoding"
+      data_type: STRING
+    "elapsed_millis":
+      description: "Elapsed time in milliseconds"
+      data_type: INT
+
+#####################################################################
+# Metric (1, 104, 3)
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 3
+  name: "Event frame rates"
+  description: "A generic metric that allows us to measure the frame rate of an event in a module."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+  parts:
+    "module_name":
+      description: "Name of module"
+      data_type: STRING
+    "event_type":
+      description: "Event for which we are measuring framerate, example: scrolling"
+      data_type: STRING
+    "fps":
+      description: "Frames per second"
+      data_type: DOUBLE
+
+#####################################################################
+# Metric (1, 104, 4)
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 4
+  name: "Time to connect to agent"
+  description: "The time it takes for a module to connect to an agent"
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+  parts:
+    "module_name":
+      description: "Name of module"
+      data_type: STRING
+    "agent_name":
+      description: "Name of the agent"
+      data_type: STRING
+    "elapsed_millis":
+      description: "Elapsed time in milliseconds"
+      data_type: INT
+
+#####################################################################
+# Metric (1, 104, 5)
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 5
+  name: "Module errors"
+  description: "Generic metric to track the errors in a module."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+  parts:
+    "module_name":
+      description: "Name of module"
+      data_type: STRING
+    "error_name":
+      description: "Error name"
+      data_type: STRING
+
+#####################################################################
 # Encodings
 ######################################################################
 
@@ -59,6 +140,85 @@ report_configs:
   - metric_part: "module_name"
   - metric_part: "link_name"
   - metric_part: "elapsed_millis"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 104, 2)
+######################################################################
+- id: 2
+  name: "Entity serialization time in Dart"
+  description: "A raw dump of the time it takes to serialize or deserialize an entity"
+  report_type: RAW_DUMP
+  metric_id: 2
+  variable:
+  - metric_part: "entity_type"
+  - metric_part: "serialization_type"
+  - metric_part: "elapsed_millis"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 104, 3)
+######################################################################
+- id: 3
+  name: "Event frame rates"
+  description: "A raw dump of frame rates of events we are interested int"
+  report_type: RAW_DUMP
+  metric_id: 3
+  variable:
+  - metric_part: "module_name"
+  - metric_part: "event_type"
+  - metric_part: "fps"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 104, 4)
+######################################################################
+- id: 4
+  name: "Time to connect to agent"
+  description: "A raw dump of the time it takes for modules to connect to agents"
+  report_type: RAW_DUMP
+  metric_id: 4
+  variable:
+  - metric_part: "module_name"
+  - metric_part: "agent_name"
+  - metric_part: "elapsed_millis"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 104, 5)
+######################################################################
+- id: 5
+  name: "Module errors"
+  description: "A raw dump of the errors across modules"
+  report_type: RAW_DUMP
+  metric_id: 5
+  variable:
+  - metric_part: "module_name"
+  - metric_part: "error_name"
   scheduling:
     report_finalization_days: 3
     aggregation_epoch_type: DAY
