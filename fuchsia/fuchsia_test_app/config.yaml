@@ -105,7 +105,7 @@ metric_configs:
       data_type: DOUBLE
 
 #####################################################################
-# Metric (1, 2, 5)
+# Metric (1, 2, 7)
 #####################################################################
 - id: 7
   name: "Spaceship velocity"
@@ -120,6 +120,40 @@ metric_configs:
           floor: 10
           num_buckets: 20
           step_size: 5
+
+#####################################################################
+# Metric (1, 2, 8)
+# Name:  Time to initialize a mod
+# Description: Records the time it takes to initialize a mod.
+# Parts: This metric has one part.
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 8
+  name: "Time to initialize a mod"
+  description: "Records the time it takes to initialize a mod."
+  time_zone_policy: UTC
+  parts:
+    "time_ns":
+      description: "Time in nanoseconds."
+      data_type: INT
+
+#####################################################################
+# Metric (1, 2, 9)
+# Name:  Time to initialize an app
+# Description: Records the time it takes to initialize an application
+# Parts: This metric has two parts.
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 9
+  name: "Time to initialize an app"
+  description: "Records the time it takes to initialize an application"
+  time_zone_policy: UTC
+  parts:
+    "app_name":
+      description: "Name of the application being initialized."
+    "time_ns":
+      description: "Time in nanoseconds."
+      data_type: INT
 
 encoding_configs:
 #####################################################################
