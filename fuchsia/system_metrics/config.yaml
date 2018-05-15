@@ -10,6 +10,7 @@ metric_configs:
   time_zone_policy: UTC
   system_profile_field:
     - BOARD_NAME
+    - PRODUCT_NAME
   parts:
     "system_uptime_minutes":
       description: "How long since the system booted in minutes?"
@@ -20,6 +21,8 @@ metric_configs:
   name: "Memory Usage"
   description: "Log of memory usage statistics every 5 minutes."
   time_zone_policy: UTC
+  system_profile_field:
+    - PRODUCT_NAME
   parts:
     "system_uptime_minutes":
       description: "How long since the system booted in minutes?"
@@ -56,7 +59,7 @@ report_configs:
 # Report Config (1, 102, 2)
 - id: 2
   name: "Memory Usage"
-  description: "A faily report of how much memory is used by Fuchsia instances."
+  description: "A daily report of how much memory is used by Fuchsia instances."
   metric_id: 2
   report_type: RAW_DUMP
   variable:
@@ -71,6 +74,7 @@ report_configs:
     gcs:
       bucket: "fuchsia-cobalt-reports-default"
 
+# Report Config (1, 102, 3)
 - id: 3
   name: "Fuchsia Uptime (grouped by board name)"
   description: "A daily report of how long Fuchsia instances have been running. (grouped by board name)"
@@ -83,6 +87,26 @@ report_configs:
     aggregation_epoch_type: DAY
   system_profile_field:
     - BOARD_NAME
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+# Report Config (1, 102, 4)
+- id: 4
+  name: "Memory Usage"
+  description: "A daily report of how much memory is used by Fuchsia instances broken out by product name."
+  metric_id: 2
+  report_type: RAW_DUMP
+  variable:
+  - metric_part: "system_uptime_minutes"
+  - metric_part: "total_system_memory"
+  - metric_part: "free_memory"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  system_profile_field:
+    - PRODUCT_NAME
   export_configs:
   - csv: {}
     gcs:
