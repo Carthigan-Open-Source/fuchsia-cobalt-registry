@@ -155,6 +155,22 @@ metric_configs:
       description: "Time in nanoseconds."
       data_type: INT
 
+#####################################################################
+# Metric (1, 2, 10)
+# Name: V1 Backend Metric
+# Description: A metric that is sent to the V1 Backend.
+# Parts: This metric has one part name "Event name"
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 10
+  name: "V1 Backend Metric"
+  description: "A metric that is sent to the V1 Backend."
+  time_zone_policy: UTC
+  backend: V1_BACKEND
+  parts:
+    "Event name":
+      description: "Which rare event occurred?"
+
 encoding_configs:
 #####################################################################
 # EncodingConfig(1, 2, 1)
