@@ -44,38 +44,19 @@ metric_configs:
 
 #####################################################################
 # Metric (1, 100, 3)
-# Name:  Firebase authentication failures.
-# Description: Occurrences of each authentication failure type to Firebase.
-# Parts: This metric has one part named "failure-type"
-# Notes: At least initially, we plan to use Basic RAPPOR with no privacy to
-#        collect this metric. The events are specified by a zero-based index.
-#        The meaning of each index is not specified here. See the definition
-#        of report config (1, 100, 3).
+# Notes: We use a no-op encoding to collect this metric (required as it is
+#        multi-part). The events are specified by a pair of string and
+#        zero-based index.  The meaning of each index is not specified here.
+#        See the definition of report config (1, 100, 3).
 ######################################################################
 - id: 3
   name: "Firebase authentication failures"
-  description: "Occurrences of each authentication failure type to Firebase."
+  description: "Occurrences of each authentication failure type."
   time_zone_policy: UTC
   parts:
-    failure-type:
-      description: "The type of authentication failure."
-      data_type: INDEX
-
-#####################################################################
-# Metric (1, 100, 4)
-# Name:  Firestore authentication failures.
-# Description: Occurrences of each authentication failure type to Firestore.
-# Parts: This metric has one part named "failure-type"
-# Notes: At least initially, we plan to use Basic RAPPOR with no privacy to
-#        collect this metric. The events are specified by a zero-based index.
-#        The meaning of each index is not specified here. See the definition
-#        of report config (1, 100, 4).
-######################################################################
-- id: 4
-  name: "Firestore authentication failures"
-  description: "Occurrences of each authentication failure type to Firestore."
-  time_zone_policy: UTC
-  parts:
+    client-name:
+      description: "The name of the client using the Firebase library"
+      data_type: STRING
     failure-type:
       description: "The type of authentication failure."
       data_type: INDEX
@@ -114,6 +95,14 @@ encoding_configs:
     prob_1_stays_1: 1.0
     indexed_categories:
       num_categories: 128
+
+#####################################################################
+## EncodingConfig(1, 100, 3)
+## Name:  NoOp encoding
+## Description:  Observations are sent unencoded.
+######################################################################
+- id: 3
+  no_op_encoding: {}
 
 report_configs:
 #####################################################################
@@ -167,7 +156,9 @@ report_configs:
   name: "Fuchsia Ledger Daily Firebase Authentication Failure Counts"
   description: "A daily report of the daily counts of Firebase authentication failures."
   metric_id: 3
+  report_type: RAW_DUMP
   variable:
+    - metric_part: "client-name"
     - metric_part: "failure-type"
       index_labels:
         labels: # From Status in //peridot/public/lib/auth/fidl/token_provider.fidl
@@ -185,29 +176,3 @@ report_configs:
     gcs:
       bucket: "fuchsia-cobalt-reports-p100-ledger"
 
-#####################################################################
-# Report Config (1, 100, 4)
-# Name:  Daily Firestore authentication failure counts
-# Description: A daily report of the daily counts of Firestore authentication failures.
-######################################################################
-- id: 4
-  name: "Fuchsia Ledger Daily Firestore Authentication Failure Counts"
-  description: "A daily report of the daily counts of Firestore authentication failures."
-  metric_id: 4
-  variable:
-    - metric_part: "failure-type"
-      index_labels:
-        labels: # From Status in //peridot/public/lib/auth/fidl/token_provider.fidl
-          1: "bad request"
-          2: "bad response"
-          3: "oauth server error"
-          4: "user cancelled"
-          5: "network error"
-          6: "internal error"
-  scheduling:
-    report_finalization_days: 3
-    aggregation_epoch_type: DAY
-  export_configs:
-  - csv: {}
-    gcs:
-      bucket: "fuchsia-cobalt-reports-p100-ledger"
