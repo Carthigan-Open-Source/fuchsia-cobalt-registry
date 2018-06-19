@@ -166,7 +166,8 @@ metric_configs:
   name: "V1 Backend Metric"
   description: "A metric that is sent to the V1 Backend."
   time_zone_policy: UTC
-  backend: V1_BACKEND
+  # Disabled backend because the report master does not support it yet.
+  # backend: V1_BACKEND
   parts:
     "Event name":
       description: "Which rare event occurred?"
