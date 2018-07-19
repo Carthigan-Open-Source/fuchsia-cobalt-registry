@@ -1,0 +1,60 @@
+# This file contains the registered metric, encoding and report configurations for Cobalt for
+# customer: fuchsia (customer_id = 1)
+# project: wlan (project_id = 106)
+
+#####################################################################
+# Metrics
+######################################################################
+
+metric_configs:
+#####################################################################
+# Metric (1, 106, 1)
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 1
+  name: "WLAN Packets"
+  description: "The wlan metrics daemon will log packet count every 1 minute."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+    - PRODUCT_NAME
+  parts:
+    "total_number_of_packets":
+      description: "How many WLAN packets went through the dispacher in the last minute?"
+      data_type: INT
+
+#####################################################################
+# Encodings
+######################################################################
+
+encoding_configs:
+#####################################################################
+# EncodingConfig (1, 106, 1)
+# Name:  NoOp encoding
+# Description:  Observations are sent unencoded.
+#####################################################################
+- id: 1
+  no_op_encoding: {}
+
+#####################################################################
+# Reports
+######################################################################
+
+report_configs:
+#####################################################################
+# Report Config (1, 106, 1)
+######################################################################
+- id: 1
+  name: "WLAN Packets"
+  description: "A daily report of how many WLAN packets went through the Fuchsia instances."
+  metric_id: 1
+  report_type: RAW_DUMP
+  variable:
+  - metric_part: "total_number_of_packets"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
