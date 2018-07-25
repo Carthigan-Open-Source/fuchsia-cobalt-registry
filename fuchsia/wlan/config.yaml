@@ -22,6 +22,9 @@ metric_configs:
     "total_number_of_packets":
       description: "How many WLAN packets went through the dispacher in the last minute?"
       data_type: INT
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/07/19"
 
 #####################################################################
 # Encodings

@@ -21,6 +21,9 @@ metric_configs:
   parts:
     "Event name":
       description: "Which rare event occurred?"
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2018/11/13"
 
 #####################################################################
 # Metric (1, 100, 2)
@@ -41,6 +44,9 @@ metric_configs:
     event-index:
       description: "The index of the rare event that occurred."
       data_type: INDEX
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2018/11/13"
 
 #####################################################################
 # Metric (1, 100, 3)
@@ -60,6 +66,9 @@ metric_configs:
     failure-type:
       description: "The type of authentication failure."
       data_type: INDEX
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/05/18"
 
 encoding_configs:
 #####################################################################

@@ -19,6 +19,9 @@ metric_configs:
   parts:
     "url":
       description: "The URL of the module being launched."
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2018/11/13"
 
 #####################################################################
 # Metric (1, 101, 2)
@@ -33,6 +36,9 @@ metric_configs:
       description: "The URL of a module that was already in the story"
     "added_module":
       description: "The URL of the module that was addded to a story"
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/01/16"
 
 #####################################################################
 # Metric (1, 101, 3)
@@ -47,6 +53,9 @@ metric_configs:
     "event_index":
       description: "The index of the event that occurred."
       data_type: INDEX
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/02/07"
 
 ######################################################################
 # Metric (1, 101, 4)
@@ -62,6 +71,9 @@ metric_configs:
     "launch_time_micros":
       description: "Launch time in microseconds"
       data_type: INT
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/02/06"
 
 #####################################################################
 # Metric (1, 101, 5)
@@ -75,6 +87,9 @@ metric_configs:
     "launch_time_micros":
       description: "Launch time in microseconds"
       data_type: INT
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/02/06"
 
 #####################################################################
 # Encodings

@@ -26,6 +26,9 @@ metric_configs:
     "response":
       description: "The response from the query handler"
       data_type: STRING
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/04/09"
 
 #####################################################################
 # Encodings
