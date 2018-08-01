@@ -4,23 +4,102 @@
 
 #####################################################################
 # Metrics
-######################################################################
+#####################################################################
 
 metric_configs:
 #####################################################################
 # Metric (1, 106, 1)
 # Notes: We will use the no-op encoding.
-######################################################################
+#####################################################################
 - id: 1
   name: "WLAN Packets"
-  description: "The wlan metrics daemon will log packet count every 1 minute."
+  description: "Logs the number of WLAN packets."
   time_zone_policy: UTC
   system_profile_field:
     - BOARD_NAME
     - PRODUCT_NAME
   parts:
     "total_number_of_packets":
-      description: "How many WLAN packets went through the dispacher in the last minute?"
+      description: "The number of total incoming packets"
+      data_type: INT
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/07/19"
+
+#####################################################################
+# Metric (1, 106, 2)
+# Notes: We will use the no-op encoding.
+#####################################################################
+- id: 2
+  name: "Association retries"
+  description: "Logs the number of retries (consecutive failed attempts) until a successful association."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+    - PRODUCT_NAME
+  parts:
+    "association_retries":
+      description: "The number of association retries"
+      data_type: INT
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/07/19"
+
+#####################################################################
+# Metric (1, 106, 3)
+# Notes: We will use the no-op encoding.
+#####################################################################
+- id: 3
+  name: "Association delay [msec]"
+  description: "Logs the time in milliseconds until a successful association."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+    - PRODUCT_NAME
+  parts:
+    "association_delay":
+      description: "Association time in milliseconds"
+      data_type: INT
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/07/19"
+
+#####################################################################
+# Metric (1, 106, 4)
+# Notes: We will use the no-op encoding.
+#####################################################################
+- id: 4
+  name: "Frequency band"
+  description: "Logs which frequency band is used for each connection."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+    - PRODUCT_NAME
+  parts:
+    "frequency_band_index":
+      description: "The index of the frequency band"
+      data_type: INDEX
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/07/19"
+
+#####################################################################
+# Metric (1, 106, 5)
+# Notes: We will use the no-op encoding.
+#####################################################################
+- id: 5
+  name: "Packet count"
+  description: "Logs the number of packets based on their type."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+    - PRODUCT_NAME
+  parts:
+    "packet_type_index":
+      description: "The index of the type of the packet"
+      data_type: INDEX
+    "packet_count":
+      description: "The number of packets"
       data_type: INT
   meta_data:
     max_build_level: FISHFOOD
@@ -28,7 +107,7 @@ metric_configs:
 
 #####################################################################
 # Encodings
-######################################################################
+#####################################################################
 
 encoding_configs:
 #####################################################################
@@ -41,19 +120,101 @@ encoding_configs:
 
 #####################################################################
 # Reports
-######################################################################
+#####################################################################
 
 report_configs:
 #####################################################################
 # Report Config (1, 106, 1)
-######################################################################
+#####################################################################
 - id: 1
   name: "WLAN Packets"
-  description: "A daily report of how many WLAN packets went through the Fuchsia instances."
+  description: "A daily report of the number of WLAN packets."
   metric_id: 1
   report_type: RAW_DUMP
   variable:
   - metric_part: "total_number_of_packets"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 106, 2)
+#####################################################################
+- id: 2
+  name: "Association retries"
+  description: "A daily report of the number of retries until a successful association."
+  metric_id: 2
+  report_type: RAW_DUMP
+  variable:
+  - metric_part: "association_retries"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 106, 3)
+#####################################################################
+- id: 3
+  name: "Association delay"
+  description: "A daily report of the association time in milliseconds."
+  metric_id: 3
+  report_type: RAW_DUMP
+  variable:
+  - metric_part: "association_delay"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 106, 4)
+#####################################################################
+- id: 4
+  name: "Frequency bands"
+  description: "A daily report of the number of connections were made on a given frequency band."
+  metric_id: 4
+  report_type: RAW_DUMP
+  variable:
+  - metric_part: "frequency_band_index"
+    index_labels:
+      labels:
+        0: "2.4 GHz"
+        1: "5 GHz"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 106, 5)
+#####################################################################
+- id: 5
+  name: "Packet types"
+  description: "A daily report of the number WLAN packets of a certain type."
+  metric_id: 5
+  report_type: RAW_DUMP
+  variable:
+  - metric_part: "packet_type_index"
+    index_labels:
+      labels:
+        0: "in"
+        1: "out"
+        2: "dropped"
+  - metric_part: "packet_count"
   scheduling:
     report_finalization_days: 3
     aggregation_epoch_type: DAY
