@@ -22,9 +22,6 @@ template("cobalt_config") {
   project_id = invoker.project_id
 
   action(target_name) {
-    output_file = "$target_gen_dir/cobalt_config.binproto"
-    outputs = [ output_file ]
-
     config_parser_target = "//third_party/cobalt/config/config_parser/src:bin($host_toolchain)"
     config_parser_bin = get_label_info(config_parser_target, "root_out_dir") + "/config_parser"
 
@@ -35,10 +32,20 @@ template("cobalt_config") {
 
     cobalt_config_dir = "//third_party/cobalt_config"
 
+    depfile = "$target_gen_dir/cobalt_config.d"
+    output_file = "$target_gen_dir/cobalt_config.binproto"
+    outputs = [ output_file ]
+    inputs = [
+      "$cobalt_config_dir/projects.yaml",
+      config_validator_bin,
+    ]
+
     script = config_parser_bin
     args = [
       "-output_file",
       rebase_path(output_file),
+      "-dep_file",
+      rebase_path(depfile),
       "-config_dir",
       rebase_path(cobalt_config_dir),
       "-customer_id",
