@@ -20,12 +20,15 @@ metric_configs:
     "query_handler_name":
       description: "Name of query handler"
       data_type: STRING
+      default_encoding_id: 1
     "query":
       description: "The query from the user"
       data_type: STRING
+      default_encoding_id: 1
     "response":
       description: "The response from the query handler"
       data_type: STRING
+      default_encoding_id: 1
   meta_data:
     max_build_level: FISHFOOD
     expires_after: "2019/04/09"

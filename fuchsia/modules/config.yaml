@@ -22,12 +22,15 @@ metric_configs:
     "module_name":
       description: "Name of module"
       data_type: STRING
+      default_encoding_id: 1
     "link_name":
       description: "Name of the link"
       data_type: STRING
+      default_encoding_id: 1
     "elapsed_millis":
       description: "Elapsed time in milliseconds"
       data_type: INT
+      default_encoding_id: 1
   meta_data:
     max_build_level: FISHFOOD
     expires_after: "2019/04/03"
@@ -46,12 +49,15 @@ metric_configs:
     "entity_type":
       description: "Type of the entity"
       data_type: STRING
+      default_encoding_id: 1
     "serialization_type":
       description: "Whether we are encoding or decoding"
       data_type: STRING
+      default_encoding_id: 1
     "elapsed_millis":
       description: "Elapsed time in milliseconds"
       data_type: INT
+      default_encoding_id: 1
   meta_data:
     max_build_level: FISHFOOD
     expires_after: "2019/05/02"
@@ -70,12 +76,15 @@ metric_configs:
     "module_name":
       description: "Name of module"
       data_type: STRING
+      default_encoding_id: 1
     "event_type":
       description: "Event for which we are measuring framerate, example: scrolling"
       data_type: STRING
+      default_encoding_id: 1
     "fps":
       description: "Frames per second"
       data_type: DOUBLE
+      default_encoding_id: 1
   meta_data:
     max_build_level: FISHFOOD
     expires_after: "2019/05/02"
@@ -94,12 +103,15 @@ metric_configs:
     "module_name":
       description: "Name of module"
       data_type: STRING
+      default_encoding_id: 1
     "agent_name":
       description: "Name of the agent"
       data_type: STRING
+      default_encoding_id: 1
     "elapsed_millis":
       description: "Elapsed time in milliseconds"
       data_type: INT
+      default_encoding_id: 1
   meta_data:
     max_build_level: FISHFOOD
     expires_after: "2019/05/02"
@@ -118,9 +130,11 @@ metric_configs:
     "module_name":
       description: "Name of module"
       data_type: STRING
+      default_encoding_id: 1
     "error_name":
       description: "Error name"
       data_type: STRING
+      default_encoding_id: 1
   meta_data:
     max_build_level: FISHFOOD
     expires_after: "2019/04/03"

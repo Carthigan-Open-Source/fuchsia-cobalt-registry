@@ -15,6 +15,7 @@ metric_configs:
     "system_uptime_minutes":
       description: "How long since the system booted in minutes?"
       data_type: INT
+      default_encoding_id: 1
   meta_data:
     max_build_level: FISHFOOD
     expires_after: "2018/02/12"
@@ -30,12 +31,15 @@ metric_configs:
     "system_uptime_minutes":
       description: "How long since the system booted in minutes?"
       data_type: INT
+      default_encoding_id: 1
     "total_system_memory":
       description: "How much memory is on the system in bytes?"
       data_type: INT
+      default_encoding_id: 1
     "free_memory":
       description: "How much free memory is there in bytes?"
       data_type: INT
+      default_encoding_id: 1
   meta_data:
     max_build_level: FISHFOOD
     expires_after: "2019/05/18"

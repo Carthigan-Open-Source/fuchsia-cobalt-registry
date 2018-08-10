@@ -22,6 +22,7 @@ metric_configs:
     "total_number_of_packets":
       description: "The number of total incoming packets"
       data_type: INT
+      default_encoding_id: 1
   meta_data:
     max_build_level: FISHFOOD
     expires_after: "2019/07/19"
@@ -41,6 +42,7 @@ metric_configs:
     "association_retries":
       description: "The number of association retries"
       data_type: INT
+      default_encoding_id: 1
   meta_data:
     max_build_level: FISHFOOD
     expires_after: "2019/07/19"
@@ -60,6 +62,7 @@ metric_configs:
     "association_delay":
       description: "Association time in milliseconds"
       data_type: INT
+      default_encoding_id: 1
   meta_data:
     max_build_level: FISHFOOD
     expires_after: "2019/07/19"
@@ -79,6 +82,7 @@ metric_configs:
     "frequency_band_index":
       description: "The index of the frequency band"
       data_type: INDEX
+      default_encoding_id: 1
   meta_data:
     max_build_level: FISHFOOD
     expires_after: "2019/07/19"
@@ -98,9 +102,11 @@ metric_configs:
     "packet_type_index":
       description: "The index of the type of the packet"
       data_type: INDEX
+      default_encoding_id: 1
     "packet_count":
       description: "The number of packets"
       data_type: INT
+      default_encoding_id: 1
   meta_data:
     max_build_level: FISHFOOD
     expires_after: "2019/07/19"
