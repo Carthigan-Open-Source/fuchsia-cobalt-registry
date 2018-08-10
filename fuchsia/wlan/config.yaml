@@ -112,6 +112,35 @@ metric_configs:
     expires_after: "2019/07/19"
 
 #####################################################################
+# Metric (1, 106, 6)
+# Notes: We will use the no-op encoding.
+#####################################################################
+- id: 6
+  name: "Client RSSI [dBm]"
+  description: "Logs the RSSI for Client frames in dBm."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+    - PRODUCT_NAME
+  parts:
+    "frame_type_index":
+      description: "The frame type"
+      data_type: INDEX
+      default_encoding_id: 1
+    "rssi":
+      description: "The RSSI for the frames in dBm"
+      data_type: INT
+      default_encoding_id: 1
+    "frame_count":
+      description: "The number of frames with the given RSSI"
+      data_type: INT
+      default_encoding_id: 1
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/07/19"
+
+
+#####################################################################
 # Encodings
 #####################################################################
 
@@ -228,3 +257,28 @@ report_configs:
   - csv: {}
     gcs:
       bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 106, 6)
+#####################################################################
+- id: 6
+  name: "Client RSSI distribution"
+  description: "A daily report of the RSSI distribution for the Client role."
+  metric_id: 6
+  report_type: RAW_DUMP
+  variable:
+  - metric_part: "frame_type_index"
+    index_labels:
+      labels:
+        0: "assoc_data_frame"
+        1: "beacon_frame"
+  - metric_part: "rssi"
+  - metric_part: "frame_count"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
