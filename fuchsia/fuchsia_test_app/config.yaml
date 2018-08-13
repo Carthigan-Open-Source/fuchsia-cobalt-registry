@@ -184,6 +184,31 @@ metric_configs:
       description: "Which rare event occurred?"
       default_encoding_id: 4
 
+#####################################################################
+# Metric (1, 2, 11)
+# Name: Elapsed Time Metric
+# Description: Records a V1 elapsed time.
+# Parts: This metric has three parts.
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 11
+  name: "Elapsed Time Metric"
+  description: "Records a V1 elapsed time."
+  time_zone_policy: UTC
+  parts:
+    "time_micros":
+      description: "Time in microseconds."
+      data_type: INT
+      default_encoding_id: 4
+    "component":
+      description: "The component this metric is reported from."
+      data_type: STRING
+      default_encoding_id: 4
+    "event_index":
+      description: "The event that the elapsed time is being measured for."
+      data_type: INDEX
+      default_encoding_id: 4
+
 encoding_configs:
 #####################################################################
 # EncodingConfig(1, 2, 1)
