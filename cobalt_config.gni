@@ -15,11 +15,18 @@
 # }
 
 template("cobalt_config") {
-  assert(defined(invoker.project_id), "project_id must be defined")
+  if (defined(invoker.project_id) && !defined(invoker.project_name)) {
+    project_id = invoker.project_id
+  }
+  else if (!defined(invoker.project_id) && defined(invoker.project_name)) {
+    project_name = invoker.project_name
+  }
+  else {
+    assert(false, "Exactly one of 'project_id' and 'project_name' must be defined")
+  }
 
   # Customer is Fuchsia
   customer_id = 1
-  project_id = invoker.project_id
 
   action(target_name) {
     config_parser_target = "//third_party/cobalt/config/config_parser/src:bin($host_toolchain)"
@@ -50,11 +57,22 @@ template("cobalt_config") {
       rebase_path(cobalt_config_dir, root_build_dir),
       "-customer_id",
       "$customer_id",
-      "-project_id",
-      "$project_id",
       "-config_validator_bin",
       rebase_path(config_validator_bin, root_build_dir),
     ]
+
+    if (defined(project_id)) {
+      args += [
+        "-project_id",
+        "$project_id"
+      ]
+    }
+    else {
+      args += [
+        "-project_name",
+        "$project_name"
+      ]
+    }
 
     deps = [
       config_parser_target,
