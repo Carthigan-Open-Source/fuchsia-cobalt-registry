@@ -59,7 +59,6 @@ template("cobalt_config") {
     deps = [
       config_parser_target,
       config_validator_target,
-      "//third_party/cobalt:cobalt_proto"
     ]
   }
 }
