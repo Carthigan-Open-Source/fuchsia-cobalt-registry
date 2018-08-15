@@ -116,24 +116,46 @@ metric_configs:
 # Notes: We will use the no-op encoding.
 #####################################################################
 - id: 6
-  name: "Client RSSI [dBm]"
-  description: "Logs the RSSI for Client frames in dBm."
+  name: "Client association RSSI [dBm]"
+  description: "Logs the RSSI histogram for client association frames in dBm."
   time_zone_policy: UTC
   system_profile_field:
     - BOARD_NAME
     - PRODUCT_NAME
   parts:
-    "frame_type_index":
-      description: "The frame type"
-      data_type: INDEX
-      default_encoding_id: 1
     "rssi":
-      description: "The RSSI for the frames in dBm"
+      description: "The RSSI histogram for the client association frames in dBm"
       data_type: INT
+      int_buckets:
+        linear:
+          floor: -128
+          num_buckets: 129
+          step_size: 1
       default_encoding_id: 1
-    "frame_count":
-      description: "The number of frames with the given RSSI"
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/07/19"
+
+#####################################################################
+# Metric (1, 106, 7)
+# Notes: We will use the no-op encoding.
+#####################################################################
+- id: 7
+  name: "Client beacon RSSI [dBm]"
+  description: "Logs the RSSI histogram for client beacon frames in dBm."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+    - PRODUCT_NAME
+  parts:
+    "rssi":
+      description: "The RSSI histogram for the client beacon frames in dBm"
       data_type: INT
+      int_buckets:
+        linear:
+          floor: -128
+          num_buckets: 129
+          step_size: 1
       default_encoding_id: 1
   meta_data:
     max_build_level: FISHFOOD
@@ -152,6 +174,7 @@ encoding_configs:
 #####################################################################
 - id: 1
   no_op_encoding: {}
+
 
 #####################################################################
 # Reports
@@ -262,18 +285,12 @@ report_configs:
 # Report Config (1, 106, 6)
 #####################################################################
 - id: 6
-  name: "Client RSSI distribution"
-  description: "A daily report of the RSSI distribution for the Client role."
+  name: "Client association RSSI distribution"
+  description: "A daily report of the association RSSI distribution for the Client role."
   metric_id: 6
-  report_type: RAW_DUMP
+  report_type: HISTOGRAM
   variable:
-  - metric_part: "frame_type_index"
-    index_labels:
-      labels:
-        0: "assoc_data_frame"
-        1: "beacon_frame"
   - metric_part: "rssi"
-  - metric_part: "frame_count"
   scheduling:
     report_finalization_days: 3
     aggregation_epoch_type: DAY
@@ -282,3 +299,20 @@ report_configs:
     gcs:
       bucket: "fuchsia-cobalt-reports-default"
 
+#####################################################################
+# Report Config (1, 106, 7)
+#####################################################################
+- id: 7
+  name: "Client beacon RSSI distribution"
+  description: "A daily report of the beacon RSSI distribution for the Client role."
+  metric_id: 7
+  report_type: HISTOGRAM
+  variable:
+  - metric_part: "rssi"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
