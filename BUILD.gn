@@ -40,10 +40,6 @@ compiled_action("cobalt_config") {
     rebase_path(depfile, root_build_dir),
     "-config_dir",
     rebase_path(".", root_build_dir),
-    "-customer_id",
-    "1",
-    "-project_id",
-    "106",
     "-config_validator_bin",
     rebase_path(config_validator_bin, root_build_dir),
   ]
