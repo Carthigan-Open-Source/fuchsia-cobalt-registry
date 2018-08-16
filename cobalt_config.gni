@@ -14,6 +14,123 @@
 #   project_id = 2
 # }
 
+import("//build/dart/dart_library.gni")
+
+template("cobalt_config_dart") {
+  assert(defined(invoker.project_id), "project_id must be defined")
+
+  # Customer is Fuchsia
+  customer_id = 1
+  project_id = invoker.project_id
+
+  main_target_name = target_name
+  generation_target_name = "${target_name}_dart_generate"
+
+  library_name = target_name
+  root_dir = "$target_gen_dir/${library_name}_package"
+  src_dir = "$root_dir/lib"
+  config_dart_file = "$src_dir/cobalt_config.dart"
+
+  action(generation_target_name) {
+    visibility = [
+      ":*",
+    ]
+
+    config_parser_target = "//third_party/cobalt/config/config_parser/src:bin($host_toolchain)"
+    config_parser_bin = get_label_info(config_parser_target, "root_out_dir") + "/config_parser"
+
+    config_validator_target =
+        "//third_party/cobalt/config/validation:validate($host_toolchain)"
+    config_validator_bin =
+        get_label_info(config_validator_target, "root_out_dir") + "/validate"
+
+    cobalt_config_dir = "//third_party/cobalt_config"
+
+    depfile = "$target_gen_dir/cobalt_config.d"
+    output_file = config_dart_file
+    outputs = [ output_file ]
+    inputs = [
+      "$cobalt_config_dir/projects.yaml",
+      config_validator_bin,
+    ]
+
+    script = config_parser_bin
+    args = [
+      "-output_file",
+      rebase_path(output_file, root_build_dir),
+      "-out_format",
+      "dart",
+      "-dep_file",
+      rebase_path(depfile, root_build_dir),
+      "-config_dir",
+      rebase_path(cobalt_config_dir, root_build_dir),
+      "-customer_id",
+      "$customer_id",
+      "-project_id",
+      "$project_id",
+      "-config_validator_bin",
+      rebase_path(config_validator_bin, root_build_dir),
+    ]
+
+    deps = [
+      config_parser_target,
+      config_validator_target,
+    ]
+  }
+
+  copy_pubspec_target_name = "${library_name}_dart_pubspec"
+  copy_options_target_name = "${library_name}_dart_options"
+
+  copy(copy_pubspec_target_name) {
+    sources = [
+      "//build/dart/empty_pubspec.yaml",
+    ]
+
+    outputs = [
+      "$root_dir/pubspec.yaml",
+    ]
+  }
+
+  copy(copy_options_target_name) {
+    sources = [
+      "//topaz/tools/analysis_options.yaml",
+    ]
+
+    outputs = [
+      "$root_dir/analysis_options.yaml",
+    ]
+  }
+
+  dart_library(main_target_name) {
+    forward_variables_from(invoker, [
+      "testonly",
+      "sdk_category",
+      "visibility",
+    ])
+
+    package_root = root_dir
+
+    package_name = library_name
+
+    sources = [
+      config_dart_file,
+    ]
+
+    if (defined(invoker.deps)) {
+      deps += invoker.deps
+    }
+    if (defined(invoker.public_deps)) {
+      deps += invoker.public_deps
+    }
+
+    non_dart_deps = [
+      ":$copy_options_target_name",
+      ":$copy_pubspec_target_name",
+      ":$generation_target_name",
+    ]
+  }
+}
+
 template("cobalt_config") {
   assert(defined(invoker.project_id), "project_id must be defined")
 
