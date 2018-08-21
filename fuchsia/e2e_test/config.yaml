@@ -121,6 +121,16 @@ encoding_configs:
 - id: 6
   no_op_encoding: {}
 
+#### EncodingConfig(1, 1, 7)
+- id: 7
+  rappor:
+    prob_0_becomes_1: 0.1
+    prob_1_stays_1: 0.9
+    num_hashes: 2
+    num_cohorts: 50
+    num_bloom_bits: 32
+
+
 report_configs:
 #### ReportConfig (1, 1, 1)
 - id: 1
@@ -167,6 +177,15 @@ report_configs:
   metric_id: 5
   variable:
   - metric_part: "module"
+    rappor_candidates:
+      candidates:
+        - "module1"
+        - "moudle2"
+        - "module3"
+        - "module104"
+        - "module711"
+        - "module1212"
+        - "module1213"
 
 #### ReportConfig (1, 1, 6)
 - id: 6
