@@ -44,6 +44,22 @@ metric_configs:
     max_build_level: FISHFOOD
     expires_after: "2019/05/18"
 
+# Metric (1, 102, 3)
+- id: 3
+  name: "System Memory Usage"
+  description: "Log of memory usage statistics every 5 minutes."
+  time_zone_policy: UTC
+  system_profile_field:
+    - PRODUCT_NAME
+  parts:
+    "memory_usage":
+      description: "How much memory is used by the system in bytes?"
+      data_type: INT
+      default_encoding_id: 1
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/08/22"
+
 # Encoding Config (1, 102, 1)
 encoding_configs:
 - id: 1
