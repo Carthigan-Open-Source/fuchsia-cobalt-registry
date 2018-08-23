@@ -209,6 +209,69 @@ metric_configs:
       data_type: INDEX
       default_encoding_id: 4
 
+#####################################################################
+# Metric (1, 2, 12)
+# Name: Frame Rate Metric
+# Description: Records a V1 frame rate.
+# Parts: This metric has two parts.
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 12
+  name: "Frame Rate Metric"
+  description: "Records a V1 frame rate."
+  time_zone_policy: UTC
+  parts:
+    "fps":
+      description: "Frames per second."
+      data_type: DOUBLE
+      default_encoding_id: 4
+    "component":
+      description: "The component this metric is reported from."
+      data_type: STRING
+      default_encoding_id: 4
+
+#####################################################################
+# Metric (1, 2, 13)
+# Name: Memory Usage Metric
+# Description: Records a V1 memory usage.
+# Parts: This metric has two parts.
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 13
+  name: "Memory Usage Metric"
+  description: "Records a V1 memory usage."
+  time_zone_policy: UTC
+  parts:
+    "bytes":
+      description: "Memory usage in bytes."
+      data_type: INT
+      default_encoding_id: 4
+    "time_bucket":
+      description: "A bucketed uptime to measure memory usage over time."
+      data_type: INDEX
+      default_encoding_id: 4
+
+#####################################################################
+# Metric (1, 2, 14)
+# Name: Event in Component Metric
+# Description: Records an event with a component string associated.
+# Parts: This metric has two parts.
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 14
+  name: "Event in Component Metric"
+  description: "Records an event with a component string associated."
+  time_zone_policy: UTC
+  parts:
+    "event":
+      description: "The event that occurred."
+      data_type: INDEX
+      default_encoding_id: 4
+    "component":
+      description: "The component that the event occurred in."
+      data_type: STRING
+      default_encoding_id: 4
+
 encoding_configs:
 #####################################################################
 # EncodingConfig(1, 2, 1)
