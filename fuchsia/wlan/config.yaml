@@ -161,6 +161,30 @@ metric_configs:
     max_build_level: FISHFOOD
     expires_after: "2019/07/19"
 
+#####################################################################
+# Metric (1, 106, 8)
+# Notes: We will use the no-op encoding.
+#####################################################################
+- id: 8
+  name: "Connection time"
+  description: "Logs the time in microseconds until a connection is made (including scanning)."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+    - PRODUCT_NAME
+  parts:
+    "connection_result_index":
+      description: "The index of the type of connection result"
+      data_type: INDEX
+      default_encoding_id: 1
+    "connection_time":
+      description: "Connection time in microseconds"
+      data_type: INT
+      default_encoding_id: 1
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/07/19"
+
 
 #####################################################################
 # Encodings
@@ -316,3 +340,28 @@ report_configs:
   - csv: {}
     gcs:
       bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 106, 8)
+#####################################################################
+- id: 8
+  name: "Connection time"
+  description: "A daily report of the connection time in microseconds."
+  metric_id: 8
+  report_type: RAW_DUMP
+  variable:
+  - metric_part: "connection_result_index"
+    index_labels:
+      labels:
+        0: "success"
+        1: "fail"
+  - metric_part: "connection_time"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+
