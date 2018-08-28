@@ -117,7 +117,7 @@ template("cobalt_config_dart") {
     package_name = library_name
 
     sources = [
-      config_dart_file,
+      rebase_path(config_dart_file, src_dir),
     ]
 
     if (defined(invoker.deps)) {
