@@ -1,0 +1,29 @@
+# Copyright 2018 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+metric_definitions:
+
+#####################################################################
+# error_occurred
+#
+# This is a fictional metric used for the develoment of Cobalt.
+# We log each time an error occurs, noting the type of error.
+# We produce a simple daily histogram of the various error types,
+# employing local differential privacy.
+#####################################################################
+- metric_name: "error_occurred"
+  metric_type: EVENT_OCCURRED
+  event_types:
+    0: OK
+    1: InvalidArugment
+    2: FailedPrecondition
+    9: Unknown
+  max_event_type_index: 9
+  reports:
+    - report_name: "error_counts"
+      report_type: SIMPLE_OCCURRENCE_COUNT
+      local_privacy_noise_level: SMALL
+  meta_data:
+    max_release_stage: DEBUG
+    expiration_date: "2019/08/27"

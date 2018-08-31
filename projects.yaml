@@ -7,6 +7,9 @@
     - name: fuchsia_test_app
       id: 2
       contact: cobalt-core@google.com
+    - name: test_app2
+      contact: cobalt-core@google.com
+      cobalt_version: 1
 ################################################################################
 #      ***  NOTICE: Above this line are testing-only projects. ***
 #
