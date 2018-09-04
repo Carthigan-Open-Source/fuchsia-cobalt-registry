@@ -185,6 +185,54 @@ metric_configs:
     max_build_level: FISHFOOD
     expires_after: "2019/07/19"
 
+#####################################################################
+# Metric (1, 106, 9)
+# Notes: We will use the no-op encoding.
+#####################################################################
+- id: 9
+  name: "Rx/Tx frame count"
+  description: "Logs the count for inbound (Rx) and outbound (Tx) frames."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+    - PRODUCT_NAME
+  parts:
+    "frame_type_index":
+      description: "The index of the type of frame"
+      data_type: INDEX
+      default_encoding_id: 1
+    "frame_count":
+      description: "The number of frames"
+      data_type: INT
+      default_encoding_id: 1
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/07/19"
+
+#####################################################################
+# Metric (1, 106, 10)
+# Notes: We will use the no-op encoding.
+#####################################################################
+- id: 10
+  name: "Rx/Tx frame bytes"
+  description: "Logs the number of bytes for inbound (Rx) and outbound (Tx) frames."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+    - PRODUCT_NAME
+  parts:
+    "frame_type_index":
+      description: "The index of the type of frame"
+      data_type: INDEX
+      default_encoding_id: 1
+    "frame_bytes":
+      description: "The number of bytes"
+      data_type: INT
+      default_encoding_id: 1
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/07/19"
+
 
 #####################################################################
 # Encodings
@@ -286,7 +334,7 @@ report_configs:
 #####################################################################
 - id: 5
   name: "Packet types"
-  description: "A daily report of the number WLAN packets of a certain type."
+  description: "A daily report of the number of WLAN packets of a certain type."
   metric_id: 5
   report_type: RAW_DUMP
   variable:
@@ -364,4 +412,49 @@ report_configs:
     gcs:
       bucket: "fuchsia-cobalt-reports-default"
 
+#####################################################################
+# Report Config (1, 106, 9)
+#####################################################################
+- id: 9
+  name: "Rx/Tx frame count"
+  description: "A daily report of the number of inbound (Rx) and outbound (Tx) frames."
+  metric_id: 9
+  report_type: RAW_DUMP
+  variable:
+  - metric_part: "frame_type_index"
+    index_labels:
+      labels:
+        0: "rx"
+        1: "tx"
+  - metric_part: "frame_count"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 106, 10)
+#####################################################################
+- id: 10
+  name: "Rx/Tx frame bytes"
+  description: "A daily report of the number of bytes for inbound (Rx) and outbound (Tx) frames."
+  metric_id: 10
+  report_type: RAW_DUMP
+  variable:
+  - metric_part: "frame_type_index"
+    index_labels:
+      labels:
+        0: "rx"
+        1: "tx"
+  - metric_part: "frame_bytes"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
 
