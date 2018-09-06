@@ -28,7 +28,7 @@ metric_configs:
       data_type: STRING
       default_encoding_id: 1
     "elapsed_millis":
-      description: "Elapsed time in milliseconds"
+      description: "Elapsed time in microseconds"
       data_type: INT
       default_encoding_id: 1
   meta_data:
@@ -55,7 +55,7 @@ metric_configs:
       data_type: STRING
       default_encoding_id: 1
     "elapsed_millis":
-      description: "Elapsed time in milliseconds"
+      description: "Elapsed time in microseconds"
       data_type: INT
       default_encoding_id: 1
   meta_data:
@@ -109,7 +109,7 @@ metric_configs:
       data_type: STRING
       default_encoding_id: 1
     "elapsed_millis":
-      description: "Elapsed time in milliseconds"
+      description: "Elapsed time in microseconds"
       data_type: INT
       default_encoding_id: 1
   meta_data:
@@ -138,6 +138,75 @@ metric_configs:
   meta_data:
     max_build_level: FISHFOOD
     expires_after: "2019/04/03"
+
+#####################################################################
+# Metric (1, 104, 6)
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 6
+  name: "ModuleDriver launch time"
+  description: "The time it takes for a module driver to start"
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+  parts:
+    "module_name":
+      description: "Name of module"
+      data_type: STRING
+      default_encoding_id: 1
+    "elapsed_millis":
+      description: "Elapsed time in microseconds"
+      data_type: INT
+      default_encoding_id: 1
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/05/02"
+
+#####################################################################
+# Metric (1, 104, 7)
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 7
+  name: "Time to start a new module"
+  description: "The time it takes to start a new module"
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+  parts:
+    "starting_mod_name":
+      description: "Name of the mod that is about to start"
+      data_type: STRING
+      default_encoding_id: 1
+    "elapsed_millis":
+      description: "Elapsed time in microseconds"
+      data_type: INT
+      default_encoding_id: 1
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/05/02"
+
+#####################################################################
+# Metric (1, 104, 8)
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 8
+  name: "Time to embed a new module"
+  description: "The time it takes to embed a new module"
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+  parts:
+    "embedding_mod_name":
+      description: "Name of the mod that is about to embed"
+      data_type: STRING
+      default_encoding_id: 1
+    "elapsed_millis":
+      description: "Elapsed time in microseconds"
+      data_type: INT
+      default_encoding_id: 1
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/05/02"
 
 #####################################################################
 # Encodings
@@ -248,6 +317,62 @@ report_configs:
   variable:
   - metric_part: "module_name"
   - metric_part: "error_name"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 104, 6)
+######################################################################
+- id: 6
+  name: "ModuleDriver launch time"
+  description: "The time it takes for a module driver to start"
+  report_type: RAW_DUMP
+  metric_id: 6
+  variable:
+  - metric_part: "module_name"
+  - metric_part: "elapsed_millis"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 104, 7)
+######################################################################
+- id: 7
+  name: "Time to start a new module"
+  description: "The time it takes to start a new module"
+  report_type: RAW_DUMP
+  metric_id: 7
+  variable:
+  - metric_part: "starting_mod_name"
+  - metric_part: "elapsed_millis"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+#####################################################################
+# Report Config (1, 104, 8)
+######################################################################
+- id: 8
+  name: "Time to embed a new module"
+  description: "The time it takes to embed a new module"
+  report_type: RAW_DUMP
+  metric_id: 8
+  variable:
+  - metric_part: "embedding_mod_name"
+  - metric_part: "elapsed_millis"
   scheduling:
     report_finalization_days: 3
     aggregation_epoch_type: DAY
