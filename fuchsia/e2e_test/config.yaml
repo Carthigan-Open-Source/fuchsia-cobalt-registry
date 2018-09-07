@@ -73,6 +73,17 @@ metric_configs:
       data_type: INDEX
       default_encoding_id: 6
 
+#### Metric (1, 1, 7)
+- id: 7
+  name: "Fuchsia Module Usage"
+  description: "This is a fictional metric used for the development of Cobalt."
+  time_zone_policy: LOCAL
+  parts:
+    "module":
+      description: "A string module identifier"
+      data_type: STRING
+      default_encoding_id: 7
+
 encoding_configs:
 #### EncodingConfig(1, 1, 1)
 - id: 1
@@ -130,7 +141,6 @@ encoding_configs:
     num_cohorts: 50
     num_bloom_bits: 32
 
-
 report_configs:
 #### ReportConfig (1, 1, 1)
 - id: 1
@@ -177,15 +187,6 @@ report_configs:
   metric_id: 5
   variable:
   - metric_part: "module"
-    rappor_candidates:
-      candidates:
-        - "module1"
-        - "moudle2"
-        - "module3"
-        - "module104"
-        - "module711"
-        - "module1212"
-        - "module1213"
 
 #### ReportConfig (1, 1, 6)
 - id: 6
@@ -209,3 +210,14 @@ report_configs:
     - "BOARD_NAME"
   variable:
   - metric_part: "url"
+
+  #### ReportConfig (1, 1, 8)
+- id: 8
+  name: "Large Fictional Module Usage"
+  description: "This is a fictional report used for the development of Cobalt."
+  metric_id: 7
+  variable:
+  - metric_part: "module"
+    rappor_candidates:
+      candidates:
+        - "use-demo-candidates=2000"
