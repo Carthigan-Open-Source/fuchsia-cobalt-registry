@@ -27,7 +27,7 @@ metric_configs:
       description: "Name of the link"
       data_type: STRING
       default_encoding_id: 1
-    "elapsed_millis":
+    "elapsed_micros":
       description: "Elapsed time in microseconds"
       data_type: INT
       default_encoding_id: 1
@@ -54,7 +54,7 @@ metric_configs:
       description: "Whether we are encoding or decoding"
       data_type: STRING
       default_encoding_id: 1
-    "elapsed_millis":
+    "elapsed_micros":
       description: "Elapsed time in microseconds"
       data_type: INT
       default_encoding_id: 1
@@ -108,7 +108,7 @@ metric_configs:
       description: "Name of the agent"
       data_type: STRING
       default_encoding_id: 1
-    "elapsed_millis":
+    "elapsed_micros":
       description: "Elapsed time in microseconds"
       data_type: INT
       default_encoding_id: 1
@@ -154,7 +154,7 @@ metric_configs:
       description: "Name of module"
       data_type: STRING
       default_encoding_id: 1
-    "elapsed_millis":
+    "elapsed_micros":
       description: "Elapsed time in microseconds"
       data_type: INT
       default_encoding_id: 1
@@ -177,7 +177,7 @@ metric_configs:
       description: "Name of the mod that is about to start"
       data_type: STRING
       default_encoding_id: 1
-    "elapsed_millis":
+    "elapsed_micros":
       description: "Elapsed time in microseconds"
       data_type: INT
       default_encoding_id: 1
@@ -200,7 +200,7 @@ metric_configs:
       description: "Name of the mod that is about to embed"
       data_type: STRING
       default_encoding_id: 1
-    "elapsed_millis":
+    "elapsed_micros":
       description: "Elapsed time in microseconds"
       data_type: INT
       default_encoding_id: 1
@@ -237,7 +237,7 @@ report_configs:
   variable:
   - metric_part: "module_name"
   - metric_part: "link_name"
-  - metric_part: "elapsed_millis"
+  - metric_part: "elapsed_micros"
   scheduling:
     report_finalization_days: 3
     aggregation_epoch_type: DAY
@@ -257,7 +257,7 @@ report_configs:
   variable:
   - metric_part: "entity_type"
   - metric_part: "serialization_type"
-  - metric_part: "elapsed_millis"
+  - metric_part: "elapsed_micros"
   scheduling:
     report_finalization_days: 3
     aggregation_epoch_type: DAY
@@ -297,7 +297,7 @@ report_configs:
   variable:
   - metric_part: "module_name"
   - metric_part: "agent_name"
-  - metric_part: "elapsed_millis"
+  - metric_part: "elapsed_micros"
   scheduling:
     report_finalization_days: 3
     aggregation_epoch_type: DAY
@@ -335,7 +335,7 @@ report_configs:
   metric_id: 6
   variable:
   - metric_part: "module_name"
-  - metric_part: "elapsed_millis"
+  - metric_part: "elapsed_micros"
   scheduling:
     report_finalization_days: 3
     aggregation_epoch_type: DAY
@@ -354,7 +354,7 @@ report_configs:
   metric_id: 7
   variable:
   - metric_part: "starting_mod_name"
-  - metric_part: "elapsed_millis"
+  - metric_part: "elapsed_micros"
   scheduling:
     report_finalization_days: 3
     aggregation_epoch_type: DAY
@@ -372,7 +372,7 @@ report_configs:
   metric_id: 8
   variable:
   - metric_part: "embedding_mod_name"
-  - metric_part: "elapsed_millis"
+  - metric_part: "elapsed_micros"
   scheduling:
     report_finalization_days: 3
     aggregation_epoch_type: DAY
