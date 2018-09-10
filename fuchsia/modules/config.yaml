@@ -10,10 +10,11 @@
 metric_configs:
 #####################################################################
 # Metric (1, 104, 1)
+# DEPRECATED: Please use Metric (1, 104, 9) instead.
 # Notes: We will use the no-op encoding.
 ######################################################################
 - id: 1
-  name: "Time to first Link(s)"
+  name: "Deprecated: Time to first Link(s)"
   description: "The time from module start to when we receive the first set of link data."
   time_zone_policy: UTC
   system_profile_field:
@@ -91,10 +92,11 @@ metric_configs:
 
 #####################################################################
 # Metric (1, 104, 4)
+# DEPRECATED: Please use Metric (1, 104, 10) instead.
 # Notes: We will use the no-op encoding.
 ######################################################################
 - id: 4
-  name: "Time to connect to agent"
+  name: "Deprecated: Time to connect to agent"
   description: "The time it takes for a module to connect to an agent"
   time_zone_policy: UTC
   system_profile_field:
@@ -209,6 +211,52 @@ metric_configs:
     expires_after: "2019/05/02"
 
 #####################################################################
+# Metric (1, 104, 9)
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 9
+  name: "Time to first Link(s)"
+  description: "The time from module start to when we receive the first set of link data."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+  parts:
+    "module_name":
+      description: "Name of module"
+      data_type: STRING
+      default_encoding_id: 1
+    "link":
+      description: "Index of the link enum (card_data or other)"
+      data_type: INDEX
+      default_encoding_id: 1
+    "elapsed_micros":
+      description: "Elapsed time in microseconds"
+      data_type: INT
+      default_encoding_id: 1
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/04/03"
+
+#####################################################################
+# Metric (1, 104, 10)
+# Notes: We will use the no-op encoding.
+######################################################################
+- id: 10
+  name: "Time to connect to agent"
+  description: "The time it takes for a module to connect to an agent"
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+  parts:
+    "elapsed_micros":
+      description: "Elapsed time in microseconds"
+      data_type: INT
+      default_encoding_id: 1
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/05/02"
+
+#####################################################################
 # Encodings
 ######################################################################
 
@@ -228,9 +276,10 @@ encoding_configs:
 report_configs:
 #####################################################################
 # Report Config (1, 104, 1)
+# DEPRECATED: Please use Report Config (1, 104, 9) instead.
 ######################################################################
 - id: 1
-  name: "Time to first Link(s)"
+  name: "Deprecated: Time to first Link(s)"
   description: "A raw dump of the time from module start to when we receive the first set of link data."
   report_type: RAW_DUMP
   metric_id: 1
@@ -288,9 +337,10 @@ report_configs:
 
 #####################################################################
 # Report Config (1, 104, 4)
+# DEPRECATED: Please use Report Config (1, 104, 10) instead.
 ######################################################################
 - id: 4
-  name: "Time to connect to agent"
+  name: "Deprecated: Time to connect to agent"
   description: "A raw dump of the time it takes for modules to connect to agents"
   report_type: RAW_DUMP
   metric_id: 4
@@ -372,6 +422,44 @@ report_configs:
   metric_id: 8
   variable:
   - metric_part: "embedding_mod_name"
+  - metric_part: "elapsed_micros"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 104, 9)
+######################################################################
+- id: 9
+  name: "Time to first Link(s)"
+  description: "A raw dump of the time from module start to when we receive the first set of link data."
+  report_type: RAW_DUMP
+  metric_id: 9
+  variable:
+  - metric_part: "module_name"
+  - metric_part: "link"
+  - metric_part: "elapsed_micros"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 104, 10)
+######################################################################
+- id: 10
+  name: "Time to connect to agent"
+  description: "A raw dump of the time it takes for modules to connect to agents"
+  report_type: RAW_DUMP
+  metric_id: 10
+  variable:
   - metric_part: "elapsed_micros"
   scheduling:
     report_finalization_days: 3
