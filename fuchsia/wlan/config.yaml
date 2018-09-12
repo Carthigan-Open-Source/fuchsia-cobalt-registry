@@ -52,15 +52,19 @@ metric_configs:
 # Notes: We will use the no-op encoding.
 #####################################################################
 - id: 3
-  name: "Association delay [msec]"
-  description: "Logs the time in milliseconds until a successful association."
+  name: "Association delay"
+  description: "Logs the duration of the entire IEEE 802.11 association process. This includes configuring the hardware (switching channels etc.) and exchanging Authentication and Association frames with the access point. Does not include the RSN handshake."
   time_zone_policy: UTC
   system_profile_field:
     - BOARD_NAME
     - PRODUCT_NAME
   parts:
+    "association_result_index":
+      description: "The index of the type of association result"
+      data_type: INDEX
+      default_encoding_id: 1
     "association_delay":
-      description: "Association time in milliseconds"
+      description: "Association time in microseconds"
       data_type: INT
       default_encoding_id: 1
   meta_data:
@@ -294,10 +298,14 @@ report_configs:
 #####################################################################
 - id: 3
   name: "Association delay"
-  description: "A daily report of the association time in milliseconds."
+  description: "A daily report of the duration of the entire IEEE 802.11 association process. This includes configuring the hardware (switching channels etc.) and exchanging Authentication and Association frames with the access point. Does not include the RSN handshake."
   metric_id: 3
   report_type: RAW_DUMP
   variable:
+  - metric_part: "association_result_index"
+    index_labels:
+      labels:
+        0: "success"
   - metric_part: "association_delay"
   scheduling:
     report_finalization_days: 3
