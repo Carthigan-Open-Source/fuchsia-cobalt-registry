@@ -27,3 +27,28 @@ metric_definitions:
   meta_data:
     max_release_stage: DEBUG
     expiration_date: "2019/08/27"
+
+#####################################################################
+# query_response
+#
+# This is a fictional metric used for the develoment of Cobalt.
+# We record the time it takes to respond to a fictional query.
+#####################################################################
+- metric_name: "query_response"
+  metric_type: CUSTOM
+  parts:
+    "wait_time":
+      description: "Time to process the query"
+      data_type: INT
+    "query":
+      description: "The query from the user"
+      data_type: STRING
+    "response":
+      description: "The response from the query handler"
+      data_type: STRING
+  reports:
+    - report_name: "query_response"
+      report_type: CUSTOM_RAW_DUMP
+  meta_data:
+    max_release_stage: DEBUG
+    expiration_date: "2019/09/13"
