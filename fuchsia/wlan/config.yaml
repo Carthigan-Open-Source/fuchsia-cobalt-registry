@@ -32,15 +32,19 @@ metric_configs:
 # Notes: We will use the no-op encoding.
 #####################################################################
 - id: 2
-  name: "Association retries"
-  description: "Logs the number of retries (consecutive failed attempts) until a successful association."
+  name: "RSNA delay"
+  description: "Logs the duration of the RSN association process."
   time_zone_policy: UTC
   system_profile_field:
     - BOARD_NAME
     - PRODUCT_NAME
   parts:
-    "association_retries":
-      description: "The number of association retries"
+    "rsna_result_index":
+      description: "The index of the type of RSNA result"
+      data_type: INDEX
+      default_encoding_id: 1
+    "rsna_delay":
+      description: "RSNA time in microseconds"
       data_type: INT
       default_encoding_id: 1
   meta_data:
@@ -279,12 +283,16 @@ report_configs:
 # Report Config (1, 106, 2)
 #####################################################################
 - id: 2
-  name: "Association retries"
-  description: "A daily report of the number of retries until a successful association."
+  name: "RSNA delay"
+  description: "A daily report of the duration of RSN association process."
   metric_id: 2
   report_type: RAW_DUMP
   variable:
-  - metric_part: "association_retries"
+  - metric_part: "rsna_result_index"
+    index_labels:
+      labels:
+        0: "success"
+  - metric_part: "rsna_delay"
   scheduling:
     report_finalization_days: 3
     aggregation_epoch_type: DAY
