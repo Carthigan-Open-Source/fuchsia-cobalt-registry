@@ -80,16 +80,16 @@ metric_configs:
 # Notes: We will use the no-op encoding.
 #####################################################################
 - id: 4
-  name: "Frequency band"
-  description: "Logs which frequency band is used for each connection."
+  name: "Scan delay"
+  description: "Logs the duration of the scanning process."
   time_zone_policy: UTC
   system_profile_field:
     - BOARD_NAME
     - PRODUCT_NAME
   parts:
-    "frequency_band_index":
-      description: "The index of the frequency band"
-      data_type: INDEX
+    "scan_delay":
+      description: "Scan time in microseconds"
+      data_type: INT
       default_encoding_id: 1
   meta_data:
     max_build_level: FISHFOOD
@@ -327,16 +327,12 @@ report_configs:
 # Report Config (1, 106, 4)
 #####################################################################
 - id: 4
-  name: "Frequency bands"
-  description: "A daily report of the number of connections were made on a given frequency band."
+  name: "Scan delay"
+  description: "A daily report of the duration of the scanning process."
   metric_id: 4
   report_type: RAW_DUMP
   variable:
-  - metric_part: "frequency_band_index"
-    index_labels:
-      labels:
-        0: "2.4 GHz"
-        1: "5 GHz"
+  - metric_part: "scan_delay"
   scheduling:
     report_finalization_days: 3
     aggregation_epoch_type: DAY
