@@ -241,6 +241,30 @@ metric_configs:
     max_build_level: FISHFOOD
     expires_after: "2019/07/19"
 
+#####################################################################
+# Metric (1, 106, 11)
+# Notes: We will use the no-op encoding.
+#####################################################################
+- id: 11
+  name: "Neighbor networks"
+  description: "Logs the number of neighbor networks."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+    - PRODUCT_NAME
+  parts:
+    "network_type_index":
+      description: "The index of the type of network"
+      data_type: INDEX
+      default_encoding_id: 1
+    "count":
+      description: "The number of neighbor networks"
+      data_type: INT
+      default_encoding_id: 1
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/07/19"
+
 
 #####################################################################
 # Encodings
@@ -476,6 +500,29 @@ report_configs:
         0: "rx"
         1: "tx"
   - metric_part: "frame_bytes"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 106, 11)
+#####################################################################
+- id: 11
+  name: "Neighbor networks"
+  description: "A daily report of the number of neighbor networks."
+  metric_id: 11
+  report_type: RAW_DUMP
+  variable:
+  - metric_part: "network_type_index"
+    index_labels:
+      labels:
+        0: "BSS"
+        1: "ESS"
+  - metric_part: "count"
   scheduling:
     report_finalization_days: 3
     aggregation_epoch_type: DAY
