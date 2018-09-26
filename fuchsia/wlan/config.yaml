@@ -265,6 +265,30 @@ metric_configs:
     max_build_level: FISHFOOD
     expires_after: "2019/07/19"
 
+#####################################################################
+# Metric (1, 106, 12)
+# Notes: We will use the no-op encoding.
+#####################################################################
+- id: 12
+  name: "WLAN standards"
+  description: "Logs the announced standards for the neighbor networks."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+    - PRODUCT_NAME
+  parts:
+    "wlan_standard_index":
+      description: "The index of the type of standard"
+      data_type: INDEX
+      default_encoding_id: 1
+    "count":
+      description: "The number of networks with that standard"
+      data_type: INT
+      default_encoding_id: 1
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/07/19"
+
 
 #####################################################################
 # Encodings
@@ -522,6 +546,32 @@ report_configs:
       labels:
         0: "BSS"
         1: "ESS"
+  - metric_part: "count"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 106, 12)
+#####################################################################
+- id: 12
+  name: "WLAN standards"
+  description: "A daily report of the announced standards for neighbor networks."
+  metric_id: 12
+  report_type: RAW_DUMP
+  variable:
+  - metric_part: "wlan_standard_index"
+    index_labels:
+      labels:
+        0: "802.11b"
+        1: "802.11g"
+        2: "802.11a"
+        3: "802.11n"
+        4: "802.11ac"
   - metric_part: "count"
   scheduling:
     report_finalization_days: 3
