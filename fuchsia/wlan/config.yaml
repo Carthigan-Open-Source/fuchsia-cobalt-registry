@@ -289,6 +289,26 @@ metric_configs:
     max_build_level: FISHFOOD
     expires_after: "2019/07/19"
 
+#####################################################################
+# Metric (1, 106, 13)
+# Notes: We will use the no-op encoding.
+#####################################################################
+- id: 13
+  name: "Primary channels"
+  description: "Logs the primary channels for neighbor networks."
+  time_zone_policy: UTC
+  system_profile_field:
+    - BOARD_NAME
+    - PRODUCT_NAME
+  parts:
+    "primary_channel":
+      description: "The primary channel of the network"
+      data_type: INT
+      default_encoding_id: 1
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/07/19"
+
 
 #####################################################################
 # Encodings
@@ -573,6 +593,24 @@ report_configs:
         3: "802.11n"
         4: "802.11ac"
   - metric_part: "count"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+#####################################################################
+# Report Config (1, 106, 13)
+#####################################################################
+- id: 13
+  name: "Primary channels"
+  description: "A daily report of the primary channels for neighbor networks."
+  metric_id: 13
+  report_type: RAW_DUMP
+  variable:
+  - metric_part: "primary_channel"
   scheduling:
     report_finalization_days: 3
     aggregation_epoch_type: DAY
