@@ -486,8 +486,11 @@ report_configs:
   - metric_part: "connection_result_index"
     index_labels:
       labels:
+        # Fuchsia defined error codes
         0: "success"
         1: "fail"
+        2: "NO_MATCHING_BSS_FOUND"
+        # IEEE error codes
         1000: "JOIN_FAILURE_TIMEOUT"
         2000: "AUTHENTICATION_REFUSED"
         2001: "AUTHENTICATION_ANTI_CLOGGING_TOKEN_REQUIRED"
@@ -502,6 +505,9 @@ report_configs:
         3005: "ASSOCIATION_REFUSED_BASIC_RATES_MISMATCH"
         3006: "ASSOCIATION_REJECTED_EMERGENCY_SERVICES_NOT_SUPPORTED"
         3007: "ASSOCIATION_REFUSED_TEMPORARILY"
+        4000: "SCAN_NOT_SUPPORTED"
+        4001: "SCAN_INVALID_ARGS"
+        4002: "SCAN_INTERNAL_ERROR"
   - metric_part: "connection_time"
   scheduling:
     report_finalization_days: 3
