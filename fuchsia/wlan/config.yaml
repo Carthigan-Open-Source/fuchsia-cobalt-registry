@@ -302,7 +302,12 @@ metric_configs:
     - PRODUCT_NAME
   parts:
     "primary_channel":
-      description: "The primary channel of the network"
+      # This will report channel x as <index x>
+      description: "The index of the primary channel of the network"
+      data_type: INDEX
+      default_encoding_id: 1
+    "count":
+      description: "The number of networks with that channel"
       data_type: INT
       default_encoding_id: 1
   meta_data:
@@ -611,6 +616,7 @@ report_configs:
   report_type: RAW_DUMP
   variable:
   - metric_part: "primary_channel"
+  - metric_part: "count"
   scheduling:
     report_finalization_days: 3
     aggregation_epoch_type: DAY
