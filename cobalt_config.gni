@@ -25,6 +25,12 @@ template("cobalt_config") {
     assert(false, "Exactly one of 'project_id' and 'project_name' must be defined")
   }
 
+  # TODO(zmbush): Change the default name to cobalt_config.pb
+  output_name = "cobalt_config.binproto"
+  if (defined(invoker.output_name)) {
+    output_name = invoker.output_name
+  }
+
   # Customer is Fuchsia
   customer_id = 1
 
@@ -40,7 +46,7 @@ template("cobalt_config") {
     cobalt_config_dir = "//third_party/cobalt_config"
 
     depfile = "$target_gen_dir/cobalt_config.d"
-    output_file = "$target_gen_dir/cobalt_config.binproto"
+    output_file = "$target_gen_dir/$output_name"
     outputs = [ output_file ]
     inputs = [
       "$cobalt_config_dir/projects.yaml",
