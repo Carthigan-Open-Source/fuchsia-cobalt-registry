@@ -1,0 +1,31 @@
+# Copyright 2018 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+metric_definitions:
+
+#####################################################################
+# logger_calls_made
+#
+# This metric will be used to count how much each type of event is logged.
+#####################################################################
+- metric_name: "logger_calls_made"
+  metric_type: EVENT_OCCURRED
+  event_types:
+    0: Unknown
+    1: LogEvent
+    2: LogEventCount
+    3: LogElapsedTime
+    4: LogFrameRate
+    5: LogMemoryUsage
+    6: LogIntHistogram
+    7: LogString
+    8: LogCustomEvent
+  max_event_type_index: 200
+  reports:
+    - report_name: "logger_calls_count"
+      report_type: SIMPLE_OCCURRENCE_COUNT
+      local_privacy_noise_level: SMALL
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2019/10/29"

@@ -1,3 +1,11 @@
+# Customer ID MaxInt32 is reserved for cobalt-internal metrics
+- customer_name: cobalt_internal
+  customer_id: 2147483647
+  projects:
+    - name: metrics
+      contact: cobalt-core@google.com
+      cobalt_version: 1
+
 - customer_name: fuchsia
   customer_id: 1
   projects:
