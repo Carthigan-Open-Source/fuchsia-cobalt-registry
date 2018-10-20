@@ -99,6 +99,28 @@ metric_configs:
     expires_after: "2019/02/06"
 
 #####################################################################
+# Metric (1, 101, 6)
+# Notes: We'll use no-op encoding for this metric. The meaning of each index is
+#        not specified here. See the definition of report config (1, 101, 6).
+######################################################################
+- id: 6
+  name: "Session agent events"
+  description: "Tracks crashes and restarts of session agents by their url."
+  time_zone_policy: UTC
+  parts:
+    "agent_url":
+      description: "The url of the session agent."
+      data_type: STRING
+      default_encoding_id: 2
+    "event_index":
+      description: "The index of the event that occurred."
+      data_type: INDEX
+      default_encoding_id: 2
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/10/22"
+
+#####################################################################
 # Encodings
 ######################################################################
 
@@ -223,6 +245,29 @@ report_configs:
   report_type: RAW_DUMP
   variable:
   - metric_part: "launch_time_micros"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-p101-mod-usage"
+
+#####################################################################
+# Report Config (1, 101, 6)
+######################################################################
+- id: 6
+  name: "Fuchsia Session Agent Daily Event Counts"
+  description: "A daily report of the counts of session agents events by URL."
+  metric_id: 6
+  report_type: RAW_DUMP
+  variable:
+  - metric_part: "agent_url"
+  - metric_part: "event_index"
+    index_labels:
+      labels:
+        0: "crash"
+        1: "crash limit reached"
   scheduling:
     report_finalization_days: 3
     aggregation_epoch_type: DAY
