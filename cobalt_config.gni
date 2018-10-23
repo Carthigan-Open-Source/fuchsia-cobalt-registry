@@ -6,7 +6,20 @@
 # configuration for a single project. Generates the binproto for this project.
 #
 # Args:
+#   customer_id: (default: 1) Override the customer for the config.
 #   project_id: numeric project_id of the project to generate the config of
+#   project_name: The string name of the project to use (cobalt v1.0 configs
+#                 only)
+#   output_name: full filename (with extension) for the output (only supports 1
+#                generation type at a time, unless add_extensions is specified)
+#   add_extensions: (default: false) Should the generator append file extensions
+#                   to output_name.
+#   generate_binarypb: (default: true) should we generate a *.pb file with a
+#                      binary representation of the config.
+#   generate_cc: (default: false) Should we generate a *.h file and a library.
+#   generate_dart: (default: false) Should we generate a dart library.
+#
+# Note: Other args are forwarded to dart_library when generate_dart is true.
 #
 # example usage:
 #
@@ -15,28 +28,96 @@
 # }
 
 template("cobalt_config") {
-  if (defined(invoker.project_id) && !defined(invoker.project_name)) {
-    project_id = invoker.project_id
-  }
-  else if (!defined(invoker.project_id) && defined(invoker.project_name)) {
-    project_name = invoker.project_name
-  }
-  else {
-    assert(false, "Exactly one of 'project_id' and 'project_name' must be defined")
+  # Customer is Fuchsia
+  customer_id = 1
+  if (defined(invoker.customer_id)) {
+    customer_id = invoker.customer_id
   }
 
-  # TODO(zmbush): Change the default name to cobalt_config.pb
-  output_name = "cobalt_config.binproto"
+  if (defined(invoker.project_id) && !defined(invoker.project_name)) {
+    project_id = invoker.project_id
+  } else if (!defined(invoker.project_id) && defined(invoker.project_name)) {
+    project_name = invoker.project_name
+  } else {
+    assert(false,
+           "Exactly one of 'project_id' and 'project_name' must be defined")
+  }
+
+  # TODO(zmbush): Clean up output_file_overridden when output_name is no longer
+  # used with an extension (all cases of output_name should also have
+  # add_extensions set)
+  output_name = "cobalt_config"
+  output_file_overridden = false
   if (defined(invoker.output_name)) {
+    output_file_overridden = true
     output_name = invoker.output_name
   }
 
-  # Customer is Fuchsia
-  customer_id = 1
+  if (defined(invoker.add_extensions)) {
+    output_file_overridden = !invoker.add_extensions
+  }
 
-  action(target_name) {
-    config_parser_target = "//third_party/cobalt/config/config_parser/src:bin($host_toolchain)"
-    config_parser_bin = get_label_info(config_parser_target, "root_out_dir") + "/config_parser"
+  if (defined(invoker.generate_binarypb)) {
+    generate_binarypb = invoker.generate_binarypb
+  } else {
+    generate_binarypb = true
+  }
+
+  if (defined(invoker.generate_cc)) {
+    generate_cc = invoker.generate_cc
+  } else {
+    generate_cc = false
+  }
+
+  if (defined(invoker.generate_dart)) {
+    generate_dart = invoker.generate_dart
+  } else {
+    generate_dart = false
+  }
+
+  out_format = ""
+  generated_files = []
+  gen_library = false
+  if (generate_binarypb) {
+    out_format = "${out_format}bin "
+    if (output_file_overridden) {
+      generated_files += [ "$target_gen_dir/$output_name" ]
+    } else {
+      generated_files += [ "$target_gen_dir/$output_name.pb" ]
+    }
+  }
+  if (generate_cc) {
+    gen_library = true
+    out_format = "${out_format}cpp "
+    cc_source_file = "$target_gen_dir/$output_name.h"
+    if (output_file_overridden) {
+      cc_source_file = "$target_gen_dir/$output_name"
+    }
+    generated_files += [ cc_source_file ]
+  }
+  if (generate_dart) {
+    gen_library = true
+    out_format = "${out_format}dart "
+    dart_out_dir = "$target_gen_dir/${target_name}_package"
+    dart_src_dir = "$dart_out_dir/lib"
+    dart_library_name = target_name
+    dart_source_file = "$dart_src_dir/$output_name.dart"
+    if (output_file_overridden) {
+      dart_source_file = "$dart_src_dir/$output_name"
+    }
+    generated_files += [ dart_source_file ]
+  }
+
+  action_name = target_name
+  if (gen_library) {
+    action_name = "${target_name}_gen"
+  }
+
+  action(action_name) {
+    config_parser_target =
+        "//third_party/cobalt/config/config_parser/src:bin($host_toolchain)"
+    config_parser_bin =
+        get_label_info(config_parser_target, "root_out_dir") + "/config_parser"
 
     config_validator_target =
         "//third_party/cobalt/config/validation:validate($host_toolchain)"
@@ -46,8 +127,7 @@ template("cobalt_config") {
     cobalt_config_dir = "//third_party/cobalt_config"
 
     depfile = "$target_gen_dir/cobalt_config.d"
-    output_file = "$target_gen_dir/$output_name"
-    outputs = [ output_file ]
+    outputs = generated_files
     inputs = [
       "$cobalt_config_dir/projects.yaml",
       config_validator_bin,
@@ -55,8 +135,6 @@ template("cobalt_config") {
 
     script = config_parser_bin
     args = [
-      "-output_file",
-      rebase_path(output_file, root_build_dir),
       "-dep_file",
       rebase_path(depfile, root_build_dir),
       "-config_dir",
@@ -65,18 +143,41 @@ template("cobalt_config") {
       "$customer_id",
       "-config_validator_bin",
       rebase_path(config_validator_bin, root_build_dir),
+      "-out_format",
+      "$out_format",
     ]
+
+    if (output_file_overridden) {
+      output_file = "$target_gen_dir/$output_name"
+      args += [
+        "-output_file",
+        rebase_path(output_file, root_build_dir),
+      ]
+    } else {
+      args += [
+        "-out_filename",
+        "$output_name",
+        "-out_dir",
+        rebase_path(target_gen_dir, root_build_dir),
+      ]
+    }
 
     if (defined(project_id)) {
       args += [
         "-project_id",
-        "$project_id"
+        "$project_id",
       ]
-    }
-    else {
+    } else {
       args += [
         "-project_name",
-        "$project_name"
+        "$project_name",
+      ]
+    }
+
+    if (generate_dart) {
+      args += [
+        "-dart_out_dir",
+        rebase_path(dart_src_dir, root_build_dir),
       ]
     }
 
@@ -84,5 +185,79 @@ template("cobalt_config") {
       config_parser_target,
       config_validator_target,
     ]
+  }
+
+  if (generate_cc) {
+    cclib = "${target_name}_cc"
+
+    source_set(cclib) {
+      sources = [
+        rebase_path(cc_source_file, root_build_dir),
+      ]
+
+      deps = [
+        ":$action_name",
+      ]
+    }
+  }
+
+  if (generate_dart) {
+    import("//build/dart/dart_library.gni")
+
+    dartlib = "${target_name}_dartlib"
+
+    copy_pubspec_target_name = "${dartlib}_copy_pubspec"
+    copy_options_target_name = "${dartlib}_copy_options"
+
+    copy(copy_pubspec_target_name) {
+      sources = [
+        "//build/dart/empty_pubspec.yaml",
+      ]
+
+      outputs = [
+        "$dart_out_dir/pubspec.yaml",
+      ]
+    }
+
+    copy(copy_options_target_name) {
+      sources = [
+        "//topaz/tools/analysis_options.yaml",
+      ]
+
+      outputs = [
+        "$dart_out_dir/analysis_options.yaml",
+      ]
+    }
+
+    dart_library(dartlib) {
+      forward_variables_from(invoker,
+                             [
+                               "testonly",
+                               "sdk_category",
+                               "visibility",
+                             ])
+
+      package_root = dart_out_dir
+
+      package_name = dart_library_name
+
+      sources = [
+        rebase_path(dart_source_file, dart_src_dir),
+      ]
+
+      if (defined(invoker.deps)) {
+        deps += invoker.deps
+      }
+
+      if (defined(invoker.public_deps)) {
+        deps += invoker.public_deps
+      }
+
+      non_dart_deps = [
+        ":$copy_options_target_name",
+        ":$copy_pubspec_target_name",
+        ":$action_name",
+      ]
+    }
   }
 }
