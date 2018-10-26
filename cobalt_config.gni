@@ -126,7 +126,7 @@ template("cobalt_config") {
 
     cobalt_config_dir = "//third_party/cobalt_config"
 
-    depfile = "$target_gen_dir/cobalt_config.d"
+    depfile = "$target_gen_dir/$action_name.d"
     outputs = generated_files
     inputs = [
       "$cobalt_config_dir/projects.yaml",
