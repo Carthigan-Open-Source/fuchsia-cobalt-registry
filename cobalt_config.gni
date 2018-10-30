@@ -10,14 +10,15 @@
 #   project_id: numeric project_id of the project to generate the config of
 #   project_name: The string name of the project to use (cobalt v1.0 configs
 #                 only)
-#   output_name: full filename (with extension) for the output (only supports 1
-#                generation type at a time, unless add_extensions is specified)
-#   add_extensions: (default: false) Should the generator append file extensions
-#                   to output_name.
+#   output_name: base of the filename for the output
+#   use_target_name: (default: false) Should we use the target_name as
+#                    output_name (if output_name is not specified). Otherwise,
+#                    default to "cobalt_config"
 #   generate_binarypb: (default: true) should we generate a *.pb file with a
 #                      binary representation of the config.
 #   generate_cc: (default: false) Should we generate a *.cb.h file and a library.
 #   generate_dart: (default: false) Should we generate a dart library.
+#   generate_rust: (default: false) Should we generate a rust crate.
 #
 # Note: Other args are forwarded to dart_library when generate_dart is true.
 #
@@ -27,13 +28,14 @@
 #   project_id = 2
 # }
 
-template("cobalt_config") {
-  group_deps = []
+import("//build/rust/rustc_library.gni")
 
-  # Customer is Fuchsia
-  customer_id = 1
+template("cobalt_config") {
   if (defined(invoker.customer_id)) {
     customer_id = invoker.customer_id
+  } else {
+    # Customer is Fuchsia
+    customer_id = 1
   }
 
   if (defined(invoker.project_id) && !defined(invoker.project_name)) {
@@ -45,14 +47,10 @@ template("cobalt_config") {
            "Exactly one of 'project_id' and 'project_name' must be defined")
   }
 
-  namespace = ""
   if (defined(invoker.namespace)) {
     namespace = invoker.namespace
-  }
-
-  output_name = "cobalt_config"
-  if (defined(invoker.output_name)) {
-    output_name = invoker.output_name
+  } else {
+    namespace = ""
   }
 
   if (defined(invoker.add_extensions)) {
@@ -77,6 +75,28 @@ template("cobalt_config") {
     generate_dart = false
   }
 
+  if (defined(invoker.generate_rust)) {
+    generate_rust = invoker.generate_rust
+  } else {
+    generate_rust = false
+  }
+
+  if (defined(invoker.output_name)) {
+    output_name = invoker.output_name
+  } else {
+    if (defined(invoker.use_target_name)) {
+      use_target_name = invoker.use_target_name
+    } else {
+      use_target_name = false
+    }
+
+    if (use_target_name) {
+      output_name = target_name
+    } else {
+      output_name = "cobalt_config"
+    }
+  }
+
   out_format = ""
   generated_files = []
   if (generate_binarypb) {
@@ -96,9 +116,15 @@ template("cobalt_config") {
     dart_source_file = "$dart_src_dir/$output_name.dart"
     generated_files += [ dart_source_file ]
   }
+  if (generate_rust) {
+    out_format = "${out_format}rust "
+    rust_source_file = "$target_gen_dir/$output_name.rs"
+    generated_files += [ rust_source_file ]
+  }
 
   gen_target_name = "${target_name}_gen"
-  group_deps += [ ":${gen_target_name}" ]
+  group_deps = [ ":${gen_target_name}" ]
+
   action(gen_target_name) {
     config_parser_target =
         "//third_party/cobalt/config/config_parser/src:bin($host_toolchain)"
@@ -112,7 +138,7 @@ template("cobalt_config") {
 
     cobalt_config_dir = "//third_party/cobalt_config"
 
-    depfile = "$target_gen_dir/$target_name.d"
+    depfile = "$target_gen_dir/$output_name.d"
     outputs = generated_files
     inputs = [
       "$cobalt_config_dir/projects.yaml",
@@ -244,6 +270,21 @@ template("cobalt_config") {
         ":$copy_pubspec_target_name",
         ":$gen_target_name",
       ]
+    }
+  }
+
+  if (generate_rust) {
+    rust_library_name = target_name
+    rustlib = "${target_name}_rustlib"
+    group_deps += [ ":${rustlib}" ]
+    rustc_library(rustlib) {
+      name = rust_library_name
+
+      version = "1.0.0"
+      edition = "2018"
+      source_root = rebase_path(rust_source_file, root_build_dir)
+
+      non_rust_deps = [ ":$gen_target_name" ]
     }
   }
 
