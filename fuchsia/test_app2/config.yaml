@@ -14,12 +14,12 @@ metric_definitions:
 #####################################################################
 - metric_name: "error_occurred"
   metric_type: EVENT_OCCURRED
-  event_types:
+  event_codes:
     0: OK
     1: InvalidArugment
     2: FailedPrecondition
     9: Unknown
-  max_event_type_index: 9
+  max_event_code: 9
   reports:
     - report_name: "error_counts"
       report_type: SIMPLE_OCCURRENCE_COUNT
