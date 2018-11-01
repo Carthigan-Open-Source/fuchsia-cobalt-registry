@@ -48,18 +48,13 @@ template("cobalt_config") {
     namespace = invoker.namespace
   }
 
-  # TODO(zmbush): Clean up output_file_overridden when output_name is no longer
-  # used with an extension (all cases of output_name should also have
-  # add_extensions set)
   output_name = "cobalt_config"
-  output_file_overridden = false
   if (defined(invoker.output_name)) {
-    output_file_overridden = true
     output_name = invoker.output_name
   }
 
   if (defined(invoker.add_extensions)) {
-    output_file_overridden = !invoker.add_extensions
+    not_needed(invoker, [ "add_extensions" ])
   }
 
   if (defined(invoker.generate_binarypb)) {
@@ -85,19 +80,12 @@ template("cobalt_config") {
   gen_library = false
   if (generate_binarypb) {
     out_format = "${out_format}bin "
-    if (output_file_overridden) {
-      generated_files += [ "$target_gen_dir/$output_name" ]
-    } else {
-      generated_files += [ "$target_gen_dir/$output_name.pb" ]
-    }
+    generated_files += [ "$target_gen_dir/$output_name.pb" ]
   }
   if (generate_cc) {
     gen_library = true
     out_format = "${out_format}cpp "
     cc_source_file = "$target_gen_dir/$output_name.h"
-    if (output_file_overridden) {
-      cc_source_file = "$target_gen_dir/$output_name"
-    }
     generated_files += [ cc_source_file ]
   }
   if (generate_dart) {
@@ -107,9 +95,6 @@ template("cobalt_config") {
     dart_src_dir = "$dart_out_dir/lib"
     dart_library_name = target_name
     dart_source_file = "$dart_src_dir/$output_name.dart"
-    if (output_file_overridden) {
-      dart_source_file = "$dart_src_dir/$output_name"
-    }
     generated_files += [ dart_source_file ]
   }
 
@@ -150,27 +135,16 @@ template("cobalt_config") {
       rebase_path(config_validator_bin, root_build_dir),
       "-out_format",
       "$out_format",
+      "-out_filename",
+      "$output_name",
+      "-out_dir",
+      rebase_path(target_gen_dir, root_build_dir),
     ]
 
     if (namespace != "") {
       args += [
         "-namespace",
         "${namespace}",
-      ]
-    }
-
-    if (output_file_overridden) {
-      output_file = "$target_gen_dir/$output_name"
-      args += [
-        "-output_file",
-        rebase_path(output_file, root_build_dir),
-      ]
-    } else {
-      args += [
-        "-out_filename",
-        "$output_name",
-        "-out_dir",
-        rebase_path(target_gen_dir, root_build_dir),
       ]
     }
 
