@@ -43,6 +43,11 @@ template("cobalt_config") {
            "Exactly one of 'project_id' and 'project_name' must be defined")
   }
 
+  namespace = ""
+  if (defined(invoker.namespace)) {
+    namespace = invoker.namespace
+  }
+
   # TODO(zmbush): Clean up output_file_overridden when output_name is no longer
   # used with an extension (all cases of output_name should also have
   # add_extensions set)
@@ -146,6 +151,13 @@ template("cobalt_config") {
       "-out_format",
       "$out_format",
     ]
+
+    if (namespace != "") {
+      args += [
+        "-namespace",
+        "${namespace}",
+      ]
+    }
 
     if (output_file_overridden) {
       output_file = "$target_gen_dir/$output_name"
