@@ -28,6 +28,8 @@
 # }
 
 template("cobalt_config") {
+  group_deps = []
+
   # Customer is Fuchsia
   customer_id = 1
   if (defined(invoker.customer_id)) {
@@ -77,19 +79,16 @@ template("cobalt_config") {
 
   out_format = ""
   generated_files = []
-  gen_library = false
   if (generate_binarypb) {
     out_format = "${out_format}bin "
     generated_files += [ "$target_gen_dir/$output_name.pb" ]
   }
   if (generate_cc) {
-    gen_library = true
     out_format = "${out_format}cpp "
     cc_source_file = "$target_gen_dir/$output_name.cb.h"
     generated_files += [ cc_source_file ]
   }
   if (generate_dart) {
-    gen_library = true
     out_format = "${out_format}dart "
     dart_out_dir = "$target_gen_dir/${target_name}_package"
     dart_src_dir = "$dart_out_dir/lib"
@@ -98,12 +97,9 @@ template("cobalt_config") {
     generated_files += [ dart_source_file ]
   }
 
-  action_name = target_name
-  if (gen_library) {
-    action_name = "${target_name}_gen"
-  }
-
-  action(action_name) {
+  gen_target_name = "${target_name}_gen"
+  group_deps += [ ":${gen_target_name}" ]
+  action(gen_target_name) {
     config_parser_target =
         "//third_party/cobalt/config/config_parser/src:bin($host_toolchain)"
     config_parser_bin =
@@ -116,7 +112,7 @@ template("cobalt_config") {
 
     cobalt_config_dir = "//third_party/cobalt_config"
 
-    depfile = "$target_gen_dir/$action_name.d"
+    depfile = "$target_gen_dir/$target_name.d"
     outputs = generated_files
     inputs = [
       "$cobalt_config_dir/projects.yaml",
@@ -175,6 +171,7 @@ template("cobalt_config") {
 
   if (generate_cc) {
     cclib = "${target_name}_cc"
+    group_deps += [ ":${cclib}" ]
 
     source_set(cclib) {
       sources = [
@@ -182,7 +179,7 @@ template("cobalt_config") {
       ]
 
       deps = [
-        ":$action_name",
+        ":$gen_target_name",
       ]
     }
   }
@@ -191,6 +188,7 @@ template("cobalt_config") {
     import("//build/dart/dart_library.gni")
 
     dartlib = "${target_name}_dartlib"
+    group_deps += [ ":${dartlib}" ]
 
     copy_pubspec_target_name = "${dartlib}_copy_pubspec"
     copy_options_target_name = "${dartlib}_copy_options"
@@ -242,8 +240,13 @@ template("cobalt_config") {
       non_dart_deps = [
         ":$copy_options_target_name",
         ":$copy_pubspec_target_name",
-        ":$action_name",
+        ":$gen_target_name",
       ]
     }
+  }
+
+  group(target_name) {
+    forward_variables_from(invoker, [ "testonly" ])
+    public_deps = group_deps
   }
 }
