@@ -16,7 +16,7 @@
 #                   to output_name.
 #   generate_binarypb: (default: true) should we generate a *.pb file with a
 #                      binary representation of the config.
-#   generate_cc: (default: false) Should we generate a *.h file and a library.
+#   generate_cc: (default: false) Should we generate a *.cb.h file and a library.
 #   generate_dart: (default: false) Should we generate a dart library.
 #
 # Note: Other args are forwarded to dart_library when generate_dart is true.
@@ -85,7 +85,7 @@ template("cobalt_config") {
   if (generate_cc) {
     gen_library = true
     out_format = "${out_format}cpp "
-    cc_source_file = "$target_gen_dir/$output_name.h"
+    cc_source_file = "$target_gen_dir/$output_name.cb.h"
     generated_files += [ cc_source_file ]
   }
   if (generate_dart) {
