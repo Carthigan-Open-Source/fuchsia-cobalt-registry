@@ -12,7 +12,8 @@ metric_definitions:
 # We produce a simple daily histogram of the various error types,
 # employing local differential privacy.
 #####################################################################
-- metric_name: error_occurred
+- id: 1
+  metric_name: error_occurred
   metric_type: EVENT_OCCURRED
   event_codes:
     0: OK
@@ -34,7 +35,8 @@ metric_definitions:
 # This is a fictional metric used for the development of Cobalt.
 # We log how many times a cache miss occurs, noting the type of FS.
 #####################################################################
-- metric_name: file_system_cache_misses
+- id: 2
+  metric_name: file_system_cache_misses
   metric_type: EVENT_COUNT
   event_codes:
     0: "NotEncrypted"
@@ -57,7 +59,8 @@ metric_definitions:
 # This is a fictional metric used for the development of Cobalt.
 # We record the time it takes to respond to a fictional query.
 #####################################################################
-- metric_name: query_response
+- id: 3
+  metric_name: query_response
   metric_type: CUSTOM
   parts:
     "wait_time":
