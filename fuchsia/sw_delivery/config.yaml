@@ -1,0 +1,122 @@
+# This file contains the registered metric, encoding and report configurations for Cobalt for
+# customer: fuchsia (customer_id = 1)
+# project: sw_delivery (project_id = 108)
+
+metric_configs:
+
+# Metric (1, 108, 1)
+- id: 1
+  name: "System Up To Date"
+  description: "An update check was performed, but the system is already running the latest version"
+  time_zone_policy: LOCAL
+  parts:
+    "initiator":
+      description: "What initiated the update check (auto-update, user, etc)"
+      data_type: INDEX
+      default_encoding_id: 1
+    "version":
+      # TODO(PKG-343) replace version field with a system profile field
+      description: "merkle root of system package"
+      data_type: STRING
+      default_encoding_id: 1
+    "when":
+      description: "hour of day that the update check was performed (local time)"
+      data_type: INDEX
+      default_encoding_id: 1
+  system_profile_field:
+    - BOARD_NAME
+    - PRODUCT_NAME
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/11/01"
+
+# Metric (1, 108, 2)
+- id: 2
+  name: "OTA Start"
+  description: "An update is available and is being applied"
+  time_zone_policy: LOCAL
+  parts:
+    "initiator":
+      description: "What initiated the update check (auto-update, user, etc)"
+      data_type: INDEX
+      default_encoding_id: 1
+    "source":
+      # TODO(PKG-343) replace version field with a system profile field
+      description: "merkle root of current system package"
+      data_type: STRING
+      default_encoding_id: 1
+    "target":
+      description: "merkle root of target system package"
+      data_type: STRING
+      default_encoding_id: 1
+    "when":
+      description: "hour of day that the update was triggered (local time)"
+      data_type: INDEX
+      default_encoding_id: 1
+  system_profile_field:
+    - BOARD_NAME
+    - PRODUCT_NAME
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/11/01"
+
+
+encoding_configs:
+
+# Encoding Config (1, 108, 1)
+- id: 1
+  no_op_encoding: {}
+
+
+report_configs:
+
+# Report Config (1, 108, 1)
+- id: 1
+  name: "System Up To Date"
+  description: "A daily report of 'System Up To Date' observations"
+  metric_id: 1
+  report_type: RAW_DUMP
+  variable:
+  - metric_part: "initiator"
+    index_labels:
+      labels:
+         0: "Automatic update check"
+         1: "User initiated check"
+  - metric_part: "version"
+  - metric_part: "when"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  system_profile_field:
+    - BOARD_NAME
+    - PRODUCT_NAME
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
+
+# Report Config (1, 108, 2)
+- id: 2
+  name: "OTA Start"
+  description: "A daily report of 'OTA Start' observations"
+  metric_id: 2
+  report_type: RAW_DUMP
+  variable:
+  - metric_part: "initiator"
+    index_labels:
+      labels:
+         0: "Automatic update check"
+         1: "User initiated check"
+  - metric_part: "source"
+  - metric_part: "target"
+  - metric_part: "when"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  system_profile_field:
+    - BOARD_NAME
+    - PRODUCT_NAME
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
