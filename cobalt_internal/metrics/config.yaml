@@ -9,8 +9,7 @@ metric_definitions:
 #
 # This metric will be used to count how much each type of event is logged.
 #####################################################################
-- id: 1
-  metric_name: "logger_calls_made"
+- metric_name: "logger_calls_made"
   metric_type: EVENT_OCCURRED
   event_codes:
     0: Unknown
