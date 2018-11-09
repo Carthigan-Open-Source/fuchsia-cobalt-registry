@@ -177,10 +177,10 @@ template("cobalt_config") {
       output_name = cclib
 
       sources = [
-        rebase_path(cc_source_file, root_build_dir),
+        cc_source_file,
       ]
 
-      deps = [
+      public_deps = [
         ":$gen_target_name",
       ]
     }
