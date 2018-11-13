@@ -22,13 +22,13 @@
 #
 # example usage:
 #
-# cobalt_config("generate_testapp_config") {
+# metrics_registry("generate_testapp_config") {
 #   project_id = 2
 # }
 
 import("//build/rust/rustc_library.gni")
 
-template("cobalt_config") {
+template("metrics_registry") {
   if (defined(invoker.global)) {
     global = invoker.global
   } else {
