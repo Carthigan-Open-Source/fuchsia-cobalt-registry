@@ -53,10 +53,6 @@ template("cobalt_config") {
     namespace = ""
   }
 
-  if (defined(invoker.add_extensions)) {
-    not_needed(invoker, [ "add_extensions" ])
-  }
-
   if (defined(invoker.generate_binarypb)) {
     generate_binarypb = invoker.generate_binarypb
   } else {
