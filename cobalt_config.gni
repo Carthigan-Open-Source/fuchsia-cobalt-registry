@@ -1,0 +1,9 @@
+# This is a thin wrapper around metrics_config
+
+import("//third_party/cobalt_config/metrics_registry.gni")
+
+template("cobalt_config") {
+  metrics_registry(target_name) {
+    forward_variables_from(invoker, "*")
+  }
+}
