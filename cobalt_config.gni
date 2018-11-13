@@ -11,9 +11,6 @@
 #   project_name: The string name of the project to use (cobalt v1.0 configs
 #                 only)
 #   output_name: base of the filename for the output
-#   use_target_name: (default: false) Should we use the target_name as
-#                    output_name (if output_name is not specified). Otherwise,
-#                    default to "cobalt_config"
 #   generate_binarypb: (default: true) should we generate a *.pb file with a
 #                      binary representation of the config.
 #   generate_cc: (default: false) Should we generate a *.cb.h file and a library.
@@ -77,20 +74,14 @@ template("cobalt_config") {
     generate_rust = false
   }
 
+  if (defined(invoker.use_target_name)) {
+    not_needed(invoker, [ "use_target_name" ])
+  }
+
   if (defined(invoker.output_name)) {
     output_name = invoker.output_name
   } else {
-    if (defined(invoker.use_target_name)) {
-      use_target_name = invoker.use_target_name
-    } else {
-      use_target_name = false
-    }
-
-    if (use_target_name) {
-      output_name = target_name
-    } else {
-      output_name = "cobalt_config"
-    }
+    output_name = target_name
   }
 
   out_format = ""
