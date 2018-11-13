@@ -6,6 +6,7 @@
 # configuration for a single project. Generates the binproto for this project.
 #
 # Args:
+#   global: (default: false) Should generate the global config.
 #   customer_id: (default: 1) Override the customer for the config.
 #   project_id: numeric project_id of the project to generate the config of
 #   project_name: The string name of the project to use (cobalt v1.0 configs
@@ -28,9 +29,15 @@
 import("//build/rust/rustc_library.gni")
 
 template("cobalt_config") {
+  if (defined(invoker.global)) {
+    global = invoker.global
+  } else {
+    global = false
+  }
+
   if (defined(invoker.customer_id)) {
     customer_id = invoker.customer_id
-  } else {
+  } else if (!global) {
     # Customer is Fuchsia
     customer_id = 1
   }
@@ -40,8 +47,9 @@ template("cobalt_config") {
   } else if (!defined(invoker.project_id) && defined(invoker.project_name)) {
     project_name = invoker.project_name
   } else {
-    assert(false,
-           "Exactly one of 'project_id' and 'project_name' must be defined")
+    assert(
+        global,
+        "Exactly one of 'project_id' and 'project_name' or 'global' must be defined")
   }
 
   if (defined(invoker.namespace)) {
@@ -73,6 +81,10 @@ template("cobalt_config") {
   } else {
     generate_rust = false
   }
+
+  assert(!global || (generate_binarypb && !generate_cc && !generate_dart &&
+                         !generate_rust),
+         "Using 'global' only supports generate_binarypb")
 
   if (defined(invoker.use_target_name)) {
     not_needed(invoker, [ "use_target_name" ])
@@ -138,8 +150,6 @@ template("cobalt_config") {
       rebase_path(depfile, root_build_dir),
       "-config_dir",
       rebase_path(cobalt_config_dir, root_build_dir),
-      "-customer_id",
-      "$customer_id",
       "-config_validator_bin",
       rebase_path(config_validator_bin, root_build_dir),
       "-out_format",
@@ -149,6 +159,13 @@ template("cobalt_config") {
       "-out_dir",
       rebase_path(target_gen_dir, root_build_dir),
     ]
+
+    if (defined(customer_id)) {
+      args += [
+        "-customer_id",
+        "$customer_id",
+      ]
+    }
 
     if (namespace != "") {
       args += [
@@ -162,7 +179,7 @@ template("cobalt_config") {
         "-project_id",
         "$project_id",
       ]
-    } else {
+    } else if (defined(project_name)) {
       args += [
         "-project_name",
         "$project_name",
