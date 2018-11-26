@@ -331,7 +331,7 @@ report_configs:
   - metric_part: "latency"
   scheduling:
     report_finalization_days: 3
-    aggregation_epoch_type: WEEK
+    aggregation_epoch_type: DAY
 #####################################################################
 # Report Config (1, 107, 2)
 #####################################################################
@@ -344,7 +344,7 @@ report_configs:
   - metric_part: "latency"
   scheduling:
     report_finalization_days: 3
-    aggregation_epoch_type: WEEK
+    aggregation_epoch_type: DAY
 #####################################################################
 # Report Config (1, 107, 3)
 #####################################################################
@@ -357,7 +357,7 @@ report_configs:
   - metric_part: "latency"
   scheduling:
     report_finalization_days: 3
-    aggregation_epoch_type: WEEK
+    aggregation_epoch_type: DAY
 #####################################################################
 # Report Config (1, 107, 4)
 #####################################################################
@@ -370,7 +370,7 @@ report_configs:
   - metric_part: "latency"
   scheduling:
     report_finalization_days: 3
-    aggregation_epoch_type: WEEK
+    aggregation_epoch_type: DAY
 #####################################################################
 # Report Config (1, 107, 5)
 #####################################################################
@@ -383,7 +383,7 @@ report_configs:
   - metric_part: "latency"
   scheduling:
     report_finalization_days: 3
-    aggregation_epoch_type: WEEK
+    aggregation_epoch_type: DAY
 #####################################################################
 # Report Config (1, 107, 6)
 #####################################################################
@@ -396,7 +396,7 @@ report_configs:
   - metric_part: "latency"
   scheduling:
     report_finalization_days: 3
-    aggregation_epoch_type: WEEK
+    aggregation_epoch_type: DAY
 #####################################################################
 # Report Config (1, 107, 7)
 #####################################################################
@@ -409,7 +409,7 @@ report_configs:
   - metric_part: "latency"
   scheduling:
     report_finalization_days: 3
-    aggregation_epoch_type: WEEK
+    aggregation_epoch_type: DAY
 #####################################################################
 # Report Config (1, 107, 8)
 #####################################################################
@@ -422,7 +422,7 @@ report_configs:
   - metric_part: "latency"
   scheduling:
     report_finalization_days: 3
-    aggregation_epoch_type: WEEK
+    aggregation_epoch_type: DAY
 #####################################################################
 # Report Config (1, 107, 9)
 #####################################################################
@@ -435,7 +435,7 @@ report_configs:
   - metric_part: "latency"
   scheduling:
     report_finalization_days: 3
-    aggregation_epoch_type: WEEK
+    aggregation_epoch_type: DAY
 #####################################################################
 # Report Config (1, 107, 10)
 #####################################################################
@@ -448,7 +448,7 @@ report_configs:
   - metric_part: "latency"
   scheduling:
     report_finalization_days: 3
-    aggregation_epoch_type: WEEK
+    aggregation_epoch_type: DAY
 #####################################################################
 # Report Config (1, 107, 11)
 #####################################################################
@@ -461,4 +461,4 @@ report_configs:
   - metric_part: "hit_percentage"
   scheduling:
     report_finalization_days: 3
-    aggregation_epoch_type: WEEK
+    aggregation_epoch_type: DAY
