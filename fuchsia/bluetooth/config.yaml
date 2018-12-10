@@ -1,0 +1,51 @@
+# This file contains the registered metric, encoding and report configurations for Cobalt for
+# customer: fuchsia (customer_id = 1)
+# project: bluetooth (project_id = 109)
+
+metric_configs:
+
+# Metric (1, 109, 1)
+- id: 1
+  name: "Number of Connections"
+  description: "Logs the number of active connections to remote devices on a periodic basis"
+  time_zone_policy: UTC
+  parts:
+    "number_of_connections":
+      description: "The number of currently active connections"
+      data_type: INT
+      default_encoding_id: 1
+  system_profile_field:
+    - BOARD_NAME
+    - PRODUCT_NAME
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2018/12/14"
+
+
+encoding_configs:
+
+# Encoding Config (1, 109, 1)
+- id: 1
+  no_op_encoding: {}
+
+
+report_configs:
+
+# Report Config (1, 109, 1)
+- id: 1
+  name: "Number of Connections"
+  description: "A daily report of the number of concurrent connections"
+  metric_id: 1
+  report_type: RAW_DUMP
+  variable:
+  - metric_part: "number_of_connections"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+  system_profile_field:
+    - BOARD_NAME
+    - PRODUCT_NAME
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"

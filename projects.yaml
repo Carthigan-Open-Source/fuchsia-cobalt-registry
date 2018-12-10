@@ -51,3 +51,6 @@
     - name: sw_delivery
       id: 108
       contact: tq-sw-delivery-team@google.com
+    - name: bluetooth
+      id: 109
+      contact: tq-sapphire@google.com
