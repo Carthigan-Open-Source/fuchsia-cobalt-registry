@@ -11,8 +11,8 @@ metric_configs:
 # Notes: We will use the no-op encoding.
 #####################################################################
 - id: 1
-  name: "Read"
-  description: "Logs the time spent to read file contents."
+  name: "Link"
+  description: "Logs the time a vnode spent to link a file."
   time_zone_policy: UTC
   system_profile_field:
     - ARCH
@@ -21,14 +21,14 @@ metric_configs:
     - PRODUCT_NAME
   parts:
     "latency":
-      description: "Read time in hundreds of microseconds"
+      description: "Link time in nanoseconds"
       data_type: INT
       default_encoding_id: 1
       int_buckets:
         exponential:
           floor: 0
           num_buckets: 10
-          initial_step: 1
+          initial_step: 10000
           step_multiplier: 2
   meta_data:
     max_build_level: FISHFOOD
@@ -38,8 +38,8 @@ metric_configs:
 # Notes: We will use the no-op encoding.
 #####################################################################
 - id: 2
-  name: "Write"
-  description: "Logs the time spent to write file contents."
+  name: "Close"
+  description: "Logs the time a vnode spent to close an open file."
   time_zone_policy: UTC
   system_profile_field:
     - ARCH
@@ -48,14 +48,14 @@ metric_configs:
     - PRODUCT_NAME
   parts:
     "latency":
-      description: "Write time in hundres of microseconds"
+      description: "Close time in nanoseconds"
       data_type: INT
       default_encoding_id: 1
       int_buckets:
         exponential:
           floor: 0
           num_buckets: 10
-          initial_step: 1
+          initial_step: 10
           step_multiplier: 2
   meta_data:
     max_build_level: FISHFOOD
@@ -65,8 +65,8 @@ metric_configs:
 # Notes: We will use the no-op encoding.
 #####################################################################
 - id: 3
-  name: "Open"
-  description: "Logs the time spent to open a file through IPC request."
+  name: "Read"
+  description: "Logs the time a vnode spent to read a file contents."
   time_zone_policy: UTC
   system_profile_field:
     - ARCH
@@ -75,14 +75,14 @@ metric_configs:
     - PRODUCT_NAME
   parts:
     "latency":
-      description: "Open time in hundreds of microseconds"
+      description: "Read time in nanoseconds"
       data_type: INT
       default_encoding_id: 1
       int_buckets:
         exponential:
           floor: 0
           num_buckets: 10
-          initial_step: 1
+          initial_step: 10000
           step_multiplier: 2
   meta_data:
     max_build_level: FISHFOOD
@@ -92,8 +92,8 @@ metric_configs:
 # Notes: We will use the no-op encoding.
 #####################################################################
 - id: 4
-  name: "Truncate"
-  description: "Logs the time spent to truncate a file's size."
+  name: "Write"
+  description: "Logs the time a vnode spent writing to a file."
   time_zone_policy: UTC
   system_profile_field:
     - ARCH
@@ -102,14 +102,14 @@ metric_configs:
     - PRODUCT_NAME
   parts:
     "latency":
-      description: "Truncate time in hundreds of microseconds"
+      description: "Write time in nanoseconds"
       data_type: INT
       default_encoding_id: 1
       int_buckets:
         exponential:
           floor: 0
           num_buckets: 10
-          initial_step: 1
+          initial_step: 10000
           step_multiplier: 2
   meta_data:
     max_build_level: FISHFOOD
@@ -119,8 +119,8 @@ metric_configs:
 # Notes: We will use the no-op encoding.
 #####################################################################
 - id: 5
-  name: "Unlink"
-  description: "Logs the time spent to unlink a file."
+  name: "Append"
+  description: "Logs the time a vnode spend appending to a file."
   time_zone_policy: UTC
   system_profile_field:
     - ARCH
@@ -129,14 +129,14 @@ metric_configs:
     - PRODUCT_NAME
   parts:
     "latency":
-      description: "Unlink time in hundreds of microseconds"
+      description: "Append time in nanoseconds"
       data_type: INT
       default_encoding_id: 1
       int_buckets:
         exponential:
           floor: 0
           num_buckets: 10
-          initial_step: 1
+          initial_step: 10000
           step_multiplier: 2
   meta_data:
     max_build_level: FISHFOOD
@@ -146,8 +146,8 @@ metric_configs:
 # Notes: We will use the no-op encoding.
 #####################################################################
 - id: 6
-  name: "Link"
-  description: "Logs the time spent to link a node into a directory."
+  name: "Truncate"
+  description: "Logs the time a vnode spent truncating a file's size."
   time_zone_policy: UTC
   system_profile_field:
     - ARCH
@@ -156,14 +156,14 @@ metric_configs:
     - PRODUCT_NAME
   parts:
     "latency":
-      description: "Link time in hundreds of microseconds"
+      description: "Link time in nanoseconds"
       data_type: INT
       default_encoding_id: 1
       int_buckets:
         exponential:
           floor: 0
           num_buckets: 10
-          initial_step: 1
+          initial_step: 10000
           step_multiplier: 2
   meta_data:
     max_build_level: FISHFOOD
@@ -173,8 +173,8 @@ metric_configs:
 # Notes: We will use the no-op encoding.
 #####################################################################
 - id: 7
-  name: "Describe"
-  description: "Logs the time spent to describe a node."
+  name: "SetAttr"
+  description: "Logs the time a vnode took to update its attributes."
   time_zone_policy: UTC
   system_profile_field:
     - ARCH
@@ -183,14 +183,14 @@ metric_configs:
     - PRODUCT_NAME
   parts:
     "latency":
-      description: "Describe time in hundreds of microseconds"
+      description: "SetAttr time in nanoseconds"
       data_type: INT
       default_encoding_id: 1
       int_buckets:
         exponential:
           floor: 0
           num_buckets: 10
-          initial_step: 1
+          initial_step: 10000
           step_multiplier: 2
   meta_data:
     max_build_level: FISHFOOD
@@ -201,7 +201,7 @@ metric_configs:
 #####################################################################
 - id: 8
   name: "GetAttr"
-  description: "Logs the time spent to obtain a node's attribute."
+  description: "Logs the time a vnode took to return its attributes."
   time_zone_policy: UTC
   system_profile_field:
     - ARCH
@@ -210,7 +210,7 @@ metric_configs:
     - PRODUCT_NAME
   parts:
     "latency":
-      description: "GetAttr time in hundreds of microseconds"
+      description: "GetAttr time in nanoseconds"
       data_type: INT
       default_encoding_id: 1
       int_buckets:
@@ -227,8 +227,8 @@ metric_configs:
 # Notes: We will use the no-op encoding.
 #####################################################################
 - id: 9
-  name: "ReadDirents"
-  description: "Logs the time spent to obtain a directory's entries."
+  name: "Sync"
+  description: "Logs the time a vnode spent syncing its state to disk."
   time_zone_policy: UTC
   system_profile_field:
     - ARCH
@@ -237,14 +237,14 @@ metric_configs:
     - PRODUCT_NAME
   parts:
     "latency":
-      description: "ReadDirents time in hundreds of microseconds"
+      description: "Sync time in nanoseconds"
       data_type: INT
       default_encoding_id: 1
       int_buckets:
         exponential:
           floor: 0
           num_buckets: 10
-          initial_step: 1
+          initial_step: 10000
           step_multiplier: 2
   meta_data:
     max_build_level: FISHFOOD
@@ -254,8 +254,8 @@ metric_configs:
 # Notes: We will use the no-op encoding.
 #####################################################################
 - id: 10
-  name: "Rename"
-  description: "Logs the time spent to rename a node. This includes moving between directories."
+  name: "ReadDir"
+  description: "Logs the time a vnode spent reading directory entries."
   time_zone_policy: UTC
   system_profile_field:
     - ARCH
@@ -264,14 +264,14 @@ metric_configs:
     - PRODUCT_NAME
   parts:
     "latency":
-      description: "Rename time in hundreds of microseconds"
+      description: "ReadDir time in nanoseconds"
       data_type: INT
       default_encoding_id: 1
       int_buckets:
         exponential:
           floor: 0
-          num_buckets: 14
-          initial_step: 1
+          num_buckets: 10
+          initial_step: 10000
           step_multiplier: 2
   meta_data:
     max_build_level: FISHFOOD
@@ -281,8 +281,8 @@ metric_configs:
 # Notes: We will use the no-op encoding.
 #####################################################################
 - id: 11
-  name: "Cache Hit rate"
-  description: "Logs the percentage of operations that hit the cache."
+  name: "LookUp"
+  description: "Logs the time a vnode spent looking up a child."
   time_zone_policy: UTC
   system_profile_field:
     - ARCH
@@ -290,15 +290,72 @@ metric_configs:
     - BOARD_NAME
     - PRODUCT_NAME
   parts:
-    "hit_percentage":
-      description: "Percentage of operations that hit the filesystem's cache"
+    "latency":
+      description: "LookUp time in nanoseconds"
       data_type: INT
       default_encoding_id: 1
       int_buckets:
-        linear:
+        exponential:
           floor: 0
-          num_buckets: 20
-          step_size: 5
+          num_buckets: 10
+          initial_step: 10000
+          step_multiplier: 2
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/07/19"
+
+#####################################################################
+# Metric (1, 107, 12)
+# Notes: We will use the no-op encoding.
+#####################################################################
+- id: 12
+  name: "Create"
+  description: "Logs the time spent creating a new vnode."
+  time_zone_policy: UTC
+  system_profile_field:
+    - ARCH
+    - OS
+    - BOARD_NAME
+    - PRODUCT_NAME
+  parts:
+    "latency":
+      description: "Create time in nanoseconds"
+      data_type: INT
+      default_encoding_id: 1
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 10
+          initial_step: 10000
+          step_multiplier: 2
+  meta_data:
+    max_build_level: FISHFOOD
+    expires_after: "2019/07/19"
+
+#####################################################################
+# Metric (1, 107, 13)
+# Notes: We will use the no-op encoding.
+#####################################################################
+- id: 13
+  name: "Unlink"
+  description: "Logs the time a vnode spent unlinking."
+  time_zone_policy: UTC
+  system_profile_field:
+    - ARCH
+    - OS
+    - BOARD_NAME
+    - PRODUCT_NAME
+  parts:
+    "latency":
+      description: "Unlink time in nanoseconds"
+      data_type: INT
+      default_encoding_id: 1
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 10
+          initial_step: 10000
+          step_multiplier: 2
   meta_data:
     max_build_level: FISHFOOD
     expires_after: "2019/07/19"
@@ -323,8 +380,8 @@ report_configs:
 # Report Config (1, 107, 1)
 #####################################################################
 - id: 1
-  name: "Read latency in ms"
-  description: "Histogram of read latency"
+  name: "Link latency in nanoseconds."
+  description: "Histogram of Vnode::Read latency"
   metric_id: 1
   report_type: HISTOGRAM
   variable:
@@ -336,8 +393,8 @@ report_configs:
 # Report Config (1, 107, 2)
 #####################################################################
 - id: 2
-  name: "Write latency in ms"
-  description: "Histogram of write latency"
+  name: "Close latency in nanoseconds."
+  description: "Histogram of Vnode::Close latency"
   metric_id: 2
   report_type: HISTOGRAM
   variable:
@@ -349,8 +406,8 @@ report_configs:
 # Report Config (1, 107, 3)
 #####################################################################
 - id: 3
-  name: "Open latency in ms"
-  description: "Histogram of open latency"
+  name: "Read latency in nanoseconds."
+  description: "Histogram of Vnode::Read latency"
   metric_id: 3
   report_type: HISTOGRAM
   variable:
@@ -362,8 +419,8 @@ report_configs:
 # Report Config (1, 107, 4)
 #####################################################################
 - id: 4
-  name: "Truncate latency in ms"
-  description: "Histogram of truncate latency"
+  name: "Write latency in nanoseconds."
+  description: "Histogram of Vnode::Write latency"
   metric_id: 4
   report_type: HISTOGRAM
   variable:
@@ -375,8 +432,8 @@ report_configs:
 # Report Config (1, 107, 5)
 #####################################################################
 - id: 5
-  name: "Unlink latency in ms"
-  description: "Histogram of unlink latency"
+  name: "Append latency in nanoseconds."
+  description: "Histogram of Vnode::Append latency"
   metric_id: 5
   report_type: HISTOGRAM
   variable:
@@ -388,8 +445,8 @@ report_configs:
 # Report Config (1, 107, 6)
 #####################################################################
 - id: 6
-  name: "Link latency in ms"
-  description: "Histogram of link latency"
+  name: "Truncate latency in nanoseconds."
+  description: "Histogram of Vnode::Truncate latency"
   metric_id: 6
   report_type: HISTOGRAM
   variable:
@@ -401,8 +458,8 @@ report_configs:
 # Report Config (1, 107, 7)
 #####################################################################
 - id: 7
-  name: "Describe latency in ms"
-  description: "Histogram of describe latency"
+  name: "SetAttr latency in nanoseconds."
+  description: "Histogram of Vnode::SetAttr latency"
   metric_id: 7
   report_type: HISTOGRAM
   variable:
@@ -414,8 +471,8 @@ report_configs:
 # Report Config (1, 107, 8)
 #####################################################################
 - id: 8
-  name: "GetAttr latency in ms"
-  description: "Histogram of GetAttr latency"
+  name: "GetAttr latency in nanoseconds."
+  description: "Histogram of Vnode::GetAttr latency"
   metric_id: 8
   report_type: HISTOGRAM
   variable:
@@ -427,8 +484,8 @@ report_configs:
 # Report Config (1, 107, 9)
 #####################################################################
 - id: 9
-  name: "ReadDirents latency in ms"
-  description: "Histogram of ReadDirents latency"
+  name: "Sync latency in nanoseconds."
+  description: "Histogram of Vnode::Sync latency"
   metric_id: 9
   report_type: HISTOGRAM
   variable:
@@ -440,8 +497,8 @@ report_configs:
 # Report Config (1, 107, 10)
 #####################################################################
 - id: 10
-  name: "Rename latency in ms"
-  description: "Histogram of Rename latency"
+  name: "ReadDir latency in nanoseconds."
+  description: "Histogram of Vnode::ReadDir latency"
   metric_id: 10
   report_type: HISTOGRAM
   variable:
@@ -453,12 +510,38 @@ report_configs:
 # Report Config (1, 107, 11)
 #####################################################################
 - id: 11
-  name: "Cache Hit Rate"
-  description: "Histogram of Cache hit percentage"
+  name: "Lookup time in nanoseconds."
+  description: "Histogram of Vnode::LookUp latency"
   metric_id: 11
   report_type: HISTOGRAM
   variable:
-  - metric_part: "hit_percentage"
+  - metric_part: "latency"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+#####################################################################
+# Report Config (1, 107, 12)
+#####################################################################
+- id: 12
+  name: "Create time in nanoseconds."
+  description: "Histogram of Vnode::Create latency"
+  metric_id: 12
+  report_type: HISTOGRAM
+  variable:
+  - metric_part: "latency"
+  scheduling:
+    report_finalization_days: 3
+    aggregation_epoch_type: DAY
+#####################################################################
+# Report Config (1, 107, 13)
+#####################################################################
+- id: 13
+  name: "Unlink time in nanoseconds"
+  description: "Histogram of Vnode::Unlink latency"
+  metric_id: 13
+  report_type: HISTOGRAM
+  variable:
+  - metric_part: "latency"
   scheduling:
     report_finalization_days: 3
     aggregation_epoch_type: DAY
