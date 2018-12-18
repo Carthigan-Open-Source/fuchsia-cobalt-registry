@@ -49,6 +49,10 @@ metric_definitions:
         - "blobfs"
         - "minfs"
         - "thinfs"
+    - report_name: file_system_cache_miss_counts_from_file_list
+      report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
+      local_privacy_noise_level: SMALL
+      candidate_file: fuchsia/test_app2/file_system_types.txt
   meta_data:
     max_release_stage: DEBUG
     expiration_date: "2019/08/27"
