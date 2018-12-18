@@ -66,6 +66,7 @@ metric_definitions:
 - id: 3
   metric_name: query_response
   metric_type: CUSTOM
+  proto_name: "fuchsia.test.ProtoName"
   parts:
     "wait_time":
       description: "Time to process the query"
@@ -79,6 +80,7 @@ metric_definitions:
   reports:
     - report_name: query_response
       report_type: CUSTOM_RAW_DUMP
+      output_location: "$team_name/cobalt/test_output/report_generators/custom_raw_dump"
   meta_data:
     max_release_stage: DEBUG
     expiration_date: "2019/09/13"
