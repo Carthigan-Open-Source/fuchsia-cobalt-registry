@@ -17,7 +17,7 @@ metric_definitions:
   metric_type: EVENT_OCCURRED
   event_codes:
     0: OK
-    1: InvalidArugment
+    1: InvalidArgument
     2: FailedPrecondition
     9: Unknown
   max_event_code: 9
@@ -84,3 +84,32 @@ metric_definitions:
   meta_data:
     max_release_stage: DEBUG
     expiration_date: "2019/09/13"
+
+#####################################################################
+# features_active
+#
+# This is a fictional metric used for the development of Cobalt.
+# We log occurrences of specified events and report the number of
+# unique devices on which each of those events occurred during
+# rolling windows of 1 and 7 days, using local differential privacy.
+#####################################################################
+- id: 4
+  metric_name: features_active
+  metric_type: EVENT_OCCURRED
+  event_codes:
+    0: Unset
+    1: TimeTravel
+    2: InvisibilityCloak
+    3: HealingPotion
+    9: Unknown
+  max_event_code: 9
+  reports:
+    - report_name: features_active_unique_devices
+      report_type: UNIQUE_N_DAY_ACTIVES
+      local_privacy_noise_level: SMALL
+      window_size:
+        - 1
+        - 7
+  meta_data:
+    max_release_stage: DEBUG
+    expiration_date: "2020/01/10"
