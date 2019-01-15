@@ -113,3 +113,187 @@ metric_definitions:
   meta_data:
     max_release_stage: DEBUG
     expiration_date: "2020/01/10"
+
+#####################################################################
+# update_duration
+#
+# This is a fictional metric used for the development of Cobalt.
+# We log how long it takes to complete specific steps in updating
+# a device.
+#####################################################################
+- id: 5
+  metric_name: update_duration
+  metric_type: ELAPSED_TIME
+  event_codes:
+    0: Success
+    1: TimedOut
+    2: Cancelled
+    3: Failed
+  reports:
+    - report_name: update_duration_timing_histogram
+      report_type: INT_RANGE_HISTOGRAM
+      candidate_list:
+        - "DownloadPayload"
+        - "VerifyPayload"
+        - "ApplyPayload"
+        - "VerifyUpdate"
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 10
+          initial_step: 1
+          step_multiplier: 2
+    - report_name: update_duration_timing_histogram_linear_from_list
+      report_type: INT_RANGE_HISTOGRAM
+      candidate_file: fuchsia/test_app2/update_duration_stages.txt
+      int_buckets:
+        linear:
+          floor: 0
+          num_buckets: 50
+          step_size: 2
+  meta_data:
+    max_release_stage: DEBUG
+    expiration_date: "2020/01/11"
+
+#####################################################################
+# game_frame_rate
+#
+# This is a fictional metric used for the development of Cobalt.
+# We log the frame rate of a game during different player actions
+# in different environments.
+#####################################################################
+- id: 6
+  metric_name: game_frame_rate
+  metric_type: FRAME_RATE
+  event_codes:
+    0: Standing
+    1: Walking
+    2: Running
+  reports:
+    - report_name: game_frame_rate_histograms
+      report_type: INT_RANGE_HISTOGRAM
+      candidate_list:
+        - "Forest"
+        - "Beach"
+        - "Dungeon"
+        - "City"
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 10
+          initial_step: 1000
+          step_multiplier: 2
+    - report_name: game_frame_rate_histograms_linear_from_list
+      report_type: INT_RANGE_HISTOGRAM
+      candidate_file: fuchsia/test_app2/game_environments.txt
+      int_buckets:
+        linear:
+          floor: 0
+          num_buckets: 120
+          step_size: 1000
+  meta_data:
+    max_release_stage: DEBUG
+    expiration_date: "2020/01/11"
+
+#####################################################################
+# application_memory
+#
+# This is a fictional metric used for the development of Cobalt.
+# We log the memory usage of different applications running on the
+# system.
+#####################################################################
+- id: 7
+  metric_name: application_memory
+  metric_type: MEMORY_USAGE
+  event_codes:
+    0: RSS
+    1: VSZ
+    2: PSS
+  reports:
+    - report_name: application_memory_histograms
+      report_type: INT_RANGE_HISTOGRAM
+      candidate_list:
+        - "audio_core"
+        - "chromium"
+        - "logger"
+        - "netstack"
+        - "scheduler"
+        - "sysmng"
+        - "view_manager"
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 10
+          initial_step: 1000
+          step_multiplier: 2
+    - report_name: application_memory_histograms_linear_from_list
+      report_type: INT_RANGE_HISTOGRAM
+      candidate_file: fuchsia/test_app2/application_names.txt
+      int_buckets:
+        linear:
+          floor: 0
+          num_buckets: 50
+          step_size: 5000
+  meta_data:
+    max_release_stage: DEBUG
+    expiration_date: "2020/01/11"
+
+#####################################################################
+# power_usage
+#
+# This is a fictional metric used for the development of Cobalt.
+# We log how much power an application used per hour in mAh and the
+# state of that application.
+#####################################################################
+- id: 8
+  metric_name: power_usage
+  metric_type: INT_HISTOGRAM
+  event_codes:
+    0: Foreground
+    1: Background
+  int_buckets:
+    linear:
+      floor: 0
+      num_buckets: 50
+      step_size: 2
+  reports:
+    - report_name: power_usage_histograms
+      report_type: INT_RANGE_HISTOGRAM
+      candidate_list:
+        - "audio_core"
+        - "chromium"
+        - "logger"
+        - "netstack"
+        - "scheduler"
+        - "sysmng"
+        - "view_manager"
+  meta_data:
+    max_release_stage: DEBUG
+    expiration_date: "2020/01/11"
+
+#####################################################################
+# bandwidth_usage
+#
+# This is a fictional metric used for the development of Cobalt.
+# We log how much bandwidth an application used per hour in KB and
+# the state of that application.
+#####################################################################
+- id: 9
+  metric_name: bandwidth_usage
+  metric_type: INT_HISTOGRAM
+  event_codes:
+    0: Foreground
+    1: Background
+  int_buckets:
+    exponential:
+      floor: 0
+      num_buckets: 20
+      initial_step: 100
+      step_multiplier: 2
+  reports:
+    - report_name: bandwidth_usage_histograms
+      report_type: INT_RANGE_HISTOGRAM
+      candidate_file: fuchsia/test_app2/application_names.txt
+  meta_data:
+    max_release_stage: DEBUG
+    expiration_date: "2020/01/11"
