@@ -54,3 +54,6 @@
     - name: bluetooth
       id: 109
       contact: tq-sapphire@google.com
+    - name: fuchsia_system_metrics
+      contact: cobalt-core@google.com
+      cobalt_version: 1
