@@ -66,17 +66,7 @@ metric_definitions:
 - id: 3
   metric_name: query_response
   metric_type: CUSTOM
-  proto_name: "fuchsia.test.ProtoName"
-  parts:
-    "wait_time":
-      description: "Time to process the query"
-      data_type: INT
-    "query":
-      description: "The query from the user"
-      data_type: STRING
-    "response":
-      description: "The response from the query handler"
-      data_type: STRING
+  proto_name: "cobalt.CustomMetricTestProto"
   reports:
     - report_name: query_response
       report_type: CUSTOM_RAW_DUMP
