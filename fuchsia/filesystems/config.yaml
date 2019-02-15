@@ -589,6 +589,13 @@ report_configs:
   scheduling:
     report_finalization_days: 3
     aggregation_epoch_type: DAY
+  system_profile_field:
+    - BOARD_NAME
+    - PRODUCT_NAME
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
 #####################################################################
 # Report Config (1, 107, 12)
 #####################################################################
@@ -602,6 +609,13 @@ report_configs:
   scheduling:
     report_finalization_days: 3
     aggregation_epoch_type: DAY
+  system_profile_field:
+    - BOARD_NAME
+    - PRODUCT_NAME
+  export_configs:
+  - csv: {}
+    gcs:
+      bucket: "fuchsia-cobalt-reports-default"
 #####################################################################
 # Report Config (1, 107, 13)
 #####################################################################
