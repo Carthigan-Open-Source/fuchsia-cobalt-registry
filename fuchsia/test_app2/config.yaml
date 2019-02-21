@@ -306,3 +306,77 @@ metric_definitions:
   meta_data:
     max_release_stage: DEBUG
     expiration_date: "2020/01/12"
+
+#####################################################################
+# connection_attempts
+#
+# This is a fictional metric used for the development of Cobalt.
+# We log the number of successful and failed connection attempts,
+# for each host, once per minute.
+#####################################################################
+- id: 10
+  metric_name: connection_attempts
+  metric_type: EVENT_COUNT
+  event_codes:
+    0: Success
+    1: Failure
+  reports:
+    #####################################################################
+    # connection_attempts_per_device_count
+    #
+    # This is a fictional report used for the development of Cobalt.
+    # We use on-device aggregation to collect the per-device total
+    # numbers of connection attempts over 1-day and 7-day rolling
+    # windows. We then report aggregate statistics of those per-device
+    # counts over the fleet.
+    #####################################################################
+    - report_name: connection_attempts_per_device_count
+      report_type: PER_DEVICE_NUMERIC_STATS
+      candidate_list:
+        - "HostA"
+        - "HostB"
+        - "HostC"
+      window_size:
+        - 1
+        - 7
+  meta_data:
+    max_release_stage: DEBUG
+    expiration_date: "2020/02/20"
+
+#####################################################################
+# streaming_time
+#
+# This is a fictional metric used for the development of Cobalt.
+# At the end of each media streaming event, we log the stream's
+# duration.
+#####################################################################
+- id: 11
+  metric_name: streaming_time
+  metric_type: ELAPSED_TIME
+  event_codes:
+    0: StreamType0
+    1: StreamType1
+    2: StreamType2
+  reports:
+    #####################################################################
+    # streaming_time_per_device_total
+    #
+    # This is a fictional report used for the development of Cobalt.
+    # We use on-device aggregation to collect the per-device total
+    # streaming time over 1-day and 7-day rolling windows. We then
+    # report aggregate statistics of those per-device totals over the
+    # fleet.
+    #####################################################################
+    - report_name: streaming_time_per_device_total
+      report_type: PER_DEVICE_NUMERIC_STATS
+      candidate_list:
+        - "ModuleA"
+        - "ModuleB"
+        - "ModuleC"
+      window_size:
+        - 1
+        - 7
+  meta_data:
+    max_release_stage: DEBUG
+    expiration_date: "2020/02/27"
+
