@@ -44,6 +44,7 @@ metric_definitions:
       local_privacy_noise_level: NONE
       window_size:
         - 1
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH]
   meta_data:
     max_release_stage: DOGFOOD
     expiration_date: "2020/01/17"
@@ -71,6 +72,7 @@ metric_definitions:
     - report_name: fuchsia_lifetime_event_counts
       report_type: SIMPLE_OCCURRENCE_COUNT
       local_privacy_noise_level: NONE
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH]
 
       #####################################################################
       # fuchsia_unique_device_lifetime_event_counts
@@ -84,6 +86,7 @@ metric_definitions:
       local_privacy_noise_level: NONE
       window_size:
         - 1
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH]
   meta_data:
     max_release_stage: DOGFOOD
     expiration_date: "2020/01/17"
