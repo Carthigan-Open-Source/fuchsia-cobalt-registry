@@ -53,6 +53,15 @@ metric_definitions:
       report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
       local_privacy_noise_level: SMALL
       candidate_file: fuchsia/test_app2/file_system_types.txt
+    - report_name: file_system_cache_miss_histograms
+      report_type: INT_RANGE_HISTOGRAM
+      candidate_file: fuchsia/test_app2/file_system_types.txt
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 10
+          initial_step: 1
+          step_multiplier: 2
   meta_data:
     max_release_stage: DEBUG
     expiration_date: "2019/08/27"
