@@ -1,51 +1,59 @@
-# This file contains the registered metric, encoding and report configurations for Cobalt for
-# customer: fuchsia (customer_id = 1)
-# project: bluetooth (project_id = 109)
+# Copyright 2018 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
 
-metric_configs:
+metric_definitions:
 
-# Metric (1, 109, 1)
+#####################################################################
+# a2dp_number_of_seconds_streamed
+#
+# We log the number of seconds of audio streamed each time a stream
+# ends, noting the audio codec used.
+#####################################################################
 - id: 1
-  name: "Number of Connections"
-  description: "Logs the number of active connections to remote devices on a periodic basis"
-  time_zone_policy: UTC
-  parts:
-    "number_of_connections":
-      description: "The number of currently active connections"
-      data_type: INT
-      default_encoding_id: 1
-  system_profile_field:
-    - BOARD_NAME
-    - PRODUCT_NAME
+  metric_name: "a2dp_number_of_seconds_streamed"
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - dimension: "codec"
+      event_codes:
+        0: Unknown
+        1: SBC
+  reports:
+    #####################################################################
+    # a2dp_number_of_seconds_streamed_per_device
+    #
+    # Statistical breakdown across the fleet of the number of seconds a
+    # device was streaming A2DP audio during a day
+    #####################################################################
+    - report_name: a2dp_number_of_seconds_streamed_per_device
+      report_type: PER_DEVICE_NUMERIC_STATS
+      window_size:
+        - 1
+
+    #####################################################################
+    # a2dp_number_of_seconds_streamed_across_fleet
+    #
+    # Sum the total number of seconds of A2DP audio streamed across the
+    # entire fleet of devices.
+    #####################################################################
+    - report_name: a2dp_number_of_seconds_streamed_across_fleet
+      report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
+
+    #####################################################################
+    # a2dp_number_of_seconds_streamed_per_connection
+    #
+    # Generate a histogram where the buckets are the length of A2DP audio
+    # connections in seconds and the frequency is measured in terms of
+    # all connections across all devices in the fleet.
+    #####################################################################
+    - report_name: a2dp_number_of_seconds_streamed_per_connection
+      report_type: INT_RANGE_HISTOGRAM
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 17 # 2^17 > 1 day in seconds
+          initial_step: 1
+          step_multiplier: 2
   meta_data:
-    max_build_level: FISHFOOD
-    expires_after: "2018/12/14"
-
-
-encoding_configs:
-
-# Encoding Config (1, 109, 1)
-- id: 1
-  no_op_encoding: {}
-
-
-report_configs:
-
-# Report Config (1, 109, 1)
-- id: 1
-  name: "Number of Connections"
-  description: "A daily report of the number of concurrent connections"
-  metric_id: 1
-  report_type: RAW_DUMP
-  variable:
-  - metric_part: "number_of_connections"
-  scheduling:
-    report_finalization_days: 3
-    aggregation_epoch_type: DAY
-  system_profile_field:
-    - BOARD_NAME
-    - PRODUCT_NAME
-  export_configs:
-  - csv: {}
-    gcs:
-      bucket: "fuchsia-cobalt-reports-default"
+    max_release_stage: GA
+    expiration_date: "2020/01/31"
