@@ -42,5 +42,6 @@ compiled_action("cobalt_config") {
     rebase_path(".", root_build_dir),
     "-config_validator_bin",
     rebase_path(config_validator_bin, root_build_dir),
+    "-logtostderr",
   ]
 }
