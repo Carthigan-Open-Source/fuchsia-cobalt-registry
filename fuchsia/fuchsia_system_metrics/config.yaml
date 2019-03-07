@@ -90,3 +90,38 @@ metric_definitions:
   meta_data:
     max_release_stage: DOGFOOD
     expiration_date: "2020/01/17"
+
+#####################################################################
+# fuchsia memory_usage
+#
+# Periodically, we log the memory usage with breakdowns:
+#####################################################################
+- id: 3
+  metric_name: "fuchsia_memory_experimental"
+  metric_type: MEMORY_USAGE
+  event_codes:
+    0: TotalBytes
+    1: UsedBytes
+    2: FreeBytes
+    3: VmoBytes
+    4: KernelFreeHeapBytes
+    5: MmuBytes
+    6: IpcBytes
+  reports:
+      #####################################################################
+      # fuchsia_memory_usage
+      #
+      #####################################################################
+    - report_name: fuchsia_memory_usage_numeric_aggr_experimental
+      report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS]
+    - report_name: fuchsia_memory_usage_histogram_experimental
+      report_type: INT_RANGE_HISTOGRAM
+      int_buckets:
+        linear:
+          floor: 0
+          num_buckets: 16
+          step_size: 1048576 # 1 MB
+  meta_data:
+    max_release_stage: DOGFOOD
+    expiration_date: "2020/01/17"
