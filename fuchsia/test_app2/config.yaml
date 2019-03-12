@@ -79,7 +79,7 @@ metric_definitions:
   reports:
     - report_name: query_response
       report_type: CUSTOM_RAW_DUMP
-      output_location: "$team_name/cobalt/test_output/report_generators/custom_raw_dump"
+      output_location: "processed/$team_name-cobalt-dev:custom-proto-test"
   meta_data:
     max_release_stage: DEBUG
     expiration_date: "2019/09/13"
