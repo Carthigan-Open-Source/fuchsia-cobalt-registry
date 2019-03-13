@@ -150,6 +150,9 @@ metric_definitions:
           floor: 0
           num_buckets: 50
           step_size: 2
+    - report_name: update_duration_timing_stats
+      report_type: NUMERIC_AGGREGATION
+      candidate_file: fuchsia/test_app2/update_duration_stages.txt
   meta_data:
     max_release_stage: DEBUG
     expiration_date: "2020/01/11"
@@ -190,6 +193,9 @@ metric_definitions:
           floor: 0
           num_buckets: 120
           step_size: 1000
+    - report_name: game_frame_rate_stats
+      report_type: NUMERIC_AGGREGATION
+      candidate_file: fuchsia/test_app2/game_environments.txt
   meta_data:
     max_release_stage: DEBUG
     expiration_date: "2020/01/11"
@@ -233,6 +239,9 @@ metric_definitions:
           floor: 0
           num_buckets: 50
           step_size: 5000
+    - report_name: application_memory_stats
+      report_type: NUMERIC_AGGREGATION
+      candidate_file: fuchsia/test_app2/application_names.txt
   meta_data:
     max_release_stage: DEBUG
     expiration_date: "2020/01/11"
