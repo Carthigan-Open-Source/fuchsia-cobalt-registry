@@ -29,4 +29,4 @@ metric_definitions:
       local_privacy_noise_level: SMALL
   meta_data:
     max_release_stage: GA
-    expiration_date: "2019/10/29"
+    expiration_date: "2019/10/30"
