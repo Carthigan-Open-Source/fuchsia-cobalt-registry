@@ -80,6 +80,7 @@ metric_definitions:
     - report_name: query_response
       report_type: CUSTOM_RAW_DUMP
       output_location: "processed/<team_name>-cobalt-dev:custom-proto-test"
+      system_profile_field: [BOARD_NAME]
   meta_data:
     max_release_stage: DEBUG
     expiration_date: "2019/09/13"
