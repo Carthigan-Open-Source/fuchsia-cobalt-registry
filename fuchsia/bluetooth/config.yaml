@@ -111,3 +111,135 @@ metric_definitions:
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/01/31"
+
+
+#####################################################################
+# a2dp_codec_availability
+#
+# Log an event with a given codec event code if that codec is available
+# when an A2DP connection is initiated.
+#####################################################################
+- id: 3
+  metric_name: "a2dp_codec_availability"
+  metric_type: EVENT_OCCURRED
+  metric_dimensions:
+    - dimension: "codec"
+      event_codes:
+        0: Unknown
+        1: SBC
+      max_event_code: 8
+  reports:
+    #####################################################################
+    # a2dp_codec_availability
+    #
+    # Generate a histogram where the buckets are bluetooth codecs and
+    # the frequency is measured in terms of availability when an A2DP
+    # connection is initiated
+    #####################################################################
+    - report_name: a2dp_codec_availability
+      report_type: SIMPLE_OCCURRENCE_COUNT
+      local_privacy_noise_level: SMALL
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/01/31"
+
+
+#####################################################################
+# pairing_method
+#
+# Log an event with the given pairing method event code whenever a
+# pairing request is made by this device or its peer.
+#####################################################################
+- id: 4
+  metric_name: "pairing_method"
+  metric_type: EVENT_OCCURRED
+  metric_dimensions:
+    - dimension: "method"
+      event_codes:
+        0: Consent
+        1: PasskeyDisplay
+        2: PasskeyComparison
+        3: PasskeyEntry
+      max_event_code: 3
+  reports:
+    #####################################################################
+    # pairing_frequency_by_method
+    #
+    # Generate a histogram where the buckets indicate the pairing method
+    # used for a pairing request and the frequency is the count of
+    # pairing requests initiated.
+    #####################################################################
+    - report_name: pairing_frequency_by_method
+      report_type: SIMPLE_OCCURRENCE_COUNT
+      local_privacy_noise_level: SMALL
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/01/31"
+
+
+#####################################################################
+# pairing_result
+#
+# Log an event with a success or error result event code everytime a
+# pairing request is completed.
+#####################################################################
+- id: 5
+  metric_name: "pairing_result"
+  metric_type: EVENT_OCCURRED
+  metric_dimensions:
+    - dimension: "result"
+      event_codes:
+        0: Success
+        1: ErrorUnknown
+        2: ErrorCanceled
+        3: ErrorInProgress
+        4: ErrorTimedOut
+        5: ErrorNotFound
+        6: ErrorNotSupported
+        7: ErrorBluetoothNotAvailable
+        8: ErrorBadState
+        9: ErrorInvalidArguments
+        10: ErrorAlready
+        11: ErrorProtocolError
+      max_event_code: 11
+  reports:
+    #####################################################################
+    # pairing_result_frequency_by_result_reason
+    #
+    # Generate a histogram where the buckets indicate the pairing method
+    # used for a pairing request and the frequency is the count of
+    # pairing requests initiated.
+    #####################################################################
+    - report_name: pairing_result_frequency_by_result_reason
+      report_type: SIMPLE_OCCURRENCE_COUNT
+      local_privacy_noise_level: SMALL
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/01/31"
+
+
+#####################################################################
+# l2cap_open_channel
+#
+# Each time a new l2cap channel is created, an event is generated with
+# the link layer type of channel specified and whether the reporting
+# device is in the LL master role.
+#####################################################################
+- id: 6
+  metric_name: "l2cap_open_channel"
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - dimension: "link_layer_type"
+      event_codes:
+        0: ACL
+        1: LE
+    - dimension: "master"
+      event_codes:
+        0: "True"
+        1: "False"
+  reports:
+    - report_name: l2cap_open_channel_frequency_by_type
+      report_type: NUMERIC_AGGREGATION
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/01/31"
