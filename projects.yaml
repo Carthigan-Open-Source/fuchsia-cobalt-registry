@@ -40,9 +40,6 @@
     - name: sysui
       id: 103
       contact: anwilson@google.com
-    - name: modules
-      id: 104
-      contact: meiyili@google.com
     - name: agents
       id: 105
       contact: kampschaefer@google.com
