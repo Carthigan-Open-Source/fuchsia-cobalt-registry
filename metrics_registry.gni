@@ -82,6 +82,26 @@ template("metrics_registry") {
     generate_rust = false
   }
 
+  if (defined(invoker.source)) {
+    source = invoker.source
+  }
+
+  if (defined(invoker.skip_validation)) {
+    skip_validation = invoker.skip_validation
+  } else {
+    skip_validation = false
+  }
+
+  if (defined(invoker.for_testing)) {
+    for_testing = invoker.for_testing
+  } else {
+    for_testing = false
+  }
+
+  if (defined(invoker.var_name)) {
+    var_name = invoker.var_name
+  }
+
   assert(!global || (generate_binarypb && !generate_cc && !generate_dart &&
                          !generate_rust),
          "Using 'global' only supports generate_binarypb")
@@ -146,10 +166,6 @@ template("metrics_registry") {
 
     script = config_parser_bin
     args = [
-      "-dep_file",
-      rebase_path(depfile, root_build_dir),
-      "-config_dir",
-      rebase_path(cobalt_config_dir, root_build_dir),
       "-config_validator_bin",
       rebase_path(config_validator_bin, root_build_dir),
       "-out_format",
@@ -160,6 +176,40 @@ template("metrics_registry") {
       rebase_path(target_gen_dir, root_build_dir),
       "-for_client",
     ]
+
+    if (skip_validation) {
+      args += [
+        "-skip_validation",
+      ]
+    }
+
+    if (for_testing) {
+      args += [
+        "-for_testing",
+      ]
+    }
+
+    if (defined(var_name)) {
+      args += [
+        "-var_name",
+        var_name,
+      ]
+    }
+
+    if (defined(source)) {
+      args += [
+        "-config_file",
+        rebase_path(source,root_build_dir),
+        "-v1_project",
+      ]
+    } else {
+      args += [
+      "-dep_file",
+      rebase_path(depfile, root_build_dir),
+        "-config_dir",
+        rebase_path(cobalt_config_dir, root_build_dir),
+      ]
+    }
 
     if (defined(customer_id)) {
       args += [
