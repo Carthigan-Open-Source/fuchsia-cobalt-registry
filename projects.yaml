@@ -37,9 +37,6 @@
     - name: module_usage_tracking
       id: 101
       contact: jwnichols@google.com
-    - name: sysui
-      id: 103
-      contact: anwilson@google.com
     - name: sw_delivery
       id: 108
       contact: tq-sw-delivery-team@google.com
