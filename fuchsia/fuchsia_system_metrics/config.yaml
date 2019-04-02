@@ -107,6 +107,9 @@ metric_definitions:
     4: KernelFreeHeapBytes
     5: MmuBytes
     6: IpcBytes
+    7: KernelTotalHeapBytes
+    8: WiredBytes
+    9: OtherBytes
   reports:
       #####################################################################
       # fuchsia_memory_usage
@@ -115,13 +118,13 @@ metric_definitions:
     - report_name: fuchsia_memory_usage_numeric_aggr_experimental
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS]
-    - report_name: fuchsia_memory_usage_histogram_experimental
+    - report_name: fuchsia_memory_usage_histogram_experimental_2
       report_type: INT_RANGE_HISTOGRAM
       int_buckets:
         linear:
           floor: 0
-          num_buckets: 16
-          step_size: 1048576 # 1 MB
+          num_buckets: 64
+          step_size: 134217728 # 128 MB
   meta_data:
     max_release_stage: DOGFOOD
     expiration_date: "2020/01/17"
