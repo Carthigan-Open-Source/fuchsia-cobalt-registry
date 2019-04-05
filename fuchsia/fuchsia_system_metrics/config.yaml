@@ -120,6 +120,59 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS]
     - report_name: fuchsia_memory_usage_histogram_experimental_2
       report_type: INT_RANGE_HISTOGRAM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS]
+      int_buckets:
+        linear:
+          floor: 0
+          num_buckets: 64
+          step_size: 134217728 # 128 MB
+  meta_data:
+    max_release_stage: DOGFOOD
+    expiration_date: "2020/01/17"
+
+#####################################################################
+# fuchsia memory_usage with up time breakdown
+#
+# Periodically, we log the memory usage with breakdowns:
+#####################################################################
+- id: 4
+  metric_name: "fuchsia_memory_experimental_2"
+  metric_type: MEMORY_USAGE
+  metric_dimensions:
+    - dimension: "memory_breakdown"
+      event_codes:
+        0: TotalBytes
+        1: UsedBytes
+        2: FreeBytes
+        3: VmoBytes
+        4: KernelFreeHeapBytes
+        5: MmuBytes
+        6: IpcBytes
+        7: KernelTotalHeapBytes
+        8: WiredBytes
+        9: OtherBytes
+    - dimension: "time_since_boot"
+      event_codes:
+        0: Up
+        1: UpOneMinute
+        2: UpThirtyMinutes
+        3: UpOneHour
+        4: UpSixHours
+        5: UpTwelveHours
+        6: UpOneDay
+        7: UpTwoDays
+        8: UpThreeDaysOrMore
+  reports:
+      #####################################################################
+      # fuchsia_memory_usage
+      #
+      #####################################################################
+    - report_name: fuchsia_memory_usage_numeric_aggr_experimental
+      report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS]
+    - report_name: fuchsia_memory_usage_histogram_experimental
+      report_type: INT_RANGE_HISTOGRAM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS]
       int_buckets:
         linear:
           floor: 0
