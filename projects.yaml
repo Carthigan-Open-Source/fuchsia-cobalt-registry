@@ -61,6 +61,9 @@
     - name: bluetooth
       cobalt_version: 1
       contact: tq-sapphire@google.com
+    - name: connectivity_wlan
+      cobalt_version: 1
+      contact:  tq-connectivity-eng@google.com
     - name: fuchsia_system_metrics
       contact: cobalt-core@google.com
       cobalt_version: 1
