@@ -1,0 +1,216 @@
+# Copyright 2019 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+################################################################################
+# Cobalt Project: software_delivery
+# contact: tq-sw-delivery-team@google.com
+################################################################################
+
+metric_definitions:
+
+################################################################################
+# System Up To Date
+#
+# Used to log the fact that an update check was performed, but the system is
+# already running the latest version.
+################################################################################
+- id: 1
+  metric_name: system_up_to_date
+  # The count will always be one.
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+      # What initiated the update check?
+    - dimension: initiator
+      event_codes:
+        0: AutomaticUpdateCheck
+        1: UserInitiatedCheck
+      # When did the update check occur?
+    - dimension: hour_of_day
+      max_event_code: 23
+  reports:
+    - report_name: system_up_to_date_counts
+      report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
+    - report_name: system_up_to_date_per_device_count
+      report_type: PER_DEVICE_NUMERIC_STATS
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
+      window_size:
+        - 1
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/15"
+
+################################################################################
+# OTA Start
+#
+# Used to log the fact that an update is available and is being applied.
+################################################################################
+- id: 2
+  metric_name: ota_start
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+      # What initiated the update check?
+    - dimension: initiator
+      event_codes:
+        0: AutomaticUpdateCheck
+        1: UserInitiatedCheck
+      # When did the update check occur?
+    - dimension: hour_of_day
+      max_event_code: 23
+  reports:
+    - report_name: ota_start_counts
+      report_type: NUMERIC_AGGREGATION
+      # The |component| string is used to capture the target build version
+      candidate_file: fuchsia/software_delivery/build_versions.txt
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/15"
+
+################################################################################
+# OTA Result Attempts
+#
+# Used to log OTA attempt number, at the point that update was applied and is
+# ready to be booted, or an error was encountered during the update attempt
+################################################################################
+- id: 3
+  metric_name: ota_result_attempts
+  # The value of the count will be the attempt number.
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+      # What initiated the update check?
+    - dimension: initiator
+      event_codes:
+        0: AutomaticUpdateCheck
+        1: UserInitiatedCheck
+      # When did the update check occur?
+    - dimension: hour_of_day
+      max_event_code: 23
+      # At which phase did the update terminate?
+    - dimension: phase
+      event_codes:
+        1: TUFUpdate
+        2: PackageDownload
+        3: ImageWrite
+        4: SuccessPendingReboot
+        5: Success
+    - dimension: status_code
+      event_codes:
+        0: success
+        1: failure
+  reports:
+    - report_name: ota_result_attempts_histogram
+      report_type: INT_RANGE_HISTOGRAM
+      # The |component| string is used to capture the target build version
+      candidate_file: fuchsia/software_delivery/build_versions.txt
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION]
+      int_buckets:
+        linear:
+          floor: 0
+          num_buckets: 100
+          step_size: 1
+    - report_name: ota_result_attempts
+      report_type: NUMERIC_AGGREGATION
+      # The |component| string is used to capture the target build version
+      candidate_file: fuchsia/software_delivery/build_versions.txt
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/15"
+
+
+################################################################################
+# OTA Result Duration
+#
+# Used to log the the duration of an OTA at the point that an update was
+# applied and is ready to be booted, or an error was encountered during the
+# update attempt
+################################################################################
+- id: 4
+  metric_name: ota_result_duration
+  # How long the update took from start to finish (not counting any necessary
+  # reboot), in milliseconds
+  metric_type: ELAPSED_TIME
+  metric_dimensions:
+      # What initiated the update check?
+    - dimension: initiator
+      event_codes:
+        0: AutomaticUpdateCheck
+        1: UserInitiatedCheck
+      # When did the update check occur?
+    - dimension: hour_of_day
+      max_event_code: 23
+      # At which phase did the update terminate?
+    - dimension: phase
+      event_codes:
+        1: TUFUpdate
+        2: PackageDownload
+        3: ImageWrite
+        4: SuccessPendingReboot
+        5: Success
+    - dimension: status_code
+      event_codes:
+        0: success
+        1: failure
+  reports:
+    - report_name: ota_result_duration_histogram
+      report_type: INT_RANGE_HISTOGRAM
+      # The |component| string is used to capture the target build version
+      candidate_file: fuchsia/software_delivery/build_versions.txt
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION]
+      int_buckets:
+        linear:
+          floor: 0
+          num_buckets: 100
+          step_size: 500
+    - report_name: ota_result_duration__stats
+      report_type: NUMERIC_AGGREGATION
+      # The |component| string is used to capture the target build version
+      candidate_file: fuchsia/software_delivery/build_versions.txt
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/15"
+
+
+################################################################################
+# OTA Result Free-Space Delta
+#
+# Used to log the delta between the free space after the OTA and the free space
+# before the OTA, at the point that update was applied and is ready to be
+# booted, or an error was encountered during the update attempt
+################################################################################
+- id: 5
+  metric_name: ota_result_free_space_delta
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+      # What initiated the update check?
+    - dimension: initiator
+      event_codes:
+        0: AutomaticUpdateCheck
+        1: UserInitiatedCheck
+      # When did the update check occur?
+    - dimension: hour_of_day
+      max_event_code: 23
+      # At which phase did the update terminate?
+    - dimension: phase
+      event_codes:
+        1: TUFUpdate
+        2: PackageDownload
+        3: ImageWrite
+        4: SuccessPendingReboot
+        5: Success
+    - dimension: status_code
+      event_codes:
+        0: success
+        1: failure
+  reports:
+    - report_name: ota_result_free_space_delta_stats
+      report_type: NUMERIC_AGGREGATION
+      # The |component| string is used to capture the target build version
+      candidate_file: fuchsia/software_delivery/build_versions.txt
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/15"
+

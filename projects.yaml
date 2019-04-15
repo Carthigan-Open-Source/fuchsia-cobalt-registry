@@ -73,3 +73,6 @@
     - name: local_storage
       cobalt_version: 1
       contact: tq-local-storage@google.com
+    - name: software_delivery
+      cobalt_version: 1
+      contact: tq-sw-delivery-team@google.com
