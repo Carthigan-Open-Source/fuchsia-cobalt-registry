@@ -2,8 +2,9 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-# Runs the Cobalt config parser on the central config dir containing Cobalt
-# configuration for a single project. Generates the binproto for this project.
+# Runs the Cobalt registry parser on either the entire (global) registry or
+# the registry for a single project. Generates a .pb file containing the
+# registry.
 #
 # Args:
 #   global: (default: false) Should generate the global config.
@@ -175,6 +176,8 @@ template("metrics_registry") {
       "-out_dir",
       rebase_path(target_gen_dir, root_build_dir),
       "-for_client",
+      "-dep_file",
+      rebase_path(depfile, root_build_dir),
     ]
 
     if (skip_validation) {
@@ -204,8 +207,6 @@ template("metrics_registry") {
       ]
     } else {
       args += [
-      "-dep_file",
-      rebase_path(depfile, root_build_dir),
         "-config_dir",
         rebase_path(cobalt_config_dir, root_build_dir),
       ]
