@@ -15,12 +15,14 @@ metric_definitions:
 - id: 1
   metric_name: error_occurred
   metric_type: EVENT_OCCURRED
-  event_codes:
-    0: OK
-    1: InvalidArgument
-    2: FailedPrecondition
-    9: Unknown
-  max_event_code: 9
+  metric_dimensions:
+    - dimension: status
+      event_codes:
+        0: OK
+        1: InvalidArgument
+        2: FailedPrecondition
+        9: Unknown
+      max_event_code: 9
   reports:
     - report_name: error_counts
       report_type: SIMPLE_OCCURRENCE_COUNT
@@ -38,9 +40,11 @@ metric_definitions:
 - id: 2
   metric_name: file_system_cache_misses
   metric_type: EVENT_COUNT
-  event_codes:
-    0: "NotEncrypted"
-    1: "Encrypted"
+  metric_dimensions:
+    - dimension: encryption_state
+      event_codes:
+        0: "NotEncrypted"
+        1: "Encrypted"
   reports:
     - report_name: file_system_cache_miss_counts
       report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
@@ -96,13 +100,15 @@ metric_definitions:
 - id: 4
   metric_name: features_active
   metric_type: EVENT_OCCURRED
-  event_codes:
-    0: Unset
-    1: TimeTravel
-    2: InvisibilityCloak
-    3: HealingPotion
-    9: Unknown
-  max_event_code: 9
+  metric_dimensions:
+    - dimension: item
+      event_codes:
+        0: Unset
+        1: TimeTravel
+        2: InvisibilityCloak
+        3: HealingPotion
+        9: Unknown
+      max_event_code: 9
   reports:
     - report_name: features_active_unique_devices
       report_type: UNIQUE_N_DAY_ACTIVES
@@ -124,11 +130,13 @@ metric_definitions:
 - id: 5
   metric_name: update_duration
   metric_type: ELAPSED_TIME
-  event_codes:
-    0: Success
-    1: TimedOut
-    2: Cancelled
-    3: Failed
+  metric_dimensions:
+    - dimension: error_name
+      event_codes:
+        0: Success
+        1: TimedOut
+        2: Cancelled
+        3: Failed
   reports:
     - report_name: update_duration_timing_histogram
       report_type: INT_RANGE_HISTOGRAM
@@ -168,10 +176,12 @@ metric_definitions:
 - id: 6
   metric_name: game_frame_rate
   metric_type: FRAME_RATE
-  event_codes:
-    0: Standing
-    1: Walking
-    2: Running
+  metric_dimensions:
+    - dimension: error_name
+      event_codes:
+        0: Standing
+        1: Walking
+        2: Running
   reports:
     - report_name: game_frame_rate_histograms
       report_type: INT_RANGE_HISTOGRAM
@@ -211,10 +221,12 @@ metric_definitions:
 - id: 7
   metric_name: application_memory
   metric_type: MEMORY_USAGE
-  event_codes:
-    0: RSS
-    1: VSZ
-    2: PSS
+  metric_dimensions:
+    - dimension: memory_type
+      event_codes:
+        0: RSS
+        1: VSZ
+        2: PSS
   reports:
     - report_name: application_memory_histograms
       report_type: INT_RANGE_HISTOGRAM
@@ -257,9 +269,11 @@ metric_definitions:
 - id: 8
   metric_name: power_usage
   metric_type: INT_HISTOGRAM
-  event_codes:
-    0: Foreground
-    1: Background
+  metric_dimensions:
+    - dimension: application_state
+      event_codes:
+        0: Foreground
+        1: Background
   int_buckets:
     linear:
       floor: 0
@@ -290,9 +304,11 @@ metric_definitions:
 - id: 9
   metric_name: bandwidth_usage
   metric_type: INT_HISTOGRAM
-  event_codes:
-    0: Foreground
-    1: Background
+  metric_dimensions:
+    - dimension: application_state
+      event_codes:
+        0: Foreground
+        1: Background
   int_buckets:
     exponential:
       floor: 0
@@ -317,9 +333,11 @@ metric_definitions:
 - id: 10
   metric_name: connection_attempts
   metric_type: EVENT_COUNT
-  event_codes:
-    0: Success
-    1: Failure
+  metric_dimensions:
+    - dimension: status
+      event_codes:
+        0: Success
+        1: Failure
   reports:
     #####################################################################
     # connection_attempts_per_device_count
@@ -353,10 +371,12 @@ metric_definitions:
 - id: 11
   metric_name: streaming_time
   metric_type: ELAPSED_TIME
-  event_codes:
-    0: StreamType0
-    1: StreamType1
-    2: StreamType2
+  metric_dimensions:
+    - dimension: type
+      event_codes:
+        0: StreamType0
+        1: StreamType1
+        2: StreamType2
   reports:
     #####################################################################
     # streaming_time_per_device_total
@@ -379,4 +399,3 @@ metric_definitions:
   meta_data:
     max_release_stage: DEBUG
     expiration_date: "2020/02/27"
-

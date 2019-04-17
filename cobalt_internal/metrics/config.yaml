@@ -12,17 +12,20 @@ metric_definitions:
 - id: 1
   metric_name: "logger_calls_made"
   metric_type: EVENT_OCCURRED
-  event_codes:
-    0: Unknown
-    1: LogEvent
-    2: LogEventCount
-    3: LogElapsedTime
-    4: LogFrameRate
-    5: LogMemoryUsage
-    6: LogIntHistogram
-    7: LogString
-    8: LogCustomEvent
-  max_event_code: 200
+  metric_dimensions:
+    - dimension: logger_method
+      event_codes:
+        0: Unknown
+        1: LogEvent
+        2: LogEventCount
+        3: LogElapsedTime
+        4: LogFrameRate
+        5: LogMemoryUsage
+        6: LogIntHistogram
+        7: LogString
+        8: LogCustomEvent
+      max_event_code: 200
+      also_treat_as_legacy: true
   reports:
     - report_name: "logger_calls_count"
       report_type: SIMPLE_OCCURRENCE_COUNT

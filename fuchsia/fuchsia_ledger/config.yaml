@@ -17,14 +17,17 @@ metric_definitions:
 - id: 2
   metric_name: rare_event_occurrence
   metric_type: EVENT_OCCURRED
-  event_codes:
-     0: LedgerStartup
-     1: CommitsReceivedOutOfOrder
-     2: CommitsMerged
-     3: MergedCommitsMerged
-     4: CommitsRecievedOutOfOrderNotRecovered
-     5: LedgerLevelDBStateCorrupted
-  max_event_code: 127
+  metric_dimensions:
+    - dimension: event
+      event_codes:
+         0: LedgerStartup
+         1: CommitsReceivedOutOfOrder
+         2: CommitsMerged
+         3: MergedCommitsMerged
+         4: CommitsRecievedOutOfOrderNotRecovered
+         5: LedgerLevelDBStateCorrupted
+      max_event_code: 127
+      also_treat_as_legacy: true
   reports:
     - report_name: rare_event_occurrence_counts
       report_type: SIMPLE_OCCURRENCE_COUNT
