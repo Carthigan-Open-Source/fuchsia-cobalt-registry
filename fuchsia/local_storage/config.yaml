@@ -343,3 +343,39 @@ metric_definitions:
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/03/20"
+################################################################################
+# Corruption Event
+#
+# A corruption event logs a '1' every time a component detects corruption. This
+# can be either data or metadata corruption depending on the source.
+################################################################################
+- id: 14
+  metric_name: corruption_events
+  # This will always log a single event (1).
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - dimension: "source"
+      event_codes:
+        0: Unknown
+        1: Fvm
+        2: BlobFs
+        3: MinFs
+    - dimension: "corruption_type"
+      event_codes:
+        0: Unknown
+        1: Data
+        2: Metadata
+  reports:
+    ############################################################################
+    # A fleet-wide summary.
+    ############################################################################
+    - report_name: corruption_summary
+      report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
+
+    - report_name: corruption_per_device
+      report_type: PER_DEVICE_NUMERIC_STATS
+      window_size:
+        - 1
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/03/20"
