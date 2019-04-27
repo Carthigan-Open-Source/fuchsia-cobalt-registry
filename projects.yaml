@@ -37,9 +37,6 @@
     - name: module_usage_tracking
       id: 101
       contact: jwnichols@google.com
-    - name: system_metrics
-      id: 102
-      contact: azani@google.com
     - name: sysui
       id: 103
       contact: anwilson@google.com
@@ -52,9 +49,6 @@
     - name: wlan
       id: 106
       contact: alexandrew@google.com
-    - name: filesystems
-      id: 107
-      contact: tq-local-storage@google.com
     - name: sw_delivery
       id: 108
       contact: tq-sw-delivery-team@google.com
