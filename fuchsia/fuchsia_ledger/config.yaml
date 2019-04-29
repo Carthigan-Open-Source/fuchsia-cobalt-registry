@@ -27,7 +27,6 @@ metric_definitions:
          4: CommitsRecievedOutOfOrderNotRecovered
          5: LedgerLevelDBStateCorrupted
       max_event_code: 127
-      also_treat_as_legacy: true
   reports:
     - report_name: rare_event_occurrence_counts
       report_type: SIMPLE_OCCURRENCE_COUNT
