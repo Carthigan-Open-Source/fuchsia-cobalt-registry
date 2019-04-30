@@ -57,3 +57,57 @@ metric_definitions:
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/01/31"
+
+#####################################################################
+# a2dp_number_of_microseconds_streamed
+#
+# We log the number of microseconds of audio streamed each time a
+# stream ends, noting the audio codec used.
+#####################################################################
+- id: 2
+  metric_name: "a2dp_number_of_microseconds_streamed"
+  metric_type: ELAPSED_TIME
+  metric_dimensions:
+    - dimension: "codec"
+      event_codes:
+        0: Unknown
+        1: SBC
+  reports:
+    #####################################################################
+    # a2dp_number_of_microseconds_streamed_per_device
+    #
+    # Statistical breakdown across the fleet of the number of
+    # microseconds a device was streaming A2DP audio during a day
+    #####################################################################
+    - report_name: a2dp_number_of_microseconds_streamed_per_device
+      report_type: PER_DEVICE_NUMERIC_STATS
+      window_size:
+        - 1
+
+    #####################################################################
+    # a2dp_number_of_microseconds_streamed_across_fleet
+    #
+    # Sum the total number of microseconds of A2DP audio streamed across
+    # the entire fleet of devices.
+    #####################################################################
+    - report_name: a2dp_number_of_microseconds_streamed_across_fleet
+      report_type: NUMERIC_AGGREGATION
+
+    #####################################################################
+    # a2dp_number_of_microseconds_streamed_per_connection
+    #
+    # Generate a histogram where the buckets are the length of A2DP audio
+    # connections in microseconds and the frequency is measured in terms
+    # of all connections across all devices in the fleet.
+    #####################################################################
+    - report_name: a2dp_number_of_microseconds_streamed_per_connection
+      report_type: INT_RANGE_HISTOGRAM
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 17 # 2^17 * 1000000 > 1 day in microseconds
+          initial_step: 1000000 # 1 second
+          step_multiplier: 2
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/01/31"
