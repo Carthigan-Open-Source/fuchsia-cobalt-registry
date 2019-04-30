@@ -46,9 +46,6 @@
     - name: agents
       id: 105
       contact: kampschaefer@google.com
-    - name: wlan
-      id: 106
-      contact: alexandrew@google.com
     - name: sw_delivery
       id: 108
       contact: tq-sw-delivery-team@google.com
