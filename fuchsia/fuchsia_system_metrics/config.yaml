@@ -31,6 +31,7 @@ metric_definitions:
         4: UpTwelveHours
         5: UpOneDay
       max_event_code: 7
+      also_treat_as_legacy: true
   reports:
       #####################################################################
       # fuchsia_unique_device_counts
@@ -65,6 +66,7 @@ metric_definitions:
       event_codes:
         0: Boot
       max_event_code: 7
+      also_treat_as_legacy: true
   reports:
       #####################################################################
       # fuchsia_lifetime_event_counts
@@ -116,6 +118,7 @@ metric_definitions:
         7: KernelTotalHeapBytes
         8: WiredBytes
         9: OtherBytes
+      also_treat_as_legacy: true
   reports:
       #####################################################################
       # fuchsia_memory_usage

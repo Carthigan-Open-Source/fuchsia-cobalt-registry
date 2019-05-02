@@ -25,6 +25,7 @@ metric_definitions:
         7: LogString
         8: LogCustomEvent
       max_event_code: 200
+      also_treat_as_legacy: true
   reports:
     - report_name: "logger_calls_count"
       report_type: SIMPLE_OCCURRENCE_COUNT
