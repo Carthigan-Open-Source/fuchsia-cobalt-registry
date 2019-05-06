@@ -58,6 +58,9 @@
     - name: local_storage
       cobalt_version: 1
       contact: tq-local-storage@google.com
+    - name: managed_os
+      cobalt_version: 1
+      contact: tq-mos-team@google.com
     - name: media
       cobalt_version: 1
       contact: tq-media@google.com
