@@ -58,6 +58,9 @@
     - name: local_storage
       cobalt_version: 1
       contact: tq-local-storage@google.com
+    - name: media
+      cobalt_version: 1
+      contact: tq-media@google.com
     - name: modular
       cobalt_version: 1
       contact: tq-modular-team@google.com

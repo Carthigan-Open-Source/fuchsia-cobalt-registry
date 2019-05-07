@@ -1,0 +1,42 @@
+# Copyright 2019 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+################################################################################
+# Cobalt Project: media
+# contact: tq-media@google.com
+################################################################################
+
+metric_definitions:
+
+################################################################################
+# audio_core_underflow_rd_values
+#
+# When an underflow occurs in audio_core, we log the rd value in nanoseconds
+# together with an event_code representing the time since boot.
+################################################################################
+- id: 1
+  metric_name: audio_core_underflow_rd_values
+  metric_type: ELAPSED_TIME
+  metric_dimensions:
+    - dimension: time_since_boot
+      event_codes:
+        0: UpLessThan15s
+        1: UpLessThan30s
+        2: UpLessThan1m
+        3: UpLessThan2m
+        4: UpLessThan4m
+        5: UpLessThan8m
+
+        # 'Overflow' bucket.  Make sure to rename if adding buckets
+        99: UpMoreThan8m
+  reports:
+    #####################################################################
+    # audio_core_underflow_rd_value_stats
+    #####################################################################
+    - report_name: audio_core_underflow_rd_value_stats
+      report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/05/07"
