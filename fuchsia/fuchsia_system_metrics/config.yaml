@@ -47,6 +47,18 @@ metric_definitions:
       window_size:
         - 1
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
+      #####################################################################
+      # fuchsia_up_ping
+      #
+      # We count the number of pings without the on-device aggregation.
+      # Note that the actual values of the counts are not particularly
+      # meaningful. We expect to use this report primarily as a sanity check of
+      # the reporting system.
+      #####################################################################
+    - report_name: fuchsia_up_ping
+      report_type: SIMPLE_OCCURRENCE_COUNT
+      local_privacy_noise_level: NONE
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
   meta_data:
     max_release_stage: DOGFOOD
     expiration_date: "2020/01/17"
