@@ -241,6 +241,7 @@ metric_definitions:
       report_type: NUMERIC_AGGREGATION
       # A file listing the update stages which a device may report.
       candidate_file: fuchsia/test_app2/update_duration_stages.txt
+      percentiles: [10, 25, 75, 90, 99]
   meta_data:
     max_release_stage: DEBUG
     expiration_date: "2020/01/11"
