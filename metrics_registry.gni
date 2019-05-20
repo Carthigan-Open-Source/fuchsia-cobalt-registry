@@ -151,24 +151,16 @@ template("metrics_registry") {
     config_parser_bin =
         get_label_info(config_parser_target, "root_out_dir") + "/config_parser"
 
-    config_validator_target =
-        "//third_party/cobalt/config/validation:validate($host_toolchain)"
-    config_validator_bin =
-        get_label_info(config_validator_target, "root_out_dir") + "/validate"
-
     cobalt_config_dir = "//third_party/cobalt_config"
 
     depfile = "$target_gen_dir/$output_name.d"
     outputs = generated_files
     inputs = [
       "$cobalt_config_dir/projects.yaml",
-      config_validator_bin,
     ]
 
     script = config_parser_bin
     args = [
-      "-config_validator_bin",
-      rebase_path(config_validator_bin, root_build_dir),
       "-out_format",
       "$out_format",
       "-out_filename",
@@ -247,7 +239,6 @@ template("metrics_registry") {
 
     deps = [
       config_parser_target,
-      config_validator_target,
     ]
   }
 
