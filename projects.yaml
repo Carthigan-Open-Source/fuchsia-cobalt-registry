@@ -31,15 +31,9 @@
 # deprecated. All new Cobalt project should be added to the Cobalt 1.0
 # section below.
 ################################################################################
-    - name: ledger
-      id: 100
-      contact: qsr@google.com
     - name: module_usage_tracking
       id: 101
       contact: jwnichols@google.com
-    - name: sw_delivery
-      id: 108
-      contact: tq-sw-delivery-team@google.com
 ################################################################################
 # Cobalt 1.0 projects
 ################################################################################
