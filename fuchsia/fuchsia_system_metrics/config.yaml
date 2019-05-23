@@ -135,6 +135,7 @@ metric_definitions:
       #####################################################################
     - report_name: fuchsia_memory_usage_numeric_aggr_experimental
       report_type: NUMERIC_AGGREGATION
+      percentiles: [5, 10, 90, 95, 99]
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
     - report_name: fuchsia_memory_usage_histogram_experimental_2
       report_type: INT_RANGE_HISTOGRAM
@@ -183,10 +184,10 @@ metric_definitions:
   reports:
       #####################################################################
       # fuchsia_memory_usage
-      #
       #####################################################################
     - report_name: fuchsia_memory_usage_numeric_aggr_experimental
       report_type: NUMERIC_AGGREGATION
+      percentiles: [5, 10, 90, 95, 99]
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
     - report_name: fuchsia_memory_usage_histogram_experimental
       report_type: INT_RANGE_HISTOGRAM
@@ -220,10 +221,10 @@ metric_definitions:
   reports:
       #####################################################################
       # fuchsia_cpu_usage
-      #
       #####################################################################
     - report_name: fuchsia_cpu_percentage_numeric_aggr_experimental
       report_type: NUMERIC_AGGREGATION
+      percentiles: [5, 10, 90, 95, 99]
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
     - report_name: fuchsia_cpu_percentage_histogram_experimental
       report_type: INT_RANGE_HISTOGRAM
