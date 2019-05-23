@@ -24,6 +24,7 @@ metric_definitions:
         6: LogIntHistogram
         7: LogString
         8: LogCustomEvent
+        199: LogCobaltEvents
       max_event_code: 200
   reports:
     - report_name: "logger_calls_count"
