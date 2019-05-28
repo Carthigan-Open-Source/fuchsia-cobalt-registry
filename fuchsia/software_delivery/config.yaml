@@ -84,21 +84,21 @@ metric_definitions:
       event_codes:
         0: AutomaticUpdateCheck
         1: UserInitiatedCheck
-      # When did the update check occur?
-    - dimension: hour_of_day
-      max_event_code: 23
       # At which phase did the update terminate?
     - dimension: phase
-      event_codes:
+      event_codes: &ota_result_termination_phases
         1: TUFUpdate
         2: PackageDownload
         3: ImageWrite
         4: SuccessPendingReboot
         5: Success
     - dimension: status_code
-      event_codes:
+      event_codes: &ota_result_status_codes
         0: success
-        1: failure
+        1: error
+        2: error_storage
+        3: error_storage_out_of_space
+        4: error_networking
   reports:
     - report_name: ota_result_attempts_histogram
       report_type: INT_RANGE_HISTOGRAM
@@ -116,14 +116,14 @@ metric_definitions:
       candidate_file: fuchsia/software_delivery/build_versions.txt
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
+    max_release_stage: DEBUG
     expiration_date: "2020/04/15"
 
 
 ################################################################################
 # OTA Result Duration
 #
-# Used to log the the duration of an OTA at the point that an update was
+# Used to log the duration of an OTA at the point that an update was
 # applied and is ready to be booted, or an error was encountered during the
 # update attempt
 ################################################################################
@@ -138,21 +138,11 @@ metric_definitions:
       event_codes:
         0: AutomaticUpdateCheck
         1: UserInitiatedCheck
-      # When did the update check occur?
-    - dimension: hour_of_day
-      max_event_code: 23
       # At which phase did the update terminate?
     - dimension: phase
-      event_codes:
-        1: TUFUpdate
-        2: PackageDownload
-        3: ImageWrite
-        4: SuccessPendingReboot
-        5: Success
+      event_codes: *ota_result_termination_phases
     - dimension: status_code
-      event_codes:
-        0: success
-        1: failure
+      event_codes: *ota_result_status_codes
   reports:
     - report_name: ota_result_duration_histogram
       report_type: INT_RANGE_HISTOGRAM
@@ -170,7 +160,7 @@ metric_definitions:
       candidate_file: fuchsia/software_delivery/build_versions.txt
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
+    max_release_stage: DEBUG
     expiration_date: "2020/04/15"
 
 
@@ -190,27 +180,16 @@ metric_definitions:
       event_codes:
         0: AutomaticUpdateCheck
         1: UserInitiatedCheck
-      # When did the update check occur?
-    - dimension: hour_of_day
-      max_event_code: 23
       # At which phase did the update terminate?
     - dimension: phase
-      event_codes:
-        1: TUFUpdate
-        2: PackageDownload
-        3: ImageWrite
-        4: SuccessPendingReboot
-        5: Success
+      event_codes: *ota_result_termination_phases
     - dimension: status_code
-      event_codes:
-        0: success
-        1: failure
+      event_codes: *ota_result_status_codes
   reports:
     - report_name: ota_result_free_space_delta_stats
       report_type: NUMERIC_AGGREGATION
       # The |component| string is used to capture the target build version
       candidate_file: fuchsia/software_delivery/build_versions.txt
   meta_data:
-    max_release_stage: GA
+    max_release_stage: DEBUG
     expiration_date: "2020/04/15"
-
