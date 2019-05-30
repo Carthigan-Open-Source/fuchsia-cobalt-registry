@@ -116,7 +116,7 @@ metric_definitions:
       candidate_file: fuchsia/software_delivery/build_versions.txt
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: DEBUG
+    max_release_stage: GA
     expiration_date: "2020/04/15"
 
 
@@ -160,7 +160,7 @@ metric_definitions:
       candidate_file: fuchsia/software_delivery/build_versions.txt
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: DEBUG
+    max_release_stage: GA
     expiration_date: "2020/04/15"
 
 
@@ -191,5 +191,5 @@ metric_definitions:
       # The |component| string is used to capture the target build version
       candidate_file: fuchsia/software_delivery/build_versions.txt
   meta_data:
-    max_release_stage: DEBUG
+    max_release_stage: GA
     expiration_date: "2020/04/15"
