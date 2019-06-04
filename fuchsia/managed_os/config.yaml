@@ -160,7 +160,7 @@ metric_definitions:
     #####################################################################
     - report_name: update_check_failure_reason_count
       report_type: SIMPLE_OCCURRENCE_COUNT
-      local_privacy_noise_level: SMALL
+      local_privacy_noise_level: NONE
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/05/01"
