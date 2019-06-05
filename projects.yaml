@@ -3,7 +3,7 @@
   customer_id: 2147483647
   projects:
     - name: metrics
-      contact: cobalt-core@google.com
+      contact: tq-cobalt-core@google.com
       cobalt_version: 1
 
 - customer_name: fuchsia
@@ -11,15 +11,15 @@
   projects:
     - name: e2e_test
       id: 1
-      contact: cobalt-core@google.com
+      contact: tq-cobalt-core@google.com
     - name: fuchsia_test_app
       id: 2
-      contact: cobalt-core@google.com
+      contact: tq-cobalt-core@google.com
     - name: test_app2
-      contact: cobalt-core@google.com
+      contact: tq-cobalt-core@google.com
       cobalt_version: 1
     - name: prober
-      contact: cobalt-core@google.com
+      contact: tq-cobalt-core@google.com
       cobalt_version: 1
 ################################################################################
 #      ***  NOTICE: Above this line are testing-only projects. ***
@@ -47,7 +47,7 @@
       contact: tq-ledger-team@google.com
       cobalt_version: 1
     - name: fuchsia_system_metrics
-      contact: cobalt-core@google.com
+      contact: tq-cobalt-core@google.com
       cobalt_version: 1
     - name: local_storage
       cobalt_version: 1
