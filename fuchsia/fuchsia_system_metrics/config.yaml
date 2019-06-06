@@ -30,6 +30,8 @@ metric_definitions:
         3: UpOneHour
         4: UpTwelveHours
         5: UpOneDay
+        6: UpThreeDays
+        7: UpSixDays
       max_event_code: 7
   reports:
       #####################################################################
@@ -180,7 +182,8 @@ metric_definitions:
         5: UpTwelveHours
         6: UpOneDay
         7: UpTwoDays
-        8: UpThreeDaysOrMore
+        8: UpThreeDays
+        9: UpSixDays
   reports:
       #####################################################################
       # fuchsia_memory_usage
