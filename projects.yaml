@@ -1,41 +1,36 @@
-# Customer ID MaxInt32 is reserved for cobalt-internal metrics
 - customer_name: cobalt_internal
+  # Customer ID MaxInt32 is reserved for cobalt-internal metrics
   customer_id: 2147483647
+################################################################################
+# Cobalt Internal Projects
+################################################################################
   projects:
     - name: metrics
       contact: tq-cobalt-core@google.com
       cobalt_version: 1
 
 - customer_name: fuchsia
+################################################################################
+# Fuchsia  Deprecated Projects (old Cobalt 0.1 registration syntax)
+################################################################################
   customer_id: 1
   projects:
     - name: e2e_test
       id: 1
       contact: tq-cobalt-core@google.com
-    - name: fuchsia_test_app
-      id: 2
-      contact: tq-cobalt-core@google.com
-    - name: test_app2
-      contact: tq-cobalt-core@google.com
-      cobalt_version: 1
+
+################################################################################
+# Fuchsia Test Projects
+################################################################################
     - name: prober
       contact: tq-cobalt-core@google.com
       cobalt_version: 1
-################################################################################
-#      ***  NOTICE: Above this line are testing-only projects. ***
-#           These project must all use project IDs less than 100.
-################################################################################
+    - name: test_app2
+      contact: tq-cobalt-core@google.com
+      cobalt_version: 1
 
 ################################################################################
-# The projects in this block are Cobalt 0.1 projects. Cobalt 0.1 is
-# deprecated. All new Cobalt project should be added to the Cobalt 1.0
-# section below.
-################################################################################
-    - name: module_usage_tracking
-      id: 101
-      contact: jwnichols@google.com
-################################################################################
-# Cobalt 1.0 projects
+# Fuchsia Projects
 ################################################################################
     - name: bluetooth
       cobalt_version: 1
