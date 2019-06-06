@@ -14,7 +14,7 @@ metric_definitions:
   metric_type: EVENT_OCCURRED
   metric_dimensions:
     - dimension: logger_method
-      event_codes:
+      event_codes: &cobalt_logger_method_list
         0: Unknown
         1: LogEvent
         2: LogEventCount
@@ -62,3 +62,82 @@ metric_definitions:
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/05/06"
+
+#####################################################################
+# per_device_bytes_uploaded
+#
+# This metric will be used to generate a report that gives statistics about the
+# daily total number of bytes uploaded from each device.
+# Each time SendEnvelopeToBackend() is called by the ShippingManager, an event
+# recording the Envelope size will be logged with status |Attempted|. If the
+# observation is sent successfully, another event with the Envelope size will be
+# logged with status |Succeeded|.
+#####################################################################
+- id: 3
+  metric_name: "per_device_bytes_uploaded"
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - dimension: status
+      event_codes:
+        1: Attempted
+        2: Succeeded
+  reports:
+    - report_name: "per_device_bytes_uploaded_count"
+      report_type: PER_DEVICE_NUMERIC_STATS
+      window_size: [1]
+      aggregation_type: SUM
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/05/06"
+
+####################################################################
+# per_project_bytes_stored
+#
+# This metric will be used to measure per-device, daily, number of bytes added
+# to the ObservationStore, broken down by project. Each time the
+# ObservationStore is called with AddEncryptedObservation(), an event will be
+# logged with status |Attempted|. If the observation is successfully stored,
+# another event will be logged with status |Succeeded|. All invocations will use
+# a component string with value <customer_name>/<project_name>.
+#####################################################################
+- id: 4
+  metric_name: "per_project_bytes_stored"
+  metric_type: MEMORY_USAGE
+  metric_dimensions:
+    - dimension: status
+      event_codes:
+        1: Attempted
+        2: Succeeded
+  reports:
+    - report_name: "per_project_bytes_stored_count"
+      report_type: PER_DEVICE_NUMERIC_STATS
+      window_size: [1]
+      aggregation_type: SUM
+      candidate_file: fuchsia/metrics/project_list.txt
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/06/06"
+
+#####################################################################
+# per_project_logger_calls_made
+#
+# This metric will be used to measure per-device, per-project, daily number of
+# Logger method calls made. Each time a method from the logger interface is
+# called, an event will be logged with the respective logger_method value
+# and <customer_name>/<project_name> as a component string.
+#####################################################################
+- id: 5
+  metric_name: "per_project_logger_calls_made"
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - dimension: logger_method
+      event_codes: *cobalt_logger_method_list
+  reports:
+    - report_name: per_project_logger_calls_made_count
+      report_type: PER_DEVICE_NUMERIC_STATS
+      window_size: [1]
+      aggregation_type: SUM
+      candidate_file: fuchsia/metrics/project_list.txt
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/06/06"

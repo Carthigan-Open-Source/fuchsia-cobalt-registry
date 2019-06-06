@@ -1,0 +1,15 @@
+cobalt_internal/metrics
+fuchsia/e2e_test
+fuchsia/fuchsia_test_app
+fuchsia/test_app2
+fuchsia/prober
+fuchsia/module_usage_tracking
+fuchsia/bluetooth
+fuchsia/connectivity_wlan
+fuchsia/fuchsia_ledger
+fuchsia/fuchsia_system_metrics
+fuchsia/local_storage
+fuchsia/managed_os
+fuchsia/media
+fuchsia/modular
+fuchsia/software_delivery
