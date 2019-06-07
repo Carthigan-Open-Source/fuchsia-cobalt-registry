@@ -1,20 +1,22 @@
 - customer_name: cobalt_internal
   # Customer ID MaxInt32 is reserved for cobalt-internal metrics
   customer_id: 2147483647
+  projects:
+
 ################################################################################
 # Cobalt Internal Projects
 ################################################################################
-  projects:
     - name: metrics
       contact: tq-cobalt-core@google.com
       cobalt_version: 1
 
 - customer_name: fuchsia
+  customer_id: 1
+  projects:
+
 ################################################################################
 # Fuchsia  Deprecated Projects (old Cobalt 0.1 registration syntax)
 ################################################################################
-  customer_id: 1
-  projects:
     - name: e2e_test
       id: 1
       contact: tq-cobalt-core@google.com
