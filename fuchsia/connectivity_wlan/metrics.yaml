@@ -424,3 +424,965 @@ metric_definitions:
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/04/04"
+
+
+################################################################################
+# Connection attempts
+#
+# On connection success, log the number of successive connection attempts that
+# have been made to the same SSID since boot or the last connection success.
+################################################################################
+- id: 100
+  metric_name: connection_attempts
+  metric_type: EVENT_COUNT
+  reports:
+    - report_name: connection_attempts
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: []
+    - report_name: connection_attempts_per_product
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [PRODUCT_NAME]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Connection success with attempts breakdown
+#
+# On connection success, log count=1, with breakdown on how many attempts
+# having been made to the same SSID since boot or the last connection success,
+# as well as information about the network on the *last* connection attempt.
+# (whether multiple BSS are found with same SSID, what the security type is,
+# and which channel band the network is on).
+################################################################################
+- id: 101
+  metric_name: connection_success_with_attempts_breakdown
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - dimension: attempts
+      event_codes:
+        0: One
+        1: Two
+        2: Three
+        3: Four
+        4: Five
+        5: MoreThanFive
+    - dimension: is_multi_bss
+      event_codes: &yes_no
+        0: "Yes"
+        1: "No"
+    - dimension: protection
+      event_codes: &protections
+        0: Unknown
+        1: Open
+        2: Wep
+        3: Wpa1
+        4: Wpa1Wpa2Personal
+        5: Wpa2Personal
+        6: Wpa2Wpa3Personal
+        7: Wpa3Personal
+        8: Wpa2Enterprise
+        9: Wpa3Enterprise
+    - dimension: channel_band
+      event_codes: &channel_bands
+        0: Cbw20
+        1: Cbw40
+        2: Cbw40Below
+        3: Cbw80
+        4: Cbw160
+        5: Cbw80P80
+  reports:
+    - report_name: connection_attempts
+      report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Connection result
+#
+# When a connection attempt ends, log count=1 on whether it succeeds, fails,
+# or gets canceled, along with the OUI of the network the user attempts to
+# connect to (if connection attempt has found a candidate network)
+################################################################################
+- id: 110
+  metric_name: connection_result
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - dimension: result
+      event_codes: &connection_result
+        0: Success
+        1: Canceled
+        2: Failed
+  reports:
+    - report_name: connection_result
+      report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      # Last updated: July 19, 2019 version of https://linuxnet.ca/ieee/oui/nmap-mac-prefixes
+      # Command: `awk '{print $1}' nmap-mac-prefixes.txt > ouis.txt`
+      candidate_file: fuchsia/connectivity_wlan/ouis.txt
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Connection result post network selection
+#
+# When a connection attempt ends, provided that it has proceeded beyond the
+# network selection steps, log count=1 on whether it succeeds, fails, or
+# gets canceled, along with the AP profile and OUI of the network the user
+# attempts to connect to.
+################################################################################
+- id: 111
+  metric_name: connection_result_post_network_selection
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - dimension: result
+      event_codes: *connection_result
+    - dimension: is_multi_bss
+      event_codes: *yes_no
+    - dimension: protection
+      event_codes: *protections
+    - dimension: channel_band
+      event_codes: *channel_bands
+  reports:
+    - report_name: connection_result_post_network_selection
+      report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      candidate_file: fuchsia/connectivity_wlan/ouis.txt
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Connection result per RSSI (post network selection)
+#
+# Same as "connection_result_post_network_selection" metric, but with RSSI
+# dimension instead of AP profile.
+################################################################################
+- id: 112
+  metric_name: connection_result_per_rssi
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - dimension: result
+      event_codes: *connection_result
+    - dimension: rssi
+      event_codes: &rssis
+        0: From127To90
+        1: From89To86
+        2: From85To83
+        3: From82To80
+        4: From79To77
+        5: From76To74
+        6: From73To71
+        7: From70To66
+        8: From65To61
+        9: From60To51
+        10: From50To1
+        11: "0"
+  reports:
+    - report_name: connection_result_per_rssi
+      report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      candidate_file: fuchsia/connectivity_wlan/ouis.txt
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Connection failure
+#
+# When failed connecting to a network, log count=1 in this metric, which step
+# failure happens at, and the OUI of the AP that client attempts to connect
+# to (if connection attempt has found a candidate network).
+################################################################################
+- id: 113
+  metric_name: connection_failure
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - dimension: fail_at
+      event_codes:
+        0: Scan
+        1: NetworkSelection
+        2: Join
+        3: Authentication
+        4: Association
+        5: EstablishRsna
+    - dimension: timeout
+      event_codes: *yes_no
+  reports:
+    - report_name: connection_failure
+      report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      candidate_file: fuchsia/connectivity_wlan/ouis.txt
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Successive connection failure
+#
+# On connection failure, log count=1, along with how many successive failures
+# have been seen connecting to the same SSID. Also log the OUI of the AP
+# that client attempts to connect to (if connection attempt has found a
+# candidate network).
+################################################################################
+- id: 120
+  metric_name: successive_connection_failure
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - dimension: successive_failure_count
+      event_codes:
+        0: Two
+        1: Three
+        2: Four
+        3: Five
+        4: MoreThanFive
+  reports:
+    - report_name: successive_connection_failure
+      report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      candidate_file: fuchsia/connectivity_wlan/ouis.txt
+    - report_name: successive_connection_failure_per_device
+      report_type: PER_DEVICE_NUMERIC_STATS
+      aggregation_type: SUM
+      window_size:
+        - 1
+        - 7
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Successive connection failure breakdown
+#
+# Same as "successive_connection_failure" metric, but with breakdown on type
+# of failure.
+################################################################################
+- id: 121
+  metric_name: successive_connection_failure_breakdown
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - dimension: successive_failure_count
+      event_codes:
+        0: Two
+        1: Three
+        2: Four
+        3: Five
+        4: MoreThanFive
+    - dimension: fail_at
+      event_codes:
+        0: Scan
+        1: NetworkSelection
+        2: Join
+        3: Authentication
+        4: Association
+        5: EstablishRsna
+        6: DifferentSteps
+    - dimension: timeout
+      event_codes:
+        0: "Yes"
+        1: "No"
+        2: DifferentCauses
+  reports:
+    - report_name: successive_connection_failure_breakdown
+      report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      candidate_file: fuchsia/connectivity_wlan/ouis.txt
+    - report_name: successive_connection_failure_breakdown_per_device
+      report_type: PER_DEVICE_NUMERIC_STATS
+      aggregation_type: SUM
+      window_size:
+        - 1
+        - 7
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Scan result
+#
+# Once a scan finishes, log count=1. This includes join scan that happens
+# during a connection attempt.
+################################################################################
+- id: 130
+  metric_name: scan_result
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - dimension: scan_result
+      event_codes: &scan_result
+        0: Success
+        1: Failed
+    - dimension: scan_type
+      event_codes: &scan_types
+        0: Active
+        1: Passive
+    - dimension: is_join_scan
+      event_codes: *yes_no
+    - dimension: client_state
+      event_codes: &client_state_during_scan
+        0: Idle
+        1: Connected
+  reports:
+    - report_name: scan_result
+      report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Scan failure
+#
+# Once a scan fails, log count=1. This includes a join scan failure that
+# happens during a connection attempt.
+################################################################################
+- id: 131
+  metric_name: scan_failure
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - dimension: error_code
+      event_codes:
+        0: NotSupported
+        1: InvalidArgs
+        2: InternalError
+    - dimension: scan_type
+      event_codes: *scan_types
+    - dimension: is_join_scan
+      event_codes: *yes_no
+    - dimension: client_state
+      event_codes: *client_state_during_scan
+  reports:
+    - report_name: scan_failure
+      report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Network selection failure
+#
+# Once a connection attempt fails due to selecting network, log count=1.
+# Also log OUI if a candidate network is found.
+################################################################################
+- id: 140
+  metric_name: network_selection_failure
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - dimension: error_reason
+      event_codes:
+        0: NoScanResultWithSsid
+        1: InvalidPasswordArg
+        2: NoCompatibleNetwork
+        3: InternalError
+  reports:
+    - report_name: network_selection_failure
+      report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      candidate_file: fuchsia/connectivity_wlan/ouis.txt
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Authentication failure
+#
+# Once a connection attempt fails during an authentication step, log count=1,
+# error code, AP profiles, and OUI of AP.
+################################################################################
+- id: 150
+  metric_name: authentication_failure
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - dimension: error_code
+      event_codes: &auth_error_codes
+        0: Refused
+        1: AntiCloggingTokenRequired
+        2: FiniteCyclicGroupNotSupported
+        3: AuthenticationRejected
+        4: AuthFailureTimeout
+    - dimension: is_multi_bss
+      event_codes: *yes_no
+    - dimension: channel_band
+      event_codes: *channel_bands
+    - dimension: protection
+      event_codes: *protections
+  reports:
+    - report_name: authentication_failure
+      report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      candidate_file: fuchsia/connectivity_wlan/ouis.txt
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Authentication failure per RSSI
+#
+# Like "authentication_failure" metric, but focus on RSSI breakdown instead.
+################################################################################
+- id: 151
+  metric_name: authentication_failure_per_rssi
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - dimension: error_code
+      event_codes: *auth_error_codes
+    - dimension: rssi
+      event_codes: *rssis
+    - dimension: channel_band
+      event_codes: *channel_bands
+  reports:
+    - report_name: authentication_failure_per_rssi
+      report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      candidate_file: fuchsia/connectivity_wlan/ouis.txt
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Association failure
+#
+# Once a connection attempt fails due to association timeout, log count=1 and
+# error code, AP profiles, and OUI of AP.
+################################################################################
+- id: 160
+  metric_name: association_failure
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - dimension: error_code
+      event_codes: &assoc_error_codes
+        0: RefusedReasonUnspecified
+        1: RefusedNotAuthenticated
+        2: RefusedCapabilitiesMismatch
+        3: RefusedExternalReason
+        4: RefusedApOutOfMemory
+        5: RefusedBasicRatesMismatch
+        6: RejectedEmergencyServicesNotSupported
+        7: RefusedTemporarily
+    - dimension: protection
+      event_codes: *protections
+  reports:
+    - report_name: association_failure
+      report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      candidate_file: fuchsia/connectivity_wlan/ouis.txt
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Association failure per RSSI
+#
+# Like "association_failure" metric, but focus on RSSI breakdown instead.
+################################################################################
+- id: 161
+  metric_name: association_failure_per_rssi
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - dimension: error_code
+      event_codes: *assoc_error_codes
+    - dimension: rssi
+      event_codes: *rssis
+    - dimension: channel_band
+      event_codes: *channel_bands
+  reports:
+    - report_name: association_failure_per_rssi
+      report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      candidate_file: fuchsia/connectivity_wlan/ouis.txt
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Establish RSNA failure
+#
+# Once a connection attempt fails during establish RSNA step, log count=1 and
+# OUI of AP.
+################################################################################
+- id: 170
+  metric_name: establish_rsna_failure
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - dimension: protection
+      event_codes: *protections  # For DRY, we reuse the same "protections" event
+                                 # codes. However, values like "Open" and "Wep"
+                                 # are invalid.
+  reports:
+    - report_name: establish_rsna_failure
+      report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      candidate_file: fuchsia/connectivity_wlan/ouis.txt
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Connection setup time
+#
+# Once a connection attempt finishes, log amount of time it takes to complete.
+################################################################################
+- id: 200
+  metric_name: connection_setup_time
+  metric_type: ELAPSED_TIME
+  reports:
+    - report_name: connection_setup_time
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: []
+    - report_name: connection_time_per_product
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [PRODUCT_NAME]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Connection setup time per result
+#
+# Once a connection attempt finishes, log amount of time it takes to complete,
+# and whether it succeeds or fails.
+################################################################################
+- id: 201
+  metric_name: connection_setup_time_per_result
+  metric_type: ELAPSED_TIME
+  metric_dimensions:
+    - dimension: connection_result
+      event_codes: *connection_result
+  reports:
+    - report_name: connection_setup_time_per_result
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: []
+    - report_name: connection_setup_time_per_result_per_product
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [PRODUCT_NAME]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Connection setup time without scan
+#
+# Once a connection attempt completes, log amount of time it takes starting
+# from Join step (i.e., excluding the join scan and network selection time)
+################################################################################
+- id: 202
+  metric_name: connection_setup_time_without_scan
+  metric_type: ELAPSED_TIME
+  reports:
+    - report_name: connection_setup_time_without_scan
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: []
+    - report_name: connection_setup_time_without_scan_per_product
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [PRODUCT_NAME]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Connection setup time without scan per result
+#
+# Like "connection_time_without_scan", but with breakdown on connection result
+################################################################################
+- id: 203
+  metric_name: connection_setup_time_without_scan_per_result
+  metric_type: ELAPSED_TIME
+  metric_dimensions:
+    - dimension: connection_result
+      event_codes: *connection_result
+  reports:
+    - report_name: connection_setup_time_without_scan_per_result
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: []
+    - report_name: connection_setup_time_without_scan_per_result_per_product
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [PRODUCT_NAME]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Connection time without scan per RSSI
+#
+# Like "connection_time_without_scan", but with breakdown on RSSI
+################################################################################
+- id: 204
+  metric_name: connection_setup_time_without_scan_per_rssi
+  metric_type: ELAPSED_TIME
+  metric_dimensions:
+    - dimension: rssi
+      event_codes: *rssis
+  reports:
+    - report_name: connection_setup_time_without_scan_per_rssi
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: []
+    - report_name: connection_setup_time_without_scan_per_rssi_per_product
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [PRODUCT_NAME]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Scan time
+#
+# Once a discovery scan finishes, log amount of time it takes. Or, once a
+# connection attempt finishes, log amount of time the join scan takes,
+# provided that the join scan isn't canceled.
+################################################################################
+- id: 210
+  metric_name: scan_time
+  metric_type: ELAPSED_TIME
+  reports:
+    - report_name: scan_time
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: []
+    - report_name: scan_time_per_product
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [PRODUCT_NAME]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Scan time per scan result
+#
+# Like "scan_time", but with breakdown on scan result
+################################################################################
+- id: 211
+  metric_name: scan_time_per_result
+  metric_type: ELAPSED_TIME
+  metric_dimensions:
+    - dimension: scan_result
+      event_codes: *scan_result
+  reports:
+    - report_name: scan_time_per_result
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: []
+    - report_name: scan_time_per_result_per_product
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [PRODUCT_NAME]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Scan time per scan type
+#
+# Like "scan_time", but with breakdown on scan type (active vs passive scan).
+################################################################################
+- id: 212
+  metric_name: scan_time_per_scan_type
+  metric_type: ELAPSED_TIME
+  metric_dimensions:
+    - dimension: scan_type
+      event_codes: *scan_types
+  reports:
+    - report_name: scan_time_per_scan_type
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: []
+    - report_name: scan_time_per_scan_type_per_product
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [PRODUCT_NAME]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Scan time per join or discovery
+#
+# Like "scan_time", but with breakdown on whether it's join scan or discovery
+# scan.
+################################################################################
+- id: 213
+  metric_name: scan_time_per_join_or_discovery
+  metric_type: ELAPSED_TIME
+  metric_dimensions:
+    - dimension: is_join_scan
+      event_codes: *yes_no
+  reports:
+    - report_name: scan_time_per_join_or_discovery
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: []
+    - report_name: scan_time_per_join_or_discovery_per_product
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [PRODUCT_NAME]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Scan time per client state
+#
+# Like "scan_time", but with breakdown on client state when scan starts.
+################################################################################
+- id: 214
+  metric_name: scan_time_per_client_state
+  metric_type: ELAPSED_TIME
+  metric_dimensions:
+    - dimension: client_state
+      event_codes: *client_state_during_scan
+  reports:
+    - report_name: scan_time_per_client_state
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: []
+    - report_name: scan_time_per_client_state_per_product
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [PRODUCT_NAME]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Authentication time
+#
+# Once a connection attempt finishes, log amount of time it takes for
+# authentication step to complete.
+################################################################################
+- id: 220
+  metric_name: authentication_time
+  metric_type: ELAPSED_TIME
+  reports:
+    - report_name: authentication_time
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: []
+    - report_name: authentication_time_per_product
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [PRODUCT_NAME]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Authentication time per RSSI
+#
+# Like "authentication_time", but with breakdown on RSSI.
+################################################################################
+- id: 221
+  metric_name: authentication_time_per_rssi
+  metric_type: ELAPSED_TIME
+  metric_dimensions:
+    - dimension: rssi
+      event_codes: *rssis
+  reports:
+    - report_name: authentication_time_per_rssi
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: []
+    - report_name: authentication_time_per_rssi_per_product
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [PRODUCT_NAME]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Association time
+#
+# Log amount of time it takes for an association step to complete.
+################################################################################
+- id: 230
+  metric_name: association_time
+  metric_type: ELAPSED_TIME
+  reports:
+    - report_name: association_time
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: []
+    - report_name: association_time_per_product
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [PRODUCT_NAME]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Association time per RSSI
+#
+# Like "association_time", but with breakdown on RSSI.
+################################################################################
+- id: 231
+  metric_name: association_time_per_rssi
+  metric_type: ELAPSED_TIME
+  metric_dimensions:
+    - dimension: rssi
+      event_codes: *rssis
+  reports:
+    - report_name: association_time_per_rssi
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: []
+    - report_name: association_time_per_rssi_per_product
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [PRODUCT_NAME]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+
+################################################################################
+# Establish RSNA time
+#
+# Log amount of time it takes for an establish RSNA step to complete
+################################################################################
+- id: 240
+  metric_name: establish_rsna_time
+  metric_type: ELAPSED_TIME
+  metric_dimensions:
+  reports:
+    - report_name: establish_rsna_time
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: []
+    - report_name: establish_rsna_time_per_product
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [PRODUCT_NAME]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Establish RSNA time per RSSI
+#
+# Like "establish_rsna_time", but with breakdown on RSSI.
+################################################################################
+- id: 241
+  metric_name: establish_rsna_time_per_rssi
+  metric_type: ELAPSED_TIME
+  metric_dimensions:
+    - dimension: rssi
+      event_codes: *rssis
+  reports:
+    - report_name: establish_rsna_time_per_rssi
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: []
+    - report_name: establish_rsna_time_per_rssi_per_product
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [PRODUCT_NAME]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Connection queued time
+#
+# In SME, a connection attempt may sit idle while waiting for an existing scan
+# to finish. This logs the duration from when SME receives a connection
+# attempt to when it actually starts (with the join scan step)
+################################################################################
+- id: 250
+  metric_name: connection_queued_time
+  metric_type: ELAPSED_TIME
+  reports:
+    - report_name: connection_queued_time
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: []
+    - report_name: connection_queued_time_per_product
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [PRODUCT_NAME]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Connection count by duration
+#
+# When first connected, log count=1. At each connection duration milestone,
+# log count=1.
+################################################################################
+- id: 300
+  metric_name: connection_count_by_duration
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - dimension: connected_time
+      event_codes:
+        0: Connected
+        1: ConnectedOneMinute
+        2: ConnectedTenMinute
+        3: ConnectedThirtyMinute
+        4: ConnectedOneHour
+        5: ConnectedThreeHours
+        6: ConnectedSixHours
+        7: ConnectedTwelveHours
+        8: ConnectedOneDay
+  reports:
+    - report_name: connection_count_by_duration
+      report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+    - report_name: connection_count_by_duration_per_device
+      report_type: PER_DEVICE_NUMERIC_STATS
+      aggregation_type: SUM
+      window_size:
+        - 1
+        - 7
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Lost connection counts
+#
+# Whenever client sees an unexpected disconnect, log count=1, with breakdown
+# on how long that connection has lasted.
+################################################################################
+- id: 301
+  metric_name: lost_connection_count
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - dimension: connected_time
+      event_codes:
+        0: LessThanOneMinute
+        1: LessThanTenMinutes
+        2: LessThanThirtyMinutes
+        3: LessThanOneHour
+        4: LessThanThreeHours
+        5: LessThanSixHours
+        6: AtLeastSixHours
+    - dimension: rssi
+      event_codes: *rssis
+  reports:
+    - report_name: lost_connection_count
+      report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      candidate_file: fuchsia/connectivity_wlan/ouis.txt
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
