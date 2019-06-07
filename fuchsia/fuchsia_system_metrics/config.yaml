@@ -240,3 +240,72 @@ metric_definitions:
   meta_data:
     max_release_stage: DOGFOOD
     expiration_date: "2020/01/17"
+
+#####################################################################
+# fuchsia_uptime
+#
+# Once per hour, we check the time since the system metrics daemon
+# started, and send the uptime in hours (rounded down to the nearest
+# hour from the true uptime).
+#####################################################################
+- id: 6
+  metric_name: "fuchsia_uptime"
+  metric_type: ELAPSED_TIME
+  metric_dimensions:
+    - dimension: uptime_range
+      event_codes:
+        0: LessThanTwoWeeks
+        1: TwoWeeksOrMore
+  reports:
+      #####################################################################
+      # fuchsia_uptime_hourly_bucket_counts
+      #
+      # Each day, we report the total number of pings we received
+      # for each 1-hour uptime bucket, up to a cap of 2 weeks. These
+      # numbers will be used to compute statistics of the uptime per
+      # boot session, under the assumption that most devices will reboot
+      # for updates at least once every 2 weeks.
+      #####################################################################
+    - report_name: fuchsia_uptime_hourly_bucket_counts
+      report_type: INT_RANGE_HISTOGRAM
+      int_buckets:
+        linear:
+          floor: 0
+          num_buckets: 336
+          step_size: 1
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
+      #####################################################################
+      # fuchsia_uptime_daily_bucket_counts
+      #
+      # Each day, we report the total number of pings we received
+      # for each 24-hour uptime bucket, up to a cap of 2 weeks. These numbers
+      # will be used to visualize the uptime per boot session, under the
+      # assumption that most devices will reboot for updates at least once
+      # every 2 weeks.
+      #####################################################################
+    - report_name: fuchsia_uptime_daily_bucket_counts
+      report_type: INT_RANGE_HISTOGRAM
+      int_buckets:
+        linear:
+          floor: 0
+          num_buckets: 14
+          step_size: 24
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
+      #####################################################################
+      # fuchsia_uptime_per_device_max
+      #
+      # Each day, we report statistics of the maximum uptime reached by
+      # devices on that day. (The uptime session may have started on a
+      # previous day.) One piece of information provided by this report is
+      # the number of unique devices which have been up for 2 weeks or
+      # more on a given day.
+      #####################################################################
+    - report_name: fuchsia_uptime_per_device_max
+      report_type: PER_DEVICE_NUMERIC_STATS
+      aggregation_type: MAX
+      window_size:
+        - 1
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
+  meta_data:
+    max_release_stage: DOGFOOD
+    expiration_date: "2020/06/14"
