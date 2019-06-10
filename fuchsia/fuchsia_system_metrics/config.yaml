@@ -184,7 +184,6 @@ metric_definitions:
         7: UpTwoDays
         8: UpThreeDays
         9: UpSixDays
-        88: UpThreeDaysOrMore # TODO(zmbush): delete once https://fuchsia-review.googlesource.com/c/fuchsia/+/290570 is merged
   reports:
       #####################################################################
       # fuchsia_memory_usage
