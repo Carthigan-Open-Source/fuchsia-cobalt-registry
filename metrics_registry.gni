@@ -27,7 +27,7 @@
 #   project_id = 2
 # }
 
-import("//build/rust/rustc_library.gni")
+import("//build/config/clang/clang.gni")
 
 template("metrics_registry") {
   if (defined(invoker.global)) {
@@ -147,7 +147,7 @@ template("metrics_registry") {
 
   action(gen_target_name) {
     config_parser_target =
-        "//third_party/cobalt/config/config_parser/src:bin($host_toolchain)"
+        "$cobalt_root/config/config_parser/src:bin($host_toolchain)"
     config_parser_bin =
         get_label_info(config_parser_target, "root_out_dir") + "/config_parser"
 
@@ -159,8 +159,10 @@ template("metrics_registry") {
       "$cobalt_config_dir/projects.yaml",
     ]
 
-    script = config_parser_bin
+    script = "//build/gn_run_binary.sh"
     args = [
+      clang_prefix,
+      rebase_path(config_parser_bin, root_build_dir),
       "-out_format",
       "$out_format",
       "-out_filename",
@@ -173,15 +175,11 @@ template("metrics_registry") {
     ]
 
     if (skip_validation) {
-      args += [
-        "-skip_validation",
-      ]
+      args += [ "-skip_validation" ]
     }
 
     if (for_testing) {
-      args += [
-        "-for_testing",
-      ]
+      args += [ "-for_testing" ]
     }
 
     if (defined(var_name)) {
@@ -194,7 +192,7 @@ template("metrics_registry") {
     if (defined(source)) {
       args += [
         "-config_file",
-        rebase_path(source,root_build_dir),
+        rebase_path(source, root_build_dir),
         "-v1_project",
       ]
     } else {
@@ -321,6 +319,8 @@ template("metrics_registry") {
   }
 
   if (generate_rust) {
+    import("//build/rust/rustc_library.gni")
+
     rust_library_name = target_name
     rustlib = "${target_name}_rustlib"
     group_deps += [ ":${rustlib}" ]
