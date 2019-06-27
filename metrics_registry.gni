@@ -18,6 +18,8 @@
 #   generate_cc: (default: false) Should we generate a *.cb.h file and a library.
 #   generate_dart: (default: false) Should we generate a dart library.
 #   generate_rust: (default: false) Should we generate a rust crate.
+#   v1_project: (default: true) Is this a v1 project.
+#   directory: (default: //third_party/cobalt_config) The directory to parse.
 #
 # Note: Other args are forwarded to dart_library when generate_dart is true.
 #
@@ -37,6 +39,7 @@ template("metrics_registry") {
   }
 
   if (defined(invoker.customer_id)) {
+    not_needed(["global"])
     customer_id = invoker.customer_id
   } else if (!global) {
     # Customer is Fuchsia
@@ -44,8 +47,10 @@ template("metrics_registry") {
   }
 
   if (defined(invoker.project_id) && !defined(invoker.project_name)) {
+    not_needed(["global"])
     project_id = invoker.project_id
   } else if (!defined(invoker.project_id) && defined(invoker.project_name)) {
+    not_needed(["global"])
     project_name = invoker.project_name
   } else {
     assert(
@@ -103,9 +108,11 @@ template("metrics_registry") {
     var_name = invoker.var_name
   }
 
-  assert(!global || (generate_binarypb && !generate_cc && !generate_dart &&
-                         !generate_rust),
-         "Using 'global' only supports generate_binarypb")
+  if (defined(invoker.v1_project)) {
+    v1_project = invoker.v1_project
+  } else {
+    v1_project = true
+  }
 
   if (defined(invoker.use_target_name)) {
     not_needed(invoker, [ "use_target_name" ])
@@ -115,6 +122,12 @@ template("metrics_registry") {
     output_name = invoker.output_name
   } else {
     output_name = target_name
+  }
+
+  if (defined(invoker.directory)) {
+    cobalt_config_dir = invoker.directory
+  } else {
+    cobalt_config_dir = "//third_party/cobalt_config"
   }
 
   out_format = ""
@@ -151,7 +164,6 @@ template("metrics_registry") {
     config_parser_bin =
         get_label_info(config_parser_target, "root_out_dir") + "/config_parser"
 
-    cobalt_config_dir = "//third_party/cobalt_config"
 
     depfile = "$target_gen_dir/$output_name.d"
     outputs = generated_files
@@ -193,9 +205,14 @@ template("metrics_registry") {
       args += [
         "-config_file",
         rebase_path(source, root_build_dir),
+      ]
+      if (v1_project) {
+        args += [
         "-v1_project",
       ]
+      }
     } else {
+      not_needed(["v1_project"])
       args += [
         "-config_dir",
         rebase_path(cobalt_config_dir, root_build_dir),
