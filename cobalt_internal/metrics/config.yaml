@@ -113,7 +113,7 @@ metric_definitions:
       report_type: PER_DEVICE_NUMERIC_STATS
       window_size: [1]
       aggregation_type: SUM
-      candidate_file: fuchsia/metrics/project_list.txt
+      candidate_file: cobalt_internal/metrics/project_list.txt
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/06/06"
@@ -137,7 +137,7 @@ metric_definitions:
       report_type: PER_DEVICE_NUMERIC_STATS
       window_size: [1]
       aggregation_type: SUM
-      candidate_file: fuchsia/metrics/project_list.txt
+      candidate_file: cobalt_internal/metrics/project_list.txt
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/06/06"
