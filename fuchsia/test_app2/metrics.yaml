@@ -97,8 +97,16 @@ metric_definitions:
           num_buckets: 10
           initial_step: 1
           step_multiplier: 2
+    #####################################################################
+    # file_system_cache_miss_histograms
+    #
+    # This is a fictional report used for the development of Cobalt.
+    # For each day and each registered file system type, we report a
+    # histogram of the number of FS cache misses per log.
+    #####################################################################
     - report_name: file_system_cache_miss_stats
       report_type: NUMERIC_AGGREGATION
+      # A file listing the file system types which a device may report.
       candidate_file: fuchsia/test_app2/file_system_types.txt
   meta_data:
     max_release_stage: DEBUG
@@ -372,7 +380,7 @@ metric_definitions:
           initial_step: 1000
           step_multiplier: 2
     #####################################################################
-    # application_memory_histograms
+    # application_memory_histograms_linear_from_list
     #
     # This is a fictional report used for the development of Cobalt.
     # For each registered application and each type of memory, we
