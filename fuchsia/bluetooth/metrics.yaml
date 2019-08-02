@@ -117,7 +117,7 @@ metric_definitions:
 # a2dp_codec_availability
 #
 # Log an event with a given codec event code if that codec is available
-# when an A2DP connection is initiated.
+# on the remote peer when an A2DP connection is initiated.
 #####################################################################
 - id: 3
   metric_name: "a2dp_codec_availability"
@@ -127,14 +127,18 @@ metric_definitions:
       event_codes:
         0: Unknown
         1: SBC
+        2: MPEG12
+        3: AAC
+        4: ATRAC
+        5: VendorSpecific
       max_event_code: 8
   reports:
     #####################################################################
-    # a2dp_codec_availability
+    # a2dp_remote_codec_availability
     #
     # Generate a histogram where the buckets are bluetooth codecs and
-    # the frequency is measured in terms of availability when an A2DP
-    # connection is initiated
+    # the frequency is measured in terms of availability on the remote
+    # peer when an A2DP connection is initiated
     #####################################################################
     - report_name: a2dp_codec_availability
       report_type: SIMPLE_OCCURRENCE_COUNT
@@ -240,6 +244,41 @@ metric_definitions:
   reports:
     - report_name: l2cap_open_channel_frequency_by_type
       report_type: NUMERIC_AGGREGATION
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/01/31"
+
+
+#####################################################################
+# a2dp_remote_codec_availability
+#
+# Log an event with a given codec event code if that codec is available
+# on the remote peer when an A2DP connection is initiated.
+#####################################################################
+- id: 7
+  metric_name: "a2dp_remote_codec_availability"
+  metric_type: EVENT_OCCURRED
+  metric_dimensions:
+    - dimension: "codec"
+      event_codes:
+        0: Unknown
+        1: SBC
+        2: MPEG12
+        3: AAC
+        4: ATRAC
+        5: VendorSpecific
+      max_event_code: 8
+  reports:
+    #####################################################################
+    # a2dp_remote_codec_availability
+    #
+    # Generate a histogram where the buckets are bluetooth codecs and
+    # the frequency is measured in terms of availability on the remote
+    # peer when an A2DP connection is initiated
+    #####################################################################
+    - report_name: a2dp_remote_codec_availability
+      report_type: SIMPLE_OCCURRENCE_COUNT
+      local_privacy_noise_level: NONE
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/01/31"
