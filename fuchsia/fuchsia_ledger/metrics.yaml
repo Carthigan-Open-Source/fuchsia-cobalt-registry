@@ -31,6 +31,7 @@ metric_definitions:
     - report_name: rare_event_occurrence_counts
       report_type: SIMPLE_OCCURRENCE_COUNT
       local_privacy_noise_level: NONE
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
 
   meta_data:
     max_release_stage: GA
@@ -67,6 +68,7 @@ metric_definitions:
       # |cobalt_client_name|.
       candidate_list:
         - "cloud_provider_firestore"
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/04/12"

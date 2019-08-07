@@ -34,6 +34,7 @@ metric_definitions:
     - report_name: error_counts
       report_type: SIMPLE_OCCURRENCE_COUNT
       local_privacy_noise_level: SMALL
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: DEBUG
     expiration_date: "2019/08/27"
@@ -68,6 +69,7 @@ metric_definitions:
         - "blobfs"
         - "minfs"
         - "thinfs"
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     #####################################################################
     # file_system_cache_miss_counts_from_file_list
     #
@@ -80,6 +82,7 @@ metric_definitions:
       report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
       # File system types which a device may report.
       candidate_file: fuchsia/test_app2/file_system_types.txt
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     #####################################################################
     # file_system_cache_miss_histograms
     #
@@ -97,6 +100,7 @@ metric_definitions:
           num_buckets: 10
           initial_step: 1
           step_multiplier: 2
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     #####################################################################
     # file_system_cache_miss_histograms
     #
@@ -108,6 +112,7 @@ metric_definitions:
       report_type: NUMERIC_AGGREGATION
       # A file listing the file system types which a device may report.
       candidate_file: fuchsia/test_app2/file_system_types.txt
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: DEBUG
     expiration_date: "2019/08/27"
@@ -172,6 +177,7 @@ metric_definitions:
       window_size:
         - 1
         - 7
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: DEBUG
     expiration_date: "2020/01/10"
@@ -219,6 +225,7 @@ metric_definitions:
           num_buckets: 10
           initial_step: 1
           step_multiplier: 2
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     #####################################################################
     # update_duration_timing_histogram_linear_from_list
     #
@@ -238,6 +245,7 @@ metric_definitions:
           floor: 0
           num_buckets: 50
           step_size: 2
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     #####################################################################
     # update_duration_timing_stats
     #
@@ -250,6 +258,7 @@ metric_definitions:
       # A file listing the update stages which a device may report.
       candidate_file: fuchsia/test_app2/update_duration_stages.txt
       percentiles: [10, 25, 75, 90, 99]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: DEBUG
     expiration_date: "2020/01/11"
@@ -297,6 +306,7 @@ metric_definitions:
           num_buckets: 10
           initial_step: 1000
           step_multiplier: 2
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     #####################################################################
     # game_frame_rate_histograms_linear_from_list
     #
@@ -317,6 +327,7 @@ metric_definitions:
           floor: 0
           num_buckets: 120
           step_size: 1000
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     #####################################################################
     # game_frame_rate_stats
     #
@@ -329,6 +340,7 @@ metric_definitions:
       report_type: NUMERIC_AGGREGATION
       # A file listing the game enviroments which a device may report.
       candidate_file: fuchsia/test_app2/game_environments.txt
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: DEBUG
     expiration_date: "2020/01/11"
@@ -379,6 +391,7 @@ metric_definitions:
           num_buckets: 10
           initial_step: 1000
           step_multiplier: 2
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     #####################################################################
     # application_memory_histograms_linear_from_list
     #
@@ -399,6 +412,7 @@ metric_definitions:
           floor: 0
           num_buckets: 50
           step_size: 5000
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     #####################################################################
     # application_memory_stats
     #
@@ -411,6 +425,7 @@ metric_definitions:
       report_type: NUMERIC_AGGREGATION
       # A file listing the application names which a device may report.
       candidate_file: fuchsia/test_app2/application_names.txt
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: DEBUG
     expiration_date: "2020/01/11"
@@ -456,6 +471,7 @@ metric_definitions:
         - "scheduler"
         - "sysmng"
         - "view_manager"
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: DEBUG
     expiration_date: "2020/01/11"
@@ -495,6 +511,7 @@ metric_definitions:
       report_type: INT_RANGE_HISTOGRAM
       # A file listing the application names which a device may report.
       candidate_file: fuchsia/test_app2/application_names.txt
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: DEBUG
     expiration_date: "2020/01/12"
@@ -534,6 +551,7 @@ metric_definitions:
       window_size:
         - 1
         - 7
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: DEBUG
     expiration_date: "2020/02/20"
@@ -574,6 +592,7 @@ metric_definitions:
       window_size:
         - 1
         - 7
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: DEBUG
     expiration_date: "2020/02/27"

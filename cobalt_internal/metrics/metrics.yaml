@@ -30,6 +30,7 @@ metric_definitions:
     - report_name: "logger_calls_count"
       report_type: SIMPLE_OCCURRENCE_COUNT
       local_privacy_noise_level: NONE
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2019/10/30"
@@ -86,6 +87,7 @@ metric_definitions:
       report_type: PER_DEVICE_NUMERIC_STATS
       window_size: [1]
       aggregation_type: SUM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/05/06"
@@ -114,6 +116,7 @@ metric_definitions:
       window_size: [1]
       aggregation_type: SUM
       candidate_file: cobalt_internal/metrics/project_list.txt
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/06/06"
@@ -138,6 +141,7 @@ metric_definitions:
       window_size: [1]
       aggregation_type: SUM
       candidate_file: cobalt_internal/metrics/project_list.txt
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/06/06"

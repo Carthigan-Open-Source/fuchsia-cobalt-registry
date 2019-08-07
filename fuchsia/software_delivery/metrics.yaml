@@ -190,6 +190,7 @@ metric_definitions:
       report_type: NUMERIC_AGGREGATION
       # The |component| string is used to capture the target build version
       candidate_file: fuchsia/software_delivery/build_versions.txt
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/04/15"

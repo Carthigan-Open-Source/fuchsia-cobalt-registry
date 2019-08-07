@@ -29,6 +29,7 @@ metric_definitions:
       report_type: PER_DEVICE_NUMERIC_STATS
       window_size:
         - 1
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
 
     #####################################################################
     # a2dp_number_of_seconds_streamed_across_fleet
@@ -38,6 +39,7 @@ metric_definitions:
     #####################################################################
     - report_name: a2dp_number_of_seconds_streamed_across_fleet
       report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
 
     #####################################################################
     # a2dp_number_of_seconds_streamed_per_connection
@@ -54,6 +56,7 @@ metric_definitions:
           num_buckets: 17 # 2^17 > 1 day in seconds
           initial_step: 1
           step_multiplier: 2
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/01/31"
@@ -83,6 +86,7 @@ metric_definitions:
       report_type: PER_DEVICE_NUMERIC_STATS
       window_size:
         - 1
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
 
     #####################################################################
     # a2dp_number_of_microseconds_streamed_across_fleet
@@ -92,6 +96,7 @@ metric_definitions:
     #####################################################################
     - report_name: a2dp_number_of_microseconds_streamed_across_fleet
       report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
 
     #####################################################################
     # a2dp_number_of_microseconds_streamed_per_connection
@@ -108,6 +113,7 @@ metric_definitions:
           num_buckets: 17 # 2^17 * 1000000 > 1 day in microseconds
           initial_step: 1000000 # 1 second
           step_multiplier: 2
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/01/31"
@@ -143,6 +149,7 @@ metric_definitions:
     - report_name: a2dp_codec_availability
       report_type: SIMPLE_OCCURRENCE_COUNT
       local_privacy_noise_level: NONE
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/01/31"
@@ -176,6 +183,7 @@ metric_definitions:
     - report_name: pairing_frequency_by_method
       report_type: SIMPLE_OCCURRENCE_COUNT
       local_privacy_noise_level: NONE
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/01/31"
@@ -217,6 +225,7 @@ metric_definitions:
     - report_name: pairing_result_frequency_by_result_reason
       report_type: SIMPLE_OCCURRENCE_COUNT
       local_privacy_noise_level: NONE
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/01/31"
@@ -244,6 +253,7 @@ metric_definitions:
   reports:
     - report_name: l2cap_open_channel_frequency_by_type
       report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/01/31"

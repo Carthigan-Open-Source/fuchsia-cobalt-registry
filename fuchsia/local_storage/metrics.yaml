@@ -30,6 +30,7 @@ metric_definitions:
     ############################################################################
     - report_name: link_latency_histogram
       report_type: INT_RANGE_HISTOGRAM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/03/20"
@@ -56,6 +57,7 @@ metric_definitions:
     ############################################################################
     - report_name: close_latency_histogram
       report_type: INT_RANGE_HISTOGRAM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/03/20"
@@ -81,6 +83,7 @@ metric_definitions:
     ############################################################################
     - report_name: read_latency_histogram
       report_type: INT_RANGE_HISTOGRAM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/03/20"
@@ -107,6 +110,7 @@ metric_definitions:
     ############################################################################
     - report_name: write_latency_histogram
       report_type: INT_RANGE_HISTOGRAM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/03/20"
@@ -133,6 +137,7 @@ metric_definitions:
     ############################################################################
     - report_name: append_latency_histogram
       report_type: INT_RANGE_HISTOGRAM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/03/20"
@@ -159,6 +164,7 @@ metric_definitions:
     ############################################################################
     - report_name: truncate_latency_histogram
       report_type: INT_RANGE_HISTOGRAM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/03/20"
@@ -185,6 +191,7 @@ metric_definitions:
     ############################################################################
     - report_name: set_attr_latency_histogram
       report_type: INT_RANGE_HISTOGRAM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/03/20"
@@ -211,6 +218,7 @@ metric_definitions:
     ############################################################################
     - report_name: get_attr_latency_histogram
       report_type: INT_RANGE_HISTOGRAM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/03/20"
@@ -237,6 +245,7 @@ metric_definitions:
     ############################################################################
     - report_name: sync_latency_histogram
       report_type: INT_RANGE_HISTOGRAM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/03/20"
@@ -263,6 +272,7 @@ metric_definitions:
     ############################################################################
     - report_name: read_dir_latency_histogram
       report_type: INT_RANGE_HISTOGRAM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/03/20"
@@ -289,6 +299,7 @@ metric_definitions:
     ############################################################################
     - report_name: lookup_latency_histogram
       report_type: INT_RANGE_HISTOGRAM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/03/20"
@@ -314,6 +325,7 @@ metric_definitions:
     ############################################################################
     - report_name: create_latency_histogram
       report_type: INT_RANGE_HISTOGRAM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/03/20"
@@ -340,6 +352,7 @@ metric_definitions:
     ############################################################################
     - report_name: unlink_latency_histogram
       report_type: INT_RANGE_HISTOGRAM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/03/20"
@@ -371,11 +384,13 @@ metric_definitions:
     ############################################################################
     - report_name: corruption_summary
       report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
 
     - report_name: corruption_per_device
       report_type: PER_DEVICE_NUMERIC_STATS
       window_size:
         - 1
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/03/20"

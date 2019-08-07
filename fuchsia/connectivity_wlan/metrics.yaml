@@ -36,6 +36,7 @@ metric_definitions:
           num_buckets: 30
           # 100,000 micros = 0.1s
           step_size: 100000
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/04/04"
@@ -70,6 +71,7 @@ metric_definitions:
           num_buckets: 30
           # 100,000 micros = 0.1s
           step_size: 100000
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/04/04"
@@ -97,6 +99,7 @@ metric_definitions:
           num_buckets: 30
           # 1,000,000 micros = 1s
           step_size: 1000000
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/04/04"
@@ -128,6 +131,7 @@ metric_definitions:
     ############################################################################
     - report_name: dispatcher_packet_counts_fleetwide_sum
       report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/04/04"
@@ -159,6 +163,7 @@ metric_definitions:
     ############################################################################
     - report_name: client_assoc_rssi_fleetwide_histogram
       report_type: INT_RANGE_HISTOGRAM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/04/04"
@@ -190,6 +195,7 @@ metric_definitions:
     ############################################################################
     - report_name: client_beacon_rssi_fleetwide_histogram
       report_type: INT_RANGE_HISTOGRAM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/04/04"
@@ -246,6 +252,7 @@ metric_definitions:
           num_buckets: 30
           # 1,000,000 micros = 1s
           step_size: 1000000
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/04/04"
@@ -274,6 +281,7 @@ metric_definitions:
     ############################################################################
     - report_name: mlme_rx_tx_frame_counts_fleetwide_sum
       report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/04/04"
@@ -305,6 +313,7 @@ metric_definitions:
     ############################################################################
     - report_name: mlme_rx_tx_frame_bytes_fleetwide_sum
       report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/04/04"
@@ -336,6 +345,7 @@ metric_definitions:
           floor: 0
           num_buckets: 10
           step_size: 10
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/04/04"
@@ -369,6 +379,7 @@ metric_definitions:
     ############################################################################
     - report_name: neighbor_networks_wlan_standards_count_fleetwide_sum
       report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     ############################################################################
     # WLAN Standards count histogram
     #
@@ -382,6 +393,7 @@ metric_definitions:
           floor: 0
           num_buckets: 10
           step_size: 10
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/04/04"
@@ -408,6 +420,7 @@ metric_definitions:
     ############################################################################
     - report_name: neighbor_networks_primary_channels_count_fleetwide_sum
       report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/04/04"
