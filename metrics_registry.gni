@@ -160,7 +160,7 @@ template("metrics_registry") {
 
   action(gen_target_name) {
     config_parser_target =
-        "$cobalt_root/config/config_parser/src:bin($host_toolchain)"
+        "$cobalt_root/src/bin/config_parser/src:bin($host_toolchain)"
     config_parser_bin =
         get_label_info(config_parser_target, "root_out_dir") + "/config_parser"
 
