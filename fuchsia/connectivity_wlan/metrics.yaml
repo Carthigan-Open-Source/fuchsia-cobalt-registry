@@ -493,6 +493,8 @@ metric_definitions:
         3: Cbw80
         4: Cbw160
         5: Cbw80P80
+        6: Band2Dot4Ghz
+        7: Band5Ghz
   reports:
     - report_name: connection_attempts
       report_type: NUMERIC_AGGREGATION
