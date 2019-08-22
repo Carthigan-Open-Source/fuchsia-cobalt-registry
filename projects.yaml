@@ -55,6 +55,9 @@
     - name: media
       cobalt_version: 1
       contact: tq-media@google.com
+    - name: memory
+      cobalt_version: 1
+      contact: davemoore@google.com
     - name: modular
       cobalt_version: 1
       contact: tq-modular-team@google.com

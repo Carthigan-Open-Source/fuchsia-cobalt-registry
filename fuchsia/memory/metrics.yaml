@@ -1,0 +1,60 @@
+# Copyright 2019 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+metric_definitions:
+
+#####################################################################
+# fuchsia memory_usage
+#
+# Every five minutes, we log the current memory usage in bytes, divided into buckets:
+#####################################################################
+- id: 1
+  metric_name: memory
+  metric_type: MEMORY_USAGE
+  metric_dimensions:
+    - dimension: bucket
+      event_codes:
+        0: TotalBytes
+        1: "ZBI Buffer"
+        2: "Graphics"
+        3: "Video Buffer"
+        4: "Minfs"
+        5: "Blobfs"
+        6: "Opal"
+        7: "Web"
+        8: "Kronk"
+        9: "Scenic"
+        10: "Amlogic"
+        11: "Netstack"
+        12: "Amber"
+        13: "Pkgfs"
+        14: "Cast"
+        15: "Chromium"
+        16: "Free"
+        17: "Kernel"
+        18: "Orphaned"
+        19: "Undigested"
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/08/23"
+  reports:
+    - report_name: memory_bucket_bytes
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [5, 10, 90, 95, 99]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+    - report_name: memory_bucket_histograms
+      report_type: INT_RANGE_HISTOGRAM
+      int_buckets:
+        linear:
+          floor: 0
+          num_buckets: 100
+          step_size: 10000000
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+    - report_name: memory_bucket_per_device_max
+      report_type: PER_DEVICE_NUMERIC_STATS
+      aggregation_type: MAX
+      window_size:
+        - 1
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
+
