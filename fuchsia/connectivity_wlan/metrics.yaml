@@ -439,11 +439,7 @@ metric_definitions:
     - report_name: connection_attempts
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
-      system_profile_field: []
-    - report_name: connection_attempts_per_product
-      report_type: NUMERIC_AGGREGATION
-      percentiles: [90, 95, 99]
-      system_profile_field: [PRODUCT_NAME]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/04/04"
@@ -939,6 +935,10 @@ metric_definitions:
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
+    - report_name: connection_setup_time_per_board
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [BOARD_NAME]
     - report_name: connection_time_per_product
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
@@ -964,6 +964,10 @@ metric_definitions:
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
+    - report_name: connection_setup_time_per_result_per_board
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [BOARD_NAME]
     - report_name: connection_setup_time_per_result_per_product
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
@@ -986,6 +990,10 @@ metric_definitions:
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
+    - report_name: connection_setup_time_without_scan_per_board
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [BOARD_NAME]
     - report_name: connection_setup_time_without_scan_per_product
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
@@ -1010,6 +1018,10 @@ metric_definitions:
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
+    - report_name: connection_setup_time_without_scan_per_result_per_board
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [BOARD_NAME]
     - report_name: connection_setup_time_without_scan_per_result_per_product
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
@@ -1034,6 +1046,10 @@ metric_definitions:
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
+    - report_name: connection_setup_time_without_scan_per_rssi_per_board
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [BOARD_NAME]
     - report_name: connection_setup_time_without_scan_per_rssi_per_product
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
@@ -1057,6 +1073,10 @@ metric_definitions:
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
+    - report_name: scan_time_per_board
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [BOARD_NAME]
     - report_name: scan_time_per_product
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
@@ -1081,6 +1101,10 @@ metric_definitions:
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
+    - report_name: scan_time_per_result_per_board
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [BOARD_NAME]
     - report_name: scan_time_per_result_per_product
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
@@ -1105,6 +1129,10 @@ metric_definitions:
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
+    - report_name: scan_time_per_scan_type_per_board
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [BOARD_NAME]
     - report_name: scan_time_per_scan_type_per_product
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
@@ -1130,6 +1158,10 @@ metric_definitions:
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
+    - report_name: scan_time_per_join_or_discovery_per_board
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [BOARD_NAME]
     - report_name: scan_time_per_join_or_discovery_per_product
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
@@ -1154,6 +1186,10 @@ metric_definitions:
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
+    - report_name: scan_time_per_client_state_per_board
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [BOARD_NAME]
     - report_name: scan_time_per_client_state_per_product
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
@@ -1176,6 +1212,10 @@ metric_definitions:
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
+    - report_name: authentication_time_per_board
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [BOARD_NAME]
     - report_name: authentication_time_per_product
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
@@ -1200,6 +1240,10 @@ metric_definitions:
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
+    - report_name: authentication_time_per_rssi_per_board
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [BOARD_NAME]
     - report_name: authentication_time_per_rssi_per_product
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
@@ -1221,6 +1265,10 @@ metric_definitions:
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
+    - report_name: association_time_per_board
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [BOARD_NAME]
     - report_name: association_time_per_product
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
@@ -1245,6 +1293,10 @@ metric_definitions:
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
+    - report_name: association_time_per_rssi_per_board
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [BOARD_NAME]
     - report_name: association_time_per_rssi_per_product
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
@@ -1268,6 +1320,10 @@ metric_definitions:
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
+    - report_name: establish_rsna_time_per_board
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [BOARD_NAME]
     - report_name: establish_rsna_time_per_product
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
@@ -1292,6 +1348,10 @@ metric_definitions:
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
+    - report_name: establish_rsna_time_per_rssi_per_board
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [BOARD_NAME]
     - report_name: establish_rsna_time_per_rssi_per_product
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
@@ -1315,6 +1375,10 @@ metric_definitions:
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
+    - report_name: connection_queued_time_per_board
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [BOARD_NAME]
     - report_name: connection_queued_time_per_product
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
