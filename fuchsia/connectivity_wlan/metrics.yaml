@@ -923,7 +923,7 @@ metric_definitions:
     expiration_date: "2020/04/04"
 
 ################################################################################
-# Connection setup time
+# Connection setup time (unit: microseconds)
 #
 # Once a connection attempt finishes, log amount of time it takes to complete.
 ################################################################################
@@ -948,7 +948,7 @@ metric_definitions:
     expiration_date: "2020/04/04"
 
 ################################################################################
-# Connection setup time per result
+# Connection setup time per result (unit: microseconds)
 #
 # Once a connection attempt finishes, log amount of time it takes to complete,
 # and whether it succeeds or fails.
@@ -977,7 +977,7 @@ metric_definitions:
     expiration_date: "2020/04/04"
 
 ################################################################################
-# Connection setup time without scan
+# Connection setup time without scan (unit: microseconds)
 #
 # Once a connection attempt completes, log amount of time it takes starting
 # from Join step (i.e., excluding the join scan and network selection time)
@@ -1003,7 +1003,7 @@ metric_definitions:
     expiration_date: "2020/04/04"
 
 ################################################################################
-# Connection setup time without scan per result
+# Connection setup time without scan per result (unit: microseconds)
 #
 # Like "connection_time_without_scan", but with breakdown on connection result
 ################################################################################
@@ -1031,7 +1031,7 @@ metric_definitions:
     expiration_date: "2020/04/04"
 
 ################################################################################
-# Connection time without scan per RSSI
+# Connection time without scan per RSSI (unit: microseconds)
 #
 # Like "connection_time_without_scan", but with breakdown on RSSI
 ################################################################################
@@ -1059,7 +1059,7 @@ metric_definitions:
     expiration_date: "2020/04/04"
 
 ################################################################################
-# Scan time
+# Scan time (unit: microseconds)
 #
 # Once a discovery scan finishes, log amount of time it takes. Or, once a
 # connection attempt finishes, log amount of time the join scan takes,
@@ -1086,7 +1086,7 @@ metric_definitions:
     expiration_date: "2020/04/04"
 
 ################################################################################
-# Scan time per scan result
+# Scan time per scan result (unit: microseconds)
 #
 # Like "scan_time", but with breakdown on scan result
 ################################################################################
@@ -1114,7 +1114,7 @@ metric_definitions:
     expiration_date: "2020/04/04"
 
 ################################################################################
-# Scan time per scan type
+# Scan time per scan type (unit: microseconds)
 #
 # Like "scan_time", but with breakdown on scan type (active vs passive scan).
 ################################################################################
@@ -1142,7 +1142,7 @@ metric_definitions:
     expiration_date: "2020/04/04"
 
 ################################################################################
-# Scan time per join or discovery
+# Scan time per join or discovery (unit: microseconds)
 #
 # Like "scan_time", but with breakdown on whether it's join scan or discovery
 # scan.
@@ -1171,7 +1171,7 @@ metric_definitions:
     expiration_date: "2020/04/04"
 
 ################################################################################
-# Scan time per client state
+# Scan time per client state (unit: microseconds)
 #
 # Like "scan_time", but with breakdown on client state when scan starts.
 ################################################################################
@@ -1199,7 +1199,7 @@ metric_definitions:
     expiration_date: "2020/04/04"
 
 ################################################################################
-# Authentication time
+# Authentication time (unit: microseconds)
 #
 # Once a connection attempt finishes, log amount of time it takes for
 # authentication step to complete.
@@ -1225,7 +1225,7 @@ metric_definitions:
     expiration_date: "2020/04/04"
 
 ################################################################################
-# Authentication time per RSSI
+# Authentication time per RSSI (unit: microseconds)
 #
 # Like "authentication_time", but with breakdown on RSSI.
 ################################################################################
@@ -1253,7 +1253,7 @@ metric_definitions:
     expiration_date: "2020/04/04"
 
 ################################################################################
-# Association time
+# Association time (unit: microseconds)
 #
 # Log amount of time it takes for an association step to complete.
 ################################################################################
@@ -1278,7 +1278,7 @@ metric_definitions:
     expiration_date: "2020/04/04"
 
 ################################################################################
-# Association time per RSSI
+# Association time per RSSI (unit: microseconds)
 #
 # Like "association_time", but with breakdown on RSSI.
 ################################################################################
@@ -1307,7 +1307,7 @@ metric_definitions:
 
 
 ################################################################################
-# Establish RSNA time
+# Establish RSNA time (unit: microseconds)
 #
 # Log amount of time it takes for an establish RSNA step to complete
 ################################################################################
@@ -1333,7 +1333,7 @@ metric_definitions:
     expiration_date: "2020/04/04"
 
 ################################################################################
-# Establish RSNA time per RSSI
+# Establish RSNA time per RSSI (unit: microseconds)
 #
 # Like "establish_rsna_time", but with breakdown on RSSI.
 ################################################################################
@@ -1361,7 +1361,7 @@ metric_definitions:
     expiration_date: "2020/04/04"
 
 ################################################################################
-# Connection queued time
+# Connection queued time (unit: microseconds)
 #
 # In SME, a connection attempt may sit idle while waiting for an existing scan
 # to finish. This logs the duration from when SME receives a connection
@@ -1383,6 +1383,58 @@ metric_definitions:
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [PRODUCT_NAME]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Connection gap time (unit: microseconds)
+#
+# This metric logs the time it takes from when the client last disconnects
+# (whether it's manual disconnect or connection drop) to when the client
+# reconnects. This is logged when a client connects successfully.
+#
+# This metric does not measure the gap from device boot to when client first
+# connects, or when client disconnects to when device shuts down. This metric
+# is also not logged for the case where a previous disconnect happened
+# automatically while connecting to a network, but this may change in the
+# future.
+################################################################################
+- id: 260
+  metric_name: connection_gap_time
+  metric_type: ELAPSED_TIME
+  reports:
+    - report_name: numeric_aggregation
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: []
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Connection gap time breakdown (unit: microseconds)
+#
+# Same as connection_gap_time metric but with breakdown on whether reconnects
+# happens on same SSID and what the previous disconnect was.
+################################################################################
+- id: 261
+  metric_name: connection_gap_time_breakdown
+  metric_type: ELAPSED_TIME
+  metric_dimensions:
+    - dimension: ssids
+      event_codes:
+        0: SameSsid
+        1: DifferentSsids
+    - dimension: previous_disconnect_cause
+      event_codes:
+        0: Manual
+        1: Drop
+  reports:
+    - report_name: numeric_aggregation
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: []
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/04/04"
