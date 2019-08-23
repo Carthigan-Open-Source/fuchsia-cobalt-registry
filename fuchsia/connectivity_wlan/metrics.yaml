@@ -439,7 +439,7 @@ metric_definitions:
     - report_name: connection_attempts
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/04/04"
@@ -494,7 +494,7 @@ metric_definitions:
   reports:
     - report_name: connection_attempts
       report_type: NUMERIC_AGGREGATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/04/04"
@@ -518,7 +518,7 @@ metric_definitions:
   reports:
     - report_name: connection_result
       report_type: NUMERIC_AGGREGATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       # Last updated: July 19, 2019 version of https://linuxnet.ca/ieee/oui/nmap-mac-prefixes
       # Command: `awk '{print $1}' nmap-mac-prefixes.txt > ouis.txt`
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
@@ -549,7 +549,7 @@ metric_definitions:
   reports:
     - report_name: connection_result_post_network_selection
       report_type: NUMERIC_AGGREGATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
   meta_data:
     max_release_stage: GA
@@ -584,7 +584,7 @@ metric_definitions:
   reports:
     - report_name: connection_result_per_rssi
       report_type: NUMERIC_AGGREGATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
   meta_data:
     max_release_stage: GA
@@ -614,7 +614,7 @@ metric_definitions:
   reports:
     - report_name: connection_failure
       report_type: NUMERIC_AGGREGATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
   meta_data:
     max_release_stage: GA
@@ -642,7 +642,7 @@ metric_definitions:
   reports:
     - report_name: successive_connection_failure
       report_type: NUMERIC_AGGREGATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
     - report_name: successive_connection_failure_per_device
       report_type: PER_DEVICE_NUMERIC_STATS
@@ -650,7 +650,7 @@ metric_definitions:
       window_size:
         - 1
         - 7
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/04/04"
@@ -689,7 +689,7 @@ metric_definitions:
   reports:
     - report_name: successive_connection_failure_breakdown
       report_type: NUMERIC_AGGREGATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
     - report_name: successive_connection_failure_breakdown_per_device
       report_type: PER_DEVICE_NUMERIC_STATS
@@ -697,7 +697,7 @@ metric_definitions:
       window_size:
         - 1
         - 7
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/04/04"
@@ -729,7 +729,7 @@ metric_definitions:
   reports:
     - report_name: scan_result
       report_type: NUMERIC_AGGREGATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/04/04"
@@ -758,7 +758,7 @@ metric_definitions:
   reports:
     - report_name: scan_failure
       report_type: NUMERIC_AGGREGATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/04/04"
@@ -782,7 +782,7 @@ metric_definitions:
   reports:
     - report_name: network_selection_failure
       report_type: NUMERIC_AGGREGATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
   meta_data:
     max_release_stage: GA
@@ -814,7 +814,7 @@ metric_definitions:
   reports:
     - report_name: authentication_failure
       report_type: NUMERIC_AGGREGATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
   meta_data:
     max_release_stage: GA
@@ -838,7 +838,7 @@ metric_definitions:
   reports:
     - report_name: authentication_failure_per_rssi
       report_type: NUMERIC_AGGREGATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
   meta_data:
     max_release_stage: GA
@@ -869,7 +869,7 @@ metric_definitions:
   reports:
     - report_name: association_failure
       report_type: NUMERIC_AGGREGATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
   meta_data:
     max_release_stage: GA
@@ -893,7 +893,7 @@ metric_definitions:
   reports:
     - report_name: association_failure_per_rssi
       report_type: NUMERIC_AGGREGATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
   meta_data:
     max_release_stage: GA
@@ -916,7 +916,7 @@ metric_definitions:
   reports:
     - report_name: establish_rsna_failure
       report_type: NUMERIC_AGGREGATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
   meta_data:
     max_release_stage: GA
@@ -1463,14 +1463,14 @@ metric_definitions:
   reports:
     - report_name: connection_count_by_duration
       report_type: NUMERIC_AGGREGATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: connection_count_by_duration_per_device
       report_type: PER_DEVICE_NUMERIC_STATS
       aggregation_type: SUM
       window_size:
         - 1
         - 7
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/04/04"
@@ -1499,7 +1499,7 @@ metric_definitions:
   reports:
     - report_name: lost_connection_count
       report_type: NUMERIC_AGGREGATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
   meta_data:
     max_release_stage: GA
