@@ -1450,7 +1450,7 @@ metric_definitions:
   metric_type: EVENT_COUNT
   metric_dimensions:
     - dimension: connected_time
-      event_codes:
+      event_codes: &connected_milestones
         0: Connected
         1: ConnectedOneMinute
         2: ConnectedTenMinute
@@ -1460,6 +1460,8 @@ metric_definitions:
         6: ConnectedSixHours
         7: ConnectedTwelveHours
         8: ConnectedOneDay
+        9: ConnectedTwoDays
+        10: ConnectedThreeDays
   reports:
     - report_name: connection_count_by_duration
       report_type: NUMERIC_AGGREGATION
@@ -1501,6 +1503,38 @@ metric_definitions:
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Connection uptime ping
+#
+# Periodically, we log this event for each time milestone that the current
+# connection has already passed. Once the connection has passed a given time
+# milestone, we continue to log that milestone repeatedly as long as the
+# connection continues.
+#
+# The main difference between "connection_count_by_duration" metric and this
+# metric is that the former logs each milestone only once in the same
+# connected session, whereas this metric may log each milestone multiple times.
+# This metric is primarily intended for per-device stats.
+################################################################################
+- id: 302
+  metric_name: connection_uptime_ping
+  metric_type: EVENT_OCCURRED
+  metric_dimensions:
+    - dimension: connected_time
+      event_codes: *connected_milestones
+      max_event_code: 10
+  reports:
+    - report_name: unique_n_day_actives
+      report_type: UNIQUE_N_DAY_ACTIVES
+      local_privacy_noise_level: NONE
+      window_size:
+        - 1
+        - 7
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/04/04"
