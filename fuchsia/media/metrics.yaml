@@ -10,14 +10,15 @@
 metric_definitions:
 
 ################################################################################
-# audio_core_underflow_rd_values
+# audio_output_underflow_duration
 #
-# When an underflow occurs in audio_core, we log the rd value in nanoseconds
-# together with an event_code representing the time since boot.
+# When an output underflow occurs during audio playback, we log its duration in
+# nanoseconds, together with an event_code representing the time since boot.
 ################################################################################
-- id: 1
-  metric_name: audio_core_underflow_rd_values
+- id: 2
+  metric_name: audio_output_underflow_duration
   metric_type: ELAPSED_TIME
+
   metric_dimensions:
     - dimension: time_since_boot
       event_codes:
@@ -27,16 +28,21 @@ metric_definitions:
         3: UpLessThan2m
         4: UpLessThan4m
         5: UpLessThan8m
+        6: UpLessThan16m
+        7: UpLessThan32m
+        8: UpLessThan64m
 
         # 'Overflow' bucket.  Make sure to rename if adding buckets
-        99: UpMoreThan8m
+        99: UpMoreThan64m
+
   reports:
     #####################################################################
-    # audio_core_underflow_rd_value_stats
+    # audio_output_underflow_duration_stats
     #####################################################################
-    - report_name: audio_core_underflow_rd_value_stats
+    - report_name: audio_output_underflow_duration_stats
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/05/07"
