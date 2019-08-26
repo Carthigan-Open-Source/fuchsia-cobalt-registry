@@ -246,7 +246,7 @@ metric_definitions:
       event_codes:
         0: ACL
         1: LE
-    - dimension: "master"
+    - dimension: "initiator"
       event_codes:
         0: "True"
         1: "False"
