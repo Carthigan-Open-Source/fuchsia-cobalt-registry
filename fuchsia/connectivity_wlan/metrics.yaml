@@ -522,6 +522,20 @@ metric_definitions:
       # Last updated: July 19, 2019 version of https://linuxnet.ca/ieee/oui/nmap-mac-prefixes
       # Command: `awk '{print $1}' nmap-mac-prefixes.txt > ouis.txt`
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
+    - report_name: connection_result_per_device_with_board_product
+      report_type: PER_DEVICE_NUMERIC_STATS
+      aggregation_type: SUM
+      window_size:
+        - 1
+        - 7
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+    - report_name: connection_result_per_device_global
+      report_type: PER_DEVICE_NUMERIC_STATS
+      aggregation_type: SUM
+      window_size:
+        - 1
+        - 7
+      system_profile_field: []
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/04/04"
