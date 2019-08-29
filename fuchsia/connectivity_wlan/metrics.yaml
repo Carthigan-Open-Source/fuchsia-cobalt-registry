@@ -937,6 +937,184 @@ metric_definitions:
     expiration_date: "2020/04/04"
 
 ################################################################################
+# Establish RSNA failure high-level error
+#
+# Like establish_rsna_failure, but with high-level error reason.
+################################################################################
+- id: 171
+  metric_name: establish_rsna_failure_high_level_error
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - dimension: protection
+      event_codes: *protections
+    - dimension: error
+      event_codes:
+        0: StartSupplicantFailed
+        1: KeyFrameExchangeTimeout
+        2: OverallTimeout
+        3: InternalError
+  reports:
+    - report_name: numeric_aggregation
+      report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      candidate_file: fuchsia/connectivity_wlan/ouis.txt
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Establish RSNA failure low-level error
+#
+# Like establish_rsna_failure, but with low-level error reason.
+################################################################################
+- id: 172
+  metric_name: establish_rsna_failure_low_level_error
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - dimension: protection
+      event_codes: *protections
+    ############################################################################
+    # Error reasons from wlan-rsn crate's Error enum. Main difference is that
+    # errors with MessageNumber are combined into MessageSpecificError,
+    # with specific reasons logged in establish_rsna_failure_msg_specific_error
+    # instead.
+    ############################################################################
+    - dimension: error
+      event_codes:
+        0: UnexpectedIoError
+        1: InvalidOuiLength
+        2: InvalidPmkidLength
+        3: InvalidSsidLen
+        4: InvalidPassphraseLen
+        5: InvalidPassphraseChar
+        6: IncompatibleConfig
+        7: InvalidBitSize
+        8: NonceError
+        9: PtkHierarchyInvalidPmkError
+        10: PtkHierarchyUnsupportedAkmError
+        11: PtkHierarchyUnsupportedCipherError
+        12: GtkHierarchyUnsupportedCipherError
+        13: InvalidAesKeywrapKeySize
+        14: InvalidAesKeywrapDataLength
+        15: WrongAesKeywrapKey
+        16: InvaidKeyDataLength
+        17: InvalidKeyData
+        18: UnknownAuthenticationMethod
+        19: InvalidNegotiatedAkm
+        20: UnknownKeyExchange
+        21: UnexpectedInitiationRequest
+        22: UnsupportedKeyDescriptor
+        23: InvalidKeyDescriptor
+        24: UnsupportedKeyDescriptorVersion
+        25: UnsupportedKeyDerivation
+        26: InvalidInstallBitGroupSmkHandshake
+        27: SecureBitWithUnknownPtk
+        28: SecureBitNotSetWithKnownPtkGtk
+        29: InvalidRequestBitAuthenticator
+        30: InvalidErrorBitAuthenticator
+        31: InvalidKeyAckBitSupplicant
+        32: InvalidMicBitForEncryptedKeyData
+        33: InvalidKeyLength
+        34: UnsupportedCipherSuite
+        35: UnsupportedAkmSuite
+        36: ComputingMicForUnprotectedFrame
+        37: MicSizesDiffer
+        38: InvalidMicSize
+        39: InvalidKeyDataContent
+        40: InvalidKeyDataLength
+        41: UnexpectedMic
+        42: InvalidMic
+        43: UnexpectedEncryptedKeyData
+        44: InvalidKeyReplayCounter
+        45: ErrorNonceDoesntMatch
+        46: PmksaNotEstablished
+        47: InvalidNonceSize
+        48: InvalidKeyDataRsne
+        49: BufferTooSmall
+        50: SmkHandshakeNotSupported
+        51: InvalidNegotiatedProtection
+        52: MessageSpecificError
+  reports:
+    - report_name: numeric_aggregation
+      report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      candidate_file: fuchsia/connectivity_wlan/ouis.txt
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Establish RSNA failure msg-specific error
+#
+# Like establish_rsna_failure, but with error reason on specific message. This
+# further breaks down MessageSpecificError from
+# establish_rsna_failure_low_level_error.
+################################################################################
+- id: 173
+  metric_name: establish_rsna_failure_msg_specific_error
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - dimension: protection
+      event_codes: *protections
+    - dimension: message_number
+      event_codes:
+        0: One
+        1: Two
+        2: Three
+        3: Four
+    - dimension: error
+      event_codes:
+        0: Unexpected4WayHandshakeMessage
+        1: InvalidInstallBitValue
+        2: InvalidKeyAckBitValue
+        3: InvalidKeyMicBitValue
+        4: InvalidSecureBitValue
+        5: InvalidErrorBitValue
+        6: InvalidRequestBitValue
+        7: InvalidEncryptedKeyDataBitValue
+        8: InvalidNonce
+        9: InvalidRsc
+        10: EmptyKeyData
+        11: InvalidIv
+  reports:
+    - report_name: numeric_aggregation
+      report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      candidate_file: fuchsia/connectivity_wlan/ouis.txt
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
+# Establish RSNA failure progress
+#
+# Like establish_rsna_failure, but breakdown on whether some steps have
+# succeeded.
+################################################################################
+- id: 174
+  metric_name: establish_rsna_failure_progress
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - dimension: protection
+      event_codes: *protections
+    - dimension: pmksa_established
+      event_codes: *yes_no
+    - dimension: ptksa_established
+      event_codes: *yes_no
+    - dimension: gtksa_established
+      event_codes: *yes_no
+    - dimension: esssa_established
+      event_codes: *yes_no
+  reports:
+    - report_name: numeric_aggregation
+      report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      candidate_file: fuchsia/connectivity_wlan/ouis.txt
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/04/04"
+
+################################################################################
 # Connection setup time (unit: microseconds)
 #
 # Once a connection attempt finishes, log amount of time it takes to complete.
