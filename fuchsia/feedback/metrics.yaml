@@ -1,0 +1,37 @@
+# Copyright 2019 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+metric_definitions:
+
+#####################################################################
+# reboot
+#
+# Count of times the system rebooted.
+# Currently we only track crashes and OOMs (Out Of Memory).
+# There is a plan to add additional types.
+# We send the event upon reboot.
+#####################################################################
+- id: 1
+  metric_name: reboot
+  metric_type: EVENT_OCCURRED
+  metric_dimensions:
+    - dimension: reason
+      event_codes:
+        0: KernelPanic
+        1: OOM
+      max_event_code: 1
+  reports:
+      #####################################################################
+      # reboot_event_counts
+      #
+      # Count of each of the types of reboot occurances.
+      #####################################################################
+    - report_name: reboot_event_counts
+      report_type: SIMPLE_OCCURRENCE_COUNT
+      local_privacy_noise_level: NONE
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/08/27"
+
