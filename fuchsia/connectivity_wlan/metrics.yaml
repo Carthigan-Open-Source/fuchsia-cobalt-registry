@@ -815,19 +815,19 @@ metric_definitions:
     - dimension: group_cipher
       event_codes: &dot11_ciphers
         0: Unknown
-        1: Eap
-        2: Psk
-        3: FtEap
-        4: FtPsk
-        5: EapSha256
-        6: PskSha256
-        7: Tdls
-        8: Sae
-        9: FtSae
-        10: ApPeerKey
-        11: EapSuiteB
-        12: EapSuiteBSha384
-        13: FtEapSha384
+        1: GroupCipherSuite
+        2: Wep40
+        3: Tkip
+        4: Ccmp128
+        5: Wep104
+        6: BipCmac128
+        7: GroupAddressedTrafficNotAllowed
+        8: Gcmp128
+        9: Gcmp256
+        10: Ccmp256
+        11: BipGmac128
+        12: BipGmac256
+        13: BipCmac256
   reports:
     - report_name: numeric_aggregation
       report_type: NUMERIC_AGGREGATION
@@ -850,19 +850,19 @@ metric_definitions:
     - dimension: akm
       event_codes:
         0: Unknown
-        1: GroupCipherSuite
-        2: Wep40
-        3: Tkip
-        4: Ccmp128
-        5: Wep104
-        6: BipCmac128
-        7: GroupAddressedTrafficNotAllowed
-        8: Gcmp128
-        9: Gcmp256
-        10: Ccmp256
-        11: BipGmac128
-        12: BipGmac256
-        13: BipCmac256
+        1: Eap
+        2: Psk
+        3: FtEap
+        4: FtPsk
+        5: EapSha256
+        6: PskSha256
+        7: Tdls
+        8: Sae
+        9: FtSae
+        10: ApPeerKey
+        11: EapSuiteB
+        12: EapSuiteBSha384
+        13: FtEapSha384
   reports:
     - report_name: numeric_aggregation
       report_type: NUMERIC_AGGREGATION
