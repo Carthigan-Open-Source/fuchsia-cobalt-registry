@@ -35,6 +35,8 @@ metric_definitions:
         17: "Kernel"
         18: "Orphaned"
         19: "Undigested"
+        20: "Flutter"
+        21: "Fshost"
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/08/23"
