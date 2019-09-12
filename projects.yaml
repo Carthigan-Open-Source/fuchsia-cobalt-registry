@@ -36,6 +36,9 @@
     - name: feedback
       cobalt_version: 1
       contact:  tq-feedback-eng@google.com
+    - name: frame_metrics
+      cobalt_version: 1
+      contact: tq-performance@google.com
     - name: fuchsia_ledger
       contact: tq-ledger-team@google.com
       cobalt_version: 1
