@@ -37,7 +37,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: DEBUG
-    expiration_date: "2019/08/27"
+    expiration_date: "2020/09/16"
 
 #####################################################################
 # file_system_cache_misses
@@ -115,7 +115,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: DEBUG
-    expiration_date: "2019/08/27"
+    expiration_date: "2020/09/16"
 
 #####################################################################
 # query_response
@@ -142,7 +142,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME]
   meta_data:
     max_release_stage: DEBUG
-    expiration_date: "2019/09/13"
+    expiration_date: "2020/09/16"
 
 #####################################################################
 # features_active
@@ -180,7 +180,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: DEBUG
-    expiration_date: "2020/01/10"
+    expiration_date: "2020/09/16"
 
 #####################################################################
 # update_duration
@@ -261,7 +261,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: DEBUG
-    expiration_date: "2020/01/11"
+    expiration_date: "2020/09/16"
 
 #####################################################################
 # game_frame_rate
@@ -343,7 +343,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: DEBUG
-    expiration_date: "2020/01/11"
+    expiration_date: "2020/09/16"
 
 #####################################################################
 # application_memory
@@ -428,7 +428,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: DEBUG
-    expiration_date: "2020/01/11"
+    expiration_date: "2020/09/16"
 
 #####################################################################
 # power_usage
@@ -474,7 +474,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: DEBUG
-    expiration_date: "2020/01/11"
+    expiration_date: "2020/09/16"
 
 #####################################################################
 # bandwidth_usage
@@ -514,7 +514,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: DEBUG
-    expiration_date: "2020/01/12"
+    expiration_date: "2020/09/16"
 
 #####################################################################
 # connection_attempts
@@ -554,7 +554,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: DEBUG
-    expiration_date: "2020/02/20"
+    expiration_date: "2020/09/16"
 
 #####################################################################
 # streaming_time
@@ -595,4 +595,4 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: DEBUG
-    expiration_date: "2020/02/27"
+    expiration_date: "2020/09/16"
