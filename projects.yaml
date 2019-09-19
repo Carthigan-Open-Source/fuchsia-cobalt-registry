@@ -64,6 +64,9 @@
     - name: modular
       cobalt_version: 1
       contact: tq-modular-team@google.com
+    - name: session_framework
+      cobalt_version: 1
+      contact: tq-sfw-team@google.com
     - name: software_delivery
       cobalt_version: 1
       contact: tq-sw-delivery-team@google.com
