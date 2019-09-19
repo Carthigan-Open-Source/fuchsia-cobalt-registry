@@ -384,13 +384,13 @@ metric_definitions:
     ############################################################################
     - report_name: corruption_summary
       report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
 
     - report_name: corruption_per_device
       report_type: PER_DEVICE_NUMERIC_STATS
       window_size:
         - 1
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/03/20"
