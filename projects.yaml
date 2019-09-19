@@ -15,13 +15,6 @@
   projects:
 
 ################################################################################
-# Fuchsia  Deprecated Projects (old Cobalt 0.1 registration syntax)
-################################################################################
-    - name: e2e_test
-      id: 1
-      contact: tq-cobalt-core@google.com
-
-################################################################################
 # Fuchsia Test Projects
 ################################################################################
     - name: prober
@@ -70,4 +63,3 @@
     - name: software_delivery
       cobalt_version: 1
       contact: tq-sw-delivery-team@google.com
-
