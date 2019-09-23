@@ -88,6 +88,16 @@ metric_definitions:
       window_size: [1]
       aggregation_type: SUM
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+    - report_name: "per_device_bytes_uploaded_histogram"
+      report_type: PER_DEVICE_HISTOGRAM
+      int_buckets:
+        linear:
+          floor: 0
+          step_size: 100000  # 100KB
+          num_buckets: 1000  # max: 100MB
+      window_size: [1]
+      aggregation_type: SUM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/05/06"
@@ -117,6 +127,17 @@ metric_definitions:
       aggregation_type: SUM
       candidate_file: cobalt_internal/metrics/project_list.txt
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+    - report_name: "per_project_bytes_stored_histogram"
+      report_type: PER_DEVICE_HISTOGRAM
+      int_buckets:
+        linear:
+          floor: 0
+          step_size: 100000  # 100KB
+          num_buckets: 1000  # max: 100MB
+      window_size: [1]
+      aggregation_type: SUM
+      candidate_file: cobalt_internal/metrics/project_list.txt
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/06/06"
@@ -138,6 +159,17 @@ metric_definitions:
   reports:
     - report_name: per_project_logger_calls_made_count
       report_type: PER_DEVICE_NUMERIC_STATS
+      window_size: [1]
+      aggregation_type: SUM
+      candidate_file: cobalt_internal/metrics/project_list.txt
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+    - report_name: per_project_logger_calls_made_histogram
+      report_type: PER_DEVICE_HISTOGRAM
+      int_buckets:
+        linear:
+          floor: 0
+          num_buckets: 1000
+          step_size: 50
       window_size: [1]
       aggregation_type: SUM
       candidate_file: cobalt_internal/metrics/project_list.txt
