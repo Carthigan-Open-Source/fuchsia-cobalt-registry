@@ -2,20 +2,20 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-#####################################################################
+#########################################################################################
 # Cobalt Project: session_framework
 # contact: tq-sfw-team@google.com
-#####################################################################
+#########################################################################################
 
 metric_definitions:
 
-#####################################################################
+#########################################################################################
 # session_launch_time
 #
-# Each time a session is launched, we log its launch time in
-# microseconds together with the launch's success status and the
-# URL of the session.
-#####################################################################
+# The session launch time is the time it takes session manager to create and bind to
+# a child session component. Each time a session is launched, we log its launch time in
+# microseconds together with the launch's success status and the URL of the session.
+#########################################################################################
 - id: 1
   metric_name: session_launch_time
   metric_type: ELAPSED_TIME
@@ -27,12 +27,12 @@ metric_definitions:
         1: Failure
       max_event_code: 50
   reports:
-    #####################################################################
+    #########################################################################################
     # session_launch_time_stats
     #
     # Statistics of the launch time of each session, across all launches
     # of that session, for each day.
-    #####################################################################
+    #########################################################################################
     - report_name: session_launch_time_stats
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
