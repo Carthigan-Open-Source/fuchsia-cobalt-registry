@@ -97,7 +97,7 @@ metric_definitions:
           num_buckets: 1000  # max: 100MB
       window_size: [1]
       aggregation_type: SUM
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/05/06"
@@ -137,7 +137,7 @@ metric_definitions:
       window_size: [1]
       aggregation_type: SUM
       candidate_file: cobalt_internal/metrics/project_list.txt
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/06/06"
@@ -173,7 +173,7 @@ metric_definitions:
       window_size: [1]
       aggregation_type: SUM
       candidate_file: cobalt_internal/metrics/project_list.txt
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/06/06"
