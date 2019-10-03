@@ -44,7 +44,7 @@ metric_definitions:
     - report_name: memory_bucket_bytes
       report_type: NUMERIC_AGGREGATION
       percentiles: [5, 10, 90, 95, 99]
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
     - report_name: memory_bucket_histograms
       report_type: INT_RANGE_HISTOGRAM
       int_buckets:
@@ -52,7 +52,7 @@ metric_definitions:
           floor: 0
           num_buckets: 100
           step_size: 10000000
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
     - report_name: memory_bucket_per_device_max
       report_type: PER_DEVICE_NUMERIC_STATS
       aggregation_type: MAX
