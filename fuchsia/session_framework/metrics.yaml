@@ -39,3 +39,34 @@ metric_definitions:
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/09/19"
+
+#########################################################################################
+# element_launch_time
+#
+# The element launch time is the time it takes a session to create and bind to
+# a child element component. Each time an element is launched, we log its launch time in
+# microseconds together with the launch's success status and the URL of the element.
+#########################################################################################
+- id: 2
+  metric_name: element_launch_time
+  metric_type: ELAPSED_TIME
+  metric_dimensions:
+    # What was the status of the launch?
+    - dimension: status
+      event_codes:
+        0: Success
+        1: Failure
+      max_event_code: 50
+  reports:
+    #########################################################################################
+    # element_launch_time_stats
+    #
+    # Statistics of the launch time of each element, across all launches
+    # of that element, for each day.
+    #########################################################################################
+    - report_name: element_launch_time_stats
+      report_type: NUMERIC_AGGREGATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/09/19"
