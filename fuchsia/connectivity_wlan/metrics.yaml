@@ -1681,6 +1681,34 @@ metric_definitions:
     expiration_date: "2020/04/04"
 
 ################################################################################
+# Start supplicant time (unit: microseconds)
+#
+# Log amount of time it takes for a supplicant's start method call to complete.
+# This is logged approximately once every connection attempt to a protected
+# network (because supplicant needs to start first before rest of connection
+# setup can proceed).
+################################################################################
+- id: 242
+  metric_name: start_supplicant_time
+  metric_type: ELAPSED_TIME
+  reports:
+    - report_name: numeric_aggregation
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: []
+    - report_name: numeric_aggregation_per_board
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [BOARD_NAME]
+    - report_name: numeric_aggregation_per_product
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [90, 95, 99]
+      system_profile_field: [PRODUCT_NAME]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/10/16"
+
+################################################################################
 # Connection queued time (unit: microseconds)
 #
 # In SME, a connection attempt may sit idle while waiting for an existing scan
