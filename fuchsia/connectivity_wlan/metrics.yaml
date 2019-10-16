@@ -483,12 +483,6 @@ metric_definitions:
         9: Wpa3Enterprise
     - dimension: channel_band
       event_codes: &channel_bands
-        0: Cbw20
-        1: Cbw40
-        2: Cbw40Below
-        3: Cbw80
-        4: Cbw160
-        5: Cbw80P80
         6: Band2Dot4Ghz
         7: Band5Ghz
   reports:
