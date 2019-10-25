@@ -5,7 +5,7 @@
 metric_definitions:
 
 #####################################################################
-# fuchsia memory_usage
+# fuchsia memory_usage with VMO owner breakdown
 #
 # Every five minutes, we log the current memory usage in bytes, divided into buckets:
 #####################################################################
@@ -39,24 +39,129 @@ metric_definitions:
         21: "Fshost"
   meta_data:
     max_release_stage: GA
-    expiration_date: "2020/08/23"
+    expiration_date: "2020/11/01"
   reports:
     - report_name: memory_bucket_bytes
       report_type: NUMERIC_AGGREGATION
       percentiles: [5, 10, 90, 95, 99]
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
     - report_name: memory_bucket_histograms
       report_type: INT_RANGE_HISTOGRAM
       int_buckets:
         linear:
           floor: 0
           num_buckets: 100
-          step_size: 10000000
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
+          step_size: 10485760 # 10 MiB
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
     - report_name: memory_bucket_per_device_max
       report_type: PER_DEVICE_NUMERIC_STATS
       aggregation_type: MAX
       window_size:
         - 1
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
 
+#####################################################################
+# fuchsia memory usage with general breakdown
+#
+# Every five minutes, we log the current memory usage in bytes from kmem
+# with the usage breakdown.
+# TODO (fxb/22989): This is intended to be a copy of the fuchsia_memory_experimental
+# metric in fuchsia_system_metrics project. The original one will be removed once
+# this one get enough data to be shown on dashboard.
+#####################################################################
+- id: 2
+  metric_name: memory_general_breakdown
+  metric_type: MEMORY_USAGE
+  metric_dimensions:
+    - dimension: general_breakdown
+      event_codes: &general_breakdown_event_codes
+        0: TotalBytes
+        1: UsedBytes
+        2: FreeBytes
+        3: VmoBytes
+        4: KernelFreeHeapBytes
+        5: MmuBytes
+        6: IpcBytes
+        7: KernelTotalHeapBytes
+        8: WiredBytes
+        9: OtherBytes
+  reports:
+      #####################################################################
+      # fuchsia_memory_usage
+      #
+      #####################################################################
+    - report_name: numeric_aggr
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [5, 10, 90, 95, 99]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+    - report_name: numeric_aggr_per_device_max
+      report_type: PER_DEVICE_NUMERIC_STATS
+      aggregation_type: MAX
+      window_size:
+        - 1
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/11/01"
+
+#####################################################################
+# fuchsia memory usage with general breakdown and time-since-boot breakdown
+#
+# Every five minutes, we log the current memory usage in bytes from kmem
+# with the usage breakdown and time since boot breakdown, intended to detect
+# memory leak over time.
+# TODO (fxb/22989): This is intended to be a copy of the fuchsia_memory_experimental
+# metric in fuchsia_system_metrics project. The original one will be removed once
+# this one get enough data to be shown on dashboard.
+#####################################################################
+- id: 3
+  metric_name: memory_leak
+  metric_type: MEMORY_USAGE
+  metric_dimensions:
+    - dimension: general_breakdown
+      event_codes: *general_breakdown_event_codes
+    - dimension: time_since_boot
+      event_codes:
+        0: Up
+        1: UpOneMinute
+        2: UpThirtyMinutes
+        3: UpOneHour
+        4: UpSixHours
+        5: UpTwelveHours
+        6: UpOneDay
+        7: UpTwoDays
+        8: UpThreeDays
+        9: UpSixDays
+  reports:
+      #####################################################################
+      # fuchsia_memory_usage
+      #####################################################################
+    - report_name: numeric_aggr
+      report_type: NUMERIC_AGGREGATION
+      percentiles: [5, 10, 90, 95, 99]
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+    - report_name: histogram
+      report_type: INT_RANGE_HISTOGRAM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+      int_buckets:
+        linear: &linear_buckets
+          floor: 0
+          num_buckets: 205    # 2 GiB / 10 MiB
+          step_size: 10485760 # 10 MiB
+    - report_name: numeric_aggr_per_device_max
+      report_type: PER_DEVICE_NUMERIC_STATS
+      aggregation_type: MAX
+      window_size:
+        - 1
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+    - report_name: histogram_per_device_max
+      report_type: PER_DEVICE_HISTOGRAM
+      aggregation_type: MAX
+      window_size:
+        - 1
+      int_buckets:
+        linear: *linear_buckets
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/11/01"
