@@ -35,3 +35,35 @@ metric_definitions:
     max_release_stage: GA
     expiration_date: "2020/08/27"
 
+#####################################################################
+# crash
+#
+# Count of times the crash reporter handles crash reports in various
+# states.
+# We send the event when performing actions on a crash report.
+#####################################################################
+- id: 2
+  metric_name: crash
+  metric_type: EVENT_OCCURRED
+  metric_dimensions:
+    - dimension: state
+      event_codes:
+        0: Unknown
+        1: Filed
+        2: Uploaded
+        3: Archived
+        4: GarbageCollected
+      max_event_code: 4
+  reports:
+      #####################################################################
+      # crash_event_counts
+      #
+      # Count of each of the crash states.
+      #####################################################################
+    - report_name: crash_state_event_counts
+      report_type: SIMPLE_OCCURRENCE_COUNT
+      local_privacy_noise_level: NONE
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/08/27"
