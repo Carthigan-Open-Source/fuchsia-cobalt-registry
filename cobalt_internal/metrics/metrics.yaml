@@ -69,10 +69,10 @@ metric_definitions:
 #
 # This metric will be used to generate a report that gives statistics about the
 # daily total number of bytes uploaded from each device.
-# Each time SendEnvelopeToBackend() is called by the ShippingManager, an event
-# recording the Envelope size will be logged with status |Attempted|. If the
-# observation is sent successfully, another event with the Envelope size will be
-# logged with status |Succeeded|.
+# Each time UploadEvents() is called by the ClearcutUploader, an event
+# recording the HTTP request's body size will be logged with status |Attempted|.
+# If the observation is sent successfully, another event with the HTTP request's
+# body size will be logged with status |Succeeded|.
 #####################################################################
 - id: 3
   metric_name: "per_device_bytes_uploaded"
