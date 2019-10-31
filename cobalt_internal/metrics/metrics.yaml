@@ -236,16 +236,16 @@ metric_definitions:
 # This metric will be used to generate a report that gives statistics about the
 # daily total number of bytes uploaded from each project on a device.
 # Each time SendEnvelopeToBackend() is called by the ShippingManager, an event
-# recording the size of the ObservationBatch proto in MB will be logged with
-# status |Attempted| for each project in the Envelope. The component string of
-# the event will be <customer_name>/<project_name>.
+# recording the size of the ObservationBatch proto will be logged with status
+# |Attempted| for each project in the Envelope. The component string of the
+# event will be <customer_name>/<project_name>.
 # If the envelope was sent successfully, another event will be logged for each
-# project in the Envelope recording the size of the ObservationBatch proto in MB
-# and status |Succeeded| . The component string of the  event will be
+# project in the Envelope recording the size of the ObservationBatch proto and
+# status |Succeeded| . The component string of the  event will be
 # <customer_name>/<project_name>.
 #####################################################################
 - id: 8
-  metric_name: "per_project_mega_bytes_uploaded"
+  metric_name: "per_project_bytes_uploaded"
   metric_type: EVENT_COUNT
   metric_dimensions:
     - dimension: status
@@ -253,12 +253,12 @@ metric_definitions:
         1: Attempted
         2: Succeeded
   reports:
-    - report_name: "per_project_mega_bytes_uploaded_histogram_0_5_20"
+    - report_name: "per_project_bytes_uploaded_histogram_0_5_20"
       report_type: PER_DEVICE_HISTOGRAM
       int_buckets:
         linear:
           floor: 0
-          step_size: 5
+          step_size: 5000000 # 5MB
           num_buckets: 20  # max: 100MB
       window_size: [1]
       aggregation_type: SUM
