@@ -264,6 +264,17 @@ metric_definitions:
       aggregation_type: SUM
       candidate_file: cobalt_internal/metrics/project_list.txt
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
+    - report_name: "per_project_bytes_uploaded_histogram_0_500_20"
+      report_type: PER_DEVICE_HISTOGRAM
+      int_buckets:
+        linear:
+          floor: 0
+          step_size: 500000 # 500KB
+          num_buckets: 20  # max: 10MB
+      window_size: [1]
+      aggregation_type: SUM
+      candidate_file: cobalt_internal/metrics/project_list.txt
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/05/06"
