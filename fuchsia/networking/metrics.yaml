@@ -1,0 +1,123 @@
+# Copyright 2019 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+metric_definitions:
+
+#####################################################################
+# fuchsia networking
+#
+#####################################################################
+
+#####################################################################
+# socket_count_max
+#
+# Every minute we log the maximum number of open sockets observed on
+# the system during the previous minute-long period.
+#####################################################################
+- id: 1
+  metric_name: socket_count_max
+  metric_type: EVENT_COUNT
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/09/06"
+  reports:
+    - report_name: socket_count_max
+      id: 1
+      report_type: INT_RANGE_HISTOGRAM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 8
+          initial_step: 25
+          step_multiplier: 2
+    - report_name: socket_count_per_device_max
+      id: 2
+      report_type: PER_DEVICE_HISTOGRAM
+      aggregation_type: MAX
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      window_size:
+        - 1
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 8
+          initial_step: 25
+          step_multiplier: 2
+
+#####################################################################
+# sockets_created
+#
+# The number of sockets created in the last period.
+# This will be logged with the same periodicity as the
+# socket_count_max metric.
+#####################################################################
+- id: 2
+  metric_name: sockets_created
+  metric_type: EVENT_COUNT
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/09/06"
+  reports:
+    - report_name: sockets_created
+      id: 1
+      report_type: INT_RANGE_HISTOGRAM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 8
+          initial_step: 25
+          step_multiplier: 2
+    - report_name: sockets_created_per_device_max
+      id: 2
+      report_type: PER_DEVICE_HISTOGRAM
+      aggregation_type: MAX
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      window_size:
+        - 1
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 8
+          initial_step: 25
+          step_multiplier: 2
+
+#####################################################################
+# sockets_destroyed
+#
+# Count of the number of sockets destroyed in the last period.
+# This will be logged with the same periodicity as the
+# socket_count_max metric.
+#####################################################################
+- id: 3
+  metric_name: sockets_destroyed
+  metric_type: EVENT_COUNT
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/09/06"
+  reports:
+    - report_name: sockets_destroyed
+      id: 1
+      report_type: INT_RANGE_HISTOGRAM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 8
+          initial_step: 25
+          step_multiplier: 2
+    - report_name: sockets_destroyed_per_device_max
+      id: 2
+      report_type: PER_DEVICE_HISTOGRAM
+      aggregation_type: MAX
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      window_size:
+        - 1
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 8
+          initial_step: 25
+          step_multiplier: 2
