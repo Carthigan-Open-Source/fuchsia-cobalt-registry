@@ -29,6 +29,7 @@ metric_definitions:
       max_event_code: 127
   reports:
     - report_name: rare_event_occurrence_counts
+      id: 2870249031 # legacy long report_id
       report_type: SIMPLE_OCCURRENCE_COUNT
       local_privacy_noise_level: NONE
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
@@ -62,6 +63,7 @@ metric_definitions:
          11: NETWORK_ERROR
   reports:
     - report_name: firebase_authentication_failures_fleetwide_counts
+      id: 2338081492 # legacy long report_id
       report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
       # List of all values that might be used for the |component| string
       # when logging this metric. In the Ledger code this value is called

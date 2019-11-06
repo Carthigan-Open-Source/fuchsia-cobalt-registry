@@ -28,6 +28,7 @@ metric_definitions:
       # Count of each of the types of reboot occurances.
       #####################################################################
     - report_name: reboot_event_counts
+      id: 3671940974 # legacy long report_id
       report_type: SIMPLE_OCCURRENCE_COUNT
       local_privacy_noise_level: NONE
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
@@ -61,6 +62,7 @@ metric_definitions:
       # Count of each of the crash states.
       #####################################################################
     - report_name: crash_state_event_counts
+      id: 469278908 # legacy long report_id
       report_type: SIMPLE_OCCURRENCE_COUNT
       local_privacy_noise_level: NONE
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]

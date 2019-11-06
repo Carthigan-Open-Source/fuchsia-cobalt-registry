@@ -32,6 +32,7 @@ metric_definitions:
     # standard error.
     #####################################################################
     - report_name: error_counts
+      id: 85498028 # legacy long report_id
       report_type: SIMPLE_OCCURRENCE_COUNT
       local_privacy_noise_level: SMALL
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
@@ -63,6 +64,7 @@ metric_definitions:
     # registered as part of the report definition.
     #####################################################################
     - report_name: file_system_cache_miss_counts
+      id: 4091455252 # legacy long report_id
       report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
       # A list of the file system types which a device may report.
       candidate_list:
@@ -79,6 +81,7 @@ metric_definitions:
     # registered in an external file.
     #####################################################################
     - report_name: file_system_cache_miss_counts_from_file_list
+      id: 1074011447 # legacy long report_id
       report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
       # File system types which a device may report.
       candidate_file: fuchsia/test_app2/file_system_types.txt
@@ -91,6 +94,7 @@ metric_definitions:
     # histogram of the number of FS cache misses per log.
     #####################################################################
     - report_name: file_system_cache_miss_histograms
+      id: 3729282697 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       # A file listing the file system types which a device may report.
       candidate_file: fuchsia/test_app2/file_system_types.txt
@@ -109,6 +113,7 @@ metric_definitions:
     # histogram of the number of FS cache misses per log.
     #####################################################################
     - report_name: file_system_cache_miss_stats
+      id: 703671657 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       # A file listing the file system types which a device may report.
       candidate_file: fuchsia/test_app2/file_system_types.txt
@@ -136,6 +141,7 @@ metric_definitions:
     # times.
     #####################################################################
     - report_name: query_response
+      id: 3195866187 # legacy long report_id
       report_type: CUSTOM_RAW_DUMP
       # A processed log source owned by the team which uses this metric.
       output_location: "processed/<team_name>-cobalt-dev:custom-proto-test"
@@ -172,6 +178,7 @@ metric_definitions:
     # differential privacy.
     #####################################################################
     - report_name: features_active_unique_devices
+      id: 68730057 # legacy long report_id
       report_type: UNIQUE_N_DAY_ACTIVES
       local_privacy_noise_level: SMALL
       window_size:
@@ -212,6 +219,7 @@ metric_definitions:
     # doubles with each subsequent bucket.
     #####################################################################
     - report_name: update_duration_timing_histogram
+      id: 2650806949 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       # A list of the update stages which a device may report.
       candidate_list:
@@ -237,6 +245,7 @@ metric_definitions:
     # All histogram buckets have the same width.
     #####################################################################
     - report_name: update_duration_timing_histogram_linear_from_list
+      id: 2303351153 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       # A file listing the update stages which a device may report.
       candidate_file: fuchsia/test_app2/update_duration_stages.txt
@@ -254,6 +263,7 @@ metric_definitions:
     # statistics of the duration of that update stage across the fleet.
     #####################################################################
     - report_name: update_duration_timing_stats
+      id: 3424957678 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       # A file listing the update stages which a device may report.
       candidate_file: fuchsia/test_app2/update_duration_stages.txt
@@ -293,6 +303,7 @@ metric_definitions:
     # doubles with each subsequent bucket.
     #####################################################################
     - report_name: game_frame_rate_histograms
+      id: 1849761596 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       # A list of the game enviroments which a device may report.
       candidate_list:
@@ -319,6 +330,7 @@ metric_definitions:
     # All histogram buckets have the same width.
     #####################################################################
     - report_name: game_frame_rate_histograms_linear_from_list
+      id: 3405323034 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       # A file listing the game enviroments which a device may report.
       candidate_file: fuchsia/test_app2/game_environments.txt
@@ -337,6 +349,7 @@ metric_definitions:
     # this metric in the fleet.
     #####################################################################
     - report_name: game_frame_rate_stats
+      id: 731939902 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       # A file listing the game enviroments which a device may report.
       candidate_file: fuchsia/test_app2/game_environments.txt
@@ -375,6 +388,7 @@ metric_definitions:
     # doubles with each subsequent bucket.
     #####################################################################
     - report_name: application_memory_histograms
+      id: 2385271301 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       # A list of the application names which a device may report.
       candidate_list:
@@ -404,6 +418,7 @@ metric_definitions:
     # All histogram buckets have the same width.
     #####################################################################
     - report_name: application_memory_histograms_linear_from_list
+      id: 238018065 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       # A file listing the application names which a device may report.
       candidate_file: fuchsia/test_app2/application_names.txt
@@ -422,6 +437,7 @@ metric_definitions:
     # this metric in the fleet.
     #####################################################################
     - report_name: application_memory_stats
+      id: 217420989 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       # A file listing the application names which a device may report.
       candidate_file: fuchsia/test_app2/application_names.txt
@@ -461,6 +477,7 @@ metric_definitions:
     # events in the fleet.
     #####################################################################
     - report_name: power_usage_histograms
+      id: 684544666 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       # A list of the application names which a device may report.
       candidate_list:
@@ -508,6 +525,7 @@ metric_definitions:
     # events in the fleet.
     #####################################################################
     - report_name: bandwidth_usage_histograms
+      id: 940759294 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       # A file listing the application names which a device may report.
       candidate_file: fuchsia/test_app2/application_names.txt
@@ -542,6 +560,7 @@ metric_definitions:
     # counts over the fleet, broken down by host name and status code.
     #####################################################################
     - report_name: connection_attempts_per_device_count
+      id: 1503292911 # legacy long report_id
       report_type: PER_DEVICE_NUMERIC_STATS
       # A list of the host names which a device may report.
       candidate_list:
@@ -583,6 +602,7 @@ metric_definitions:
     # fleet, broken down by module name and stream type.
     #####################################################################
     - report_name: streaming_time_per_device_total
+      id: 2776160249 # legacy long report_id
       report_type: PER_DEVICE_NUMERIC_STATS
       # A list of the module names which a device may report.
       candidate_list:

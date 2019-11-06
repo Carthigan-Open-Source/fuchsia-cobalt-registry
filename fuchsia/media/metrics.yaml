@@ -40,6 +40,7 @@ metric_definitions:
     # audio_output_underflow_duration_stats
     #####################################################################
     - report_name: audio_output_underflow_duration_stats
+      id: 4271602451 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
 

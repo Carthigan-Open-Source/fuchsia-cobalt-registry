@@ -44,6 +44,7 @@ metric_definitions:
       # - etc.
       #####################################################################
     - report_name: fuchsia_unique_device_up_counts
+      id: 2228126248 # legacy long report_id
       report_type: UNIQUE_N_DAY_ACTIVES
       local_privacy_noise_level: NONE
       window_size:
@@ -58,6 +59,7 @@ metric_definitions:
       # the reporting system.
       #####################################################################
     - report_name: fuchsia_up_ping
+      id: 1074068063 # legacy long report_id
       report_type: SIMPLE_OCCURRENCE_COUNT
       local_privacy_noise_level: NONE
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
@@ -88,6 +90,7 @@ metric_definitions:
       # - boots
       #####################################################################
     - report_name: fuchsia_lifetime_event_counts
+      id: 14219118 # legacy long report_id
       report_type: SIMPLE_OCCURRENCE_COUNT
       local_privacy_noise_level: NONE
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
@@ -100,6 +103,7 @@ metric_definitions:
       # - boot
       #####################################################################
     - report_name: fuchsia_unique_device_lifetime_event_counts
+      id: 560138269 # legacy long report_id
       report_type: UNIQUE_N_DAY_ACTIVES
       local_privacy_noise_level: NONE
       window_size:
@@ -136,10 +140,12 @@ metric_definitions:
       #
       #####################################################################
     - report_name: fuchsia_memory_usage_numeric_aggr_experimental
+      id: 490323763 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [5, 10, 90, 95, 99]
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
     - report_name: fuchsia_memory_usage_histogram_experimental_2
+      id: 2249350189 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
       int_buckets:
@@ -189,10 +195,12 @@ metric_definitions:
       # fuchsia_memory_usage
       #####################################################################
     - report_name: fuchsia_memory_usage_numeric_aggr_experimental
+      id: 490323763 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [5, 10, 90, 95, 99]
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
     - report_name: fuchsia_memory_usage_histogram_experimental
+      id: 57178942 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
       int_buckets:
@@ -232,10 +240,12 @@ metric_definitions:
       # fuchsia_cpu_usage
       #####################################################################
     - report_name: fuchsia_cpu_percentage_numeric_aggr_experimental
+      id: 3690145731 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [5, 10, 90, 95, 99]
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
     - report_name: fuchsia_cpu_percentage_histogram_experimental
+      id: 1375790990 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
       int_buckets:
@@ -273,6 +283,7 @@ metric_definitions:
       # for updates at least once every 2 weeks.
       #####################################################################
     - report_name: fuchsia_uptime_hourly_bucket_counts
+      id: 3731123077 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       int_buckets:
         linear:
@@ -290,6 +301,7 @@ metric_definitions:
       # every 2 weeks.
       #####################################################################
     - report_name: fuchsia_uptime_daily_bucket_counts
+      id: 3715674597 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       int_buckets:
         linear:
@@ -307,6 +319,7 @@ metric_definitions:
       # more on a given day.
       #####################################################################
     - report_name: fuchsia_uptime_per_device_max
+      id: 3666699243 # legacy long report_id
       report_type: PER_DEVICE_NUMERIC_STATS
       aggregation_type: MAX
       window_size:
@@ -332,6 +345,7 @@ metric_definitions:
       step_size: 1
   reports:
     - report_name: fuchsia_temperature_histogram_experimental
+      id: 1340833861 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
   meta_data:

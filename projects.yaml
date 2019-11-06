@@ -1,26 +1,38 @@
+##
+## Note about project IDs: Previously Cobalt used project_ids hashed from the project name
+## which is why some of the project IDs are many digits long. From now own Cobalt is using
+## manually specified project IDs and so all newly specified project IDs should be small
+## positive integers chosen successively.
+##
+
 - customer_name:      cobalt_internal
   # Customer ID MaxInt32 is reserved for cobalt-internal metrics
   customer_id:        2147483647
+  # Next project ID: 1
   projects:
 
 ################################################################################
 # Cobalt Internal Projects
 ################################################################################
     - name:           metrics
+      project_id:     205836624 # legacy long project_id
       contact:        tq-cobalt-core@google.com
       cobalt_version: 1
 
 - customer_name:      fuchsia
   customer_id:        1
+  # Next project ID: 1
   projects:
 
 ################################################################################
 # Fuchsia Test Projects
 ################################################################################
     - name:           prober
+      project_id:     929352809 # legacy long project_id
       contact:        tq-cobalt-core@google.com
       cobalt_version: 1
     - name:           test_app2
+      project_id:     657579885 # legacy long project_id
       contact:        tq-cobalt-core@google.com
       cobalt_version: 1
 
@@ -28,41 +40,54 @@
 # Fuchsia Projects
 ################################################################################
     - name:           bluetooth
+      project_id:     2322225253 # legacy long project_id
       cobalt_version: 1
       contact:        tq-sapphire@google.com
     - name:           connectivity_wlan
+      project_id:     3708719327 # legacy long project_id
       cobalt_version: 1
       contact:        tq-connectivity-eng@google.com
     - name:           feedback
+      project_id:     4228153068 # legacy long project_id
       cobalt_version: 1
       contact:        tq-feedback-eng@google.com
     - name:           frame_metrics
+      project_id:     2820332838 # legacy long project_id
       cobalt_version: 1
       contact:        tq-performance@google.com
     - name:           fuchsia_ledger
+      project_id:     1672220376 # legacy long project_id
       contact:        tq-ledger-team@google.com
       cobalt_version: 1
     - name:           fuchsia_system_metrics
       contact:        tq-cobalt-core@google.com
+      project_id:     1334068210 # legacy long project_id
       cobalt_version: 1
     - name:           local_storage
+      project_id:     3676913920 # legacy long project_id
       cobalt_version: 1
       contact:        tq-local-storage@google.com
     - name:           managed_os
+      project_id:     285903809 # legacy long project_id
       cobalt_version: 1
       contact:        tq-mos-team@google.com
     - name:           media
+      project_id:     3142410971 # legacy long project_id
       cobalt_version: 1
       contact:        tq-media@google.com
     - name:           memory
+      project_id:     3509424520 # legacy long project_id
       cobalt_version: 1
       contact:        davemoore@google.com
     - name:           modular
+      project_id:     2165403525 # legacy long project_id
       cobalt_version: 1
       contact:        tq-modular-team@google.com
     - name:           session_framework
+      project_id:     2550112954 # legacy long project_id
       cobalt_version: 1
       contact:        tq-sfw-team@google.com
     - name:           software_delivery
+      project_id:     4247972873 # legacy long project_id
       cobalt_version: 1
       contact:        tq-sw-delivery-team@google.com

@@ -34,6 +34,7 @@ metric_definitions:
     # of that session, for each day.
     #########################################################################################
     - report_name: session_launch_time_stats
+      id: 2574629561 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
   meta_data:
@@ -65,6 +66,7 @@ metric_definitions:
     # of that element, for each day.
     #########################################################################################
     - report_name: element_launch_time_stats
+      id: 3858855329 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
   meta_data:

@@ -26,6 +26,7 @@ metric_definitions:
     # device was streaming A2DP audio during a day
     #####################################################################
     - report_name: a2dp_number_of_seconds_streamed_per_device
+      id: 907749939 # legacy long report_id
       report_type: PER_DEVICE_NUMERIC_STATS
       window_size:
         - 1
@@ -38,6 +39,7 @@ metric_definitions:
     # entire fleet of devices.
     #####################################################################
     - report_name: a2dp_number_of_seconds_streamed_across_fleet
+      id: 4222352731 # legacy long report_id
       report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
 
@@ -49,6 +51,7 @@ metric_definitions:
     # all connections across all devices in the fleet.
     #####################################################################
     - report_name: a2dp_number_of_seconds_streamed_per_connection
+      id: 1905417537 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       int_buckets:
         exponential:
@@ -83,6 +86,7 @@ metric_definitions:
     # microseconds a device was streaming A2DP audio during a day
     #####################################################################
     - report_name: a2dp_number_of_microseconds_streamed_per_device
+      id: 2308272805 # legacy long report_id
       report_type: PER_DEVICE_NUMERIC_STATS
       window_size:
         - 1
@@ -95,6 +99,7 @@ metric_definitions:
     # the entire fleet of devices.
     #####################################################################
     - report_name: a2dp_number_of_microseconds_streamed_across_fleet
+      id: 3252211513 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
 
@@ -106,6 +111,7 @@ metric_definitions:
     # of all connections across all devices in the fleet.
     #####################################################################
     - report_name: a2dp_number_of_microseconds_streamed_per_connection
+      id: 1042839007 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       int_buckets:
         exponential:
@@ -147,6 +153,7 @@ metric_definitions:
     # peer when an A2DP connection is initiated
     #####################################################################
     - report_name: a2dp_codec_availability
+      id: 125264903 # legacy long report_id
       report_type: SIMPLE_OCCURRENCE_COUNT
       local_privacy_noise_level: NONE
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
@@ -181,6 +188,7 @@ metric_definitions:
     # pairing requests initiated.
     #####################################################################
     - report_name: pairing_frequency_by_method
+      id: 1812798440 # legacy long report_id
       report_type: SIMPLE_OCCURRENCE_COUNT
       local_privacy_noise_level: NONE
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
@@ -223,6 +231,7 @@ metric_definitions:
     # pairing requests initiated.
     #####################################################################
     - report_name: pairing_result_frequency_by_result_reason
+      id: 961937957 # legacy long report_id
       report_type: SIMPLE_OCCURRENCE_COUNT
       local_privacy_noise_level: NONE
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
@@ -252,6 +261,7 @@ metric_definitions:
         1: "False"
   reports:
     - report_name: l2cap_open_channel_frequency_by_type
+      id: 637549880 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
@@ -287,6 +297,7 @@ metric_definitions:
     # peer when an A2DP connection is initiated
     #####################################################################
     - report_name: a2dp_remote_codec_availability
+      id: 1101478648 # legacy long report_id
       report_type: SIMPLE_OCCURRENCE_COUNT
       local_privacy_noise_level: NONE
   meta_data:

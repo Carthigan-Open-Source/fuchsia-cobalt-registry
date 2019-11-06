@@ -29,6 +29,7 @@ metric_definitions:
     # A fleet-wide histogram of RSNA delays, in microseconds.
     ############################################################################
     - report_name: rsna_delay_histogram
+      id: 1630125616 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       int_buckets:
         linear:
@@ -64,6 +65,7 @@ metric_definitions:
     # A fleet-wide histogram of association delays, in microseconds.
     ############################################################################
     - report_name: association_delay_histogram
+      id: 3649901329 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       int_buckets:
         linear:
@@ -92,6 +94,7 @@ metric_definitions:
     # A fleet-wide histogram of scan delays, in microseconds.
     ############################################################################
     - report_name: scan_delay_histogram
+      id: 281019261 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       int_buckets:
         linear:
@@ -130,6 +133,7 @@ metric_definitions:
     # support for metrics of type EVENT_COUNT is added.
     ############################################################################
     - report_name: dispatcher_packet_counts_fleetwide_sum
+      id: 3067369612 # legacy long report_id
       report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
@@ -162,6 +166,7 @@ metric_definitions:
     # Fleet-wide histogram of the client association RSSI in dBm.
     ############################################################################
     - report_name: client_assoc_rssi_fleetwide_histogram
+      id: 2462539721 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
@@ -194,6 +199,7 @@ metric_definitions:
     # Fleet-wide histogram of the client beacon RSSI in dBm.
     ############################################################################
     - report_name: client_beacon_rssi_fleetwide_histogram
+      id: 879167428 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
@@ -245,6 +251,7 @@ metric_definitions:
     # A fleet-wide histogram of scan delays, in microseconds.
     ############################################################################
     - report_name: connection_delay_histogram
+      id: 1865897390 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       int_buckets:
         linear:
@@ -280,6 +287,7 @@ metric_definitions:
     # support for metrics of type EVENT_COUNT is added.
     ############################################################################
     - report_name: mlme_rx_tx_frame_counts_fleetwide_sum
+      id: 1893401689 # legacy long report_id
       report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
@@ -312,6 +320,7 @@ metric_definitions:
     # support for metrics of type EVENT_COUNT (or SIZE) is added.
     ############################################################################
     - report_name: mlme_rx_tx_frame_bytes_fleetwide_sum
+      id: 3808203134 # legacy long report_id
       report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
@@ -339,6 +348,7 @@ metric_definitions:
     # A fleet-wide histogram of count of neighbor networks found, for each type.
     ############################################################################
     - report_name: neighbor_networks_count_histogram
+      id: 3606397704 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       int_buckets:
         linear:
@@ -378,6 +388,7 @@ metric_definitions:
     # support for metrics of type EVENT_COUNT is added.
     ############################################################################
     - report_name: neighbor_networks_wlan_standards_count_fleetwide_sum
+      id: 1666098325 # legacy long report_id
       report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     ############################################################################
@@ -387,6 +398,7 @@ metric_definitions:
     # standard.
     ############################################################################
     - report_name: neighbor_networks_wlan_standards_count_histogram
+      id: 2820204886 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       int_buckets:
         linear:
@@ -419,6 +431,7 @@ metric_definitions:
     # primary channel.
     ############################################################################
     - report_name: neighbor_networks_primary_channels_count_fleetwide_sum
+      id: 2342797783 # legacy long report_id
       report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   meta_data:
@@ -437,6 +450,7 @@ metric_definitions:
   metric_type: EVENT_COUNT
   reports:
     - report_name: connection_attempts
+      id: 3217187570 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
@@ -487,6 +501,7 @@ metric_definitions:
         7: Band5Ghz
   reports:
     - report_name: connection_attempts
+      id: 3217187570 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
@@ -511,12 +526,14 @@ metric_definitions:
         2: Failed
   reports:
     - report_name: connection_result
+      id: 1838796699 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       # Last updated: July 19, 2019 version of https://linuxnet.ca/ieee/oui/nmap-mac-prefixes
       # Command: `awk '{print $1}' nmap-mac-prefixes.txt > ouis.txt`
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
     - report_name: connection_result_per_device_with_board_product
+      id: 3381230870 # legacy long report_id
       report_type: PER_DEVICE_NUMERIC_STATS
       aggregation_type: SUM
       window_size:
@@ -524,6 +541,7 @@ metric_definitions:
         - 7
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     - report_name: connection_result_per_device_global
+      id: 915145966 # legacy long report_id
       report_type: PER_DEVICE_NUMERIC_STATS
       aggregation_type: SUM
       window_size:
@@ -556,6 +574,7 @@ metric_definitions:
       event_codes: *channel_bands
   reports:
     - report_name: connection_result_post_network_selection
+      id: 36500028 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
@@ -591,6 +610,7 @@ metric_definitions:
         11: "0"
   reports:
     - report_name: connection_result_per_rssi
+      id: 3112173207 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
@@ -621,6 +641,7 @@ metric_definitions:
       event_codes: *yes_no
   reports:
     - report_name: connection_failure
+      id: 2546121118 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
@@ -649,10 +670,12 @@ metric_definitions:
         4: MoreThanFive
   reports:
     - report_name: successive_connection_failure
+      id: 3420468088 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
     - report_name: successive_connection_failure_per_device
+      id: 1706369125 # legacy long report_id
       report_type: PER_DEVICE_NUMERIC_STATS
       aggregation_type: SUM
       window_size:
@@ -696,10 +719,12 @@ metric_definitions:
         2: DifferentCauses
   reports:
     - report_name: successive_connection_failure_breakdown
+      id: 510819356 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
     - report_name: successive_connection_failure_breakdown_per_device
+      id: 4283468857 # legacy long report_id
       report_type: PER_DEVICE_NUMERIC_STATS
       aggregation_type: SUM
       window_size:
@@ -736,6 +761,7 @@ metric_definitions:
         1: Connected
   reports:
     - report_name: scan_result
+      id: 3690927558 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
@@ -765,6 +791,7 @@ metric_definitions:
       event_codes: *client_state_during_scan
   reports:
     - report_name: scan_failure
+      id: 1566555801 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
@@ -789,6 +816,7 @@ metric_definitions:
         3: InternalError
   reports:
     - report_name: network_selection_failure
+      id: 1524481705 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
@@ -824,6 +852,7 @@ metric_definitions:
         13: BipCmac256
   reports:
     - report_name: numeric_aggregation
+      id: 1233664577 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
@@ -859,6 +888,7 @@ metric_definitions:
         13: FtEapSha384
   reports:
     - report_name: numeric_aggregation
+      id: 1233664577 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
@@ -881,6 +911,7 @@ metric_definitions:
       event_codes: *dot11_ciphers
   reports:
     - report_name: numeric_aggregation
+      id: 1233664577 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
@@ -923,6 +954,7 @@ metric_definitions:
         2: Gcmp256
   reports:
     - report_name: numeric_aggregation
+      id: 1233664577 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
@@ -955,6 +987,7 @@ metric_definitions:
       event_codes: *protections
   reports:
     - report_name: authentication_failure
+      id: 1788679658 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
@@ -979,6 +1012,7 @@ metric_definitions:
       event_codes: *channel_bands
   reports:
     - report_name: authentication_failure_per_rssi
+      id: 271540892 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
@@ -1010,6 +1044,7 @@ metric_definitions:
       event_codes: *protections
   reports:
     - report_name: association_failure
+      id: 977264429 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
@@ -1034,6 +1069,7 @@ metric_definitions:
       event_codes: *channel_bands
   reports:
     - report_name: association_failure_per_rssi
+      id: 1605532061 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
@@ -1057,6 +1093,7 @@ metric_definitions:
                                  # are invalid.
   reports:
     - report_name: establish_rsna_failure
+      id: 4155328192 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
@@ -1083,6 +1120,7 @@ metric_definitions:
         3: InternalError
   reports:
     - report_name: numeric_aggregation
+      id: 1233664577 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
@@ -1164,6 +1202,7 @@ metric_definitions:
         52: MessageSpecificError
   reports:
     - report_name: numeric_aggregation
+      id: 1233664577 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
@@ -1206,6 +1245,7 @@ metric_definitions:
         11: InvalidIv
   reports:
     - report_name: numeric_aggregation
+      id: 1233664577 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
@@ -1235,6 +1275,7 @@ metric_definitions:
       event_codes: *yes_no
   reports:
     - report_name: numeric_aggregation
+      id: 1233664577 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
@@ -1252,14 +1293,17 @@ metric_definitions:
   metric_type: ELAPSED_TIME
   reports:
     - report_name: connection_setup_time
+      id: 3596613501 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
     - report_name: connection_setup_time_per_board
+      id: 1238679264 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [BOARD_NAME]
     - report_name: connection_time_per_product
+      id: 891273003 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [PRODUCT_NAME]
@@ -1281,14 +1325,17 @@ metric_definitions:
       event_codes: *connection_result
   reports:
     - report_name: connection_setup_time_per_result
+      id: 1742122531 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
     - report_name: connection_setup_time_per_result_per_board
+      id: 4217191086 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [BOARD_NAME]
     - report_name: connection_setup_time_per_result_per_product
+      id: 3582333459 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [PRODUCT_NAME]
@@ -1307,14 +1354,17 @@ metric_definitions:
   metric_type: ELAPSED_TIME
   reports:
     - report_name: connection_setup_time_without_scan
+      id: 3217172420 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
     - report_name: connection_setup_time_without_scan_per_board
+      id: 1610218473 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [BOARD_NAME]
     - report_name: connection_setup_time_without_scan_per_product
+      id: 1423966084 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [PRODUCT_NAME]
@@ -1335,14 +1385,17 @@ metric_definitions:
       event_codes: *connection_result
   reports:
     - report_name: connection_setup_time_without_scan_per_result
+      id: 1083835692 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
     - report_name: connection_setup_time_without_scan_per_result_per_board
+      id: 738165761 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [BOARD_NAME]
     - report_name: connection_setup_time_without_scan_per_result_per_product
+      id: 649604188 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [PRODUCT_NAME]
@@ -1363,14 +1416,17 @@ metric_definitions:
       event_codes: *rssis
   reports:
     - report_name: connection_setup_time_without_scan_per_rssi
+      id: 2712933562 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
     - report_name: connection_setup_time_without_scan_per_rssi_per_board
+      id: 2233955111 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [BOARD_NAME]
     - report_name: connection_setup_time_without_scan_per_rssi_per_product
+      id: 747929490 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [PRODUCT_NAME]
@@ -1390,14 +1446,17 @@ metric_definitions:
   metric_type: ELAPSED_TIME
   reports:
     - report_name: scan_time
+      id: 2103079462 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
     - report_name: scan_time_per_board
+      id: 3287395355 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [BOARD_NAME]
     - report_name: scan_time_per_product
+      id: 4052576950 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [PRODUCT_NAME]
@@ -1418,14 +1477,17 @@ metric_definitions:
       event_codes: *scan_result
   reports:
     - report_name: scan_time_per_result
+      id: 3799526582 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
     - report_name: scan_time_per_result_per_board
+      id: 3151153355 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [BOARD_NAME]
     - report_name: scan_time_per_result_per_product
+      id: 2027286534 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [PRODUCT_NAME]
@@ -1446,14 +1508,17 @@ metric_definitions:
       event_codes: *scan_types
   reports:
     - report_name: scan_time_per_scan_type
+      id: 2060382845 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
     - report_name: scan_time_per_scan_type_per_board
+      id: 75698656 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [BOARD_NAME]
     - report_name: scan_time_per_scan_type_per_product
+      id: 1415207957 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [PRODUCT_NAME]
@@ -1475,14 +1540,17 @@ metric_definitions:
       event_codes: *yes_no
   reports:
     - report_name: scan_time_per_join_or_discovery
+      id: 1189236244 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
     - report_name: scan_time_per_join_or_discovery_per_board
+      id: 3346484441 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [BOARD_NAME]
     - report_name: scan_time_per_join_or_discovery_per_product
+      id: 586220564 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [PRODUCT_NAME]
@@ -1503,14 +1571,17 @@ metric_definitions:
       event_codes: *client_state_during_scan
   reports:
     - report_name: scan_time_per_client_state
+      id: 1462067566 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
     - report_name: scan_time_per_client_state_per_board
+      id: 2660012883 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [BOARD_NAME]
     - report_name: scan_time_per_client_state_per_product
+      id: 545354126 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [PRODUCT_NAME]
@@ -1529,14 +1600,17 @@ metric_definitions:
   metric_type: ELAPSED_TIME
   reports:
     - report_name: authentication_time
+      id: 1752568727 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
     - report_name: authentication_time_per_board
+      id: 594652458 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [BOARD_NAME]
     - report_name: authentication_time_per_product
+      id: 1973850863 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [PRODUCT_NAME]
@@ -1557,14 +1631,17 @@ metric_definitions:
       event_codes: *rssis
   reports:
     - report_name: authentication_time_per_rssi
+      id: 824656227 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
     - report_name: authentication_time_per_rssi_per_board
+      id: 2327793134 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [BOARD_NAME]
     - report_name: authentication_time_per_rssi_per_product
+      id: 3031088979 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [PRODUCT_NAME]
@@ -1582,14 +1659,17 @@ metric_definitions:
   metric_type: ELAPSED_TIME
   reports:
     - report_name: association_time
+      id: 2015583722 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
     - report_name: association_time_per_board
+      id: 3143400759 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [BOARD_NAME]
     - report_name: association_time_per_product
+      id: 4232936898 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [PRODUCT_NAME]
@@ -1610,14 +1690,17 @@ metric_definitions:
       event_codes: *rssis
   reports:
     - report_name: association_time_per_rssi
+      id: 3701848732 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
     - report_name: association_time_per_rssi_per_board
+      id: 3388825681 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [BOARD_NAME]
     - report_name: association_time_per_rssi_per_product
+      id: 128724172 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [PRODUCT_NAME]
@@ -1637,14 +1720,17 @@ metric_definitions:
   metric_dimensions:
   reports:
     - report_name: establish_rsna_time
+      id: 1092506449 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
     - report_name: establish_rsna_time_per_board
+      id: 2073312476 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [BOARD_NAME]
     - report_name: establish_rsna_time_per_product
+      id: 1357126769 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [PRODUCT_NAME]
@@ -1665,14 +1751,17 @@ metric_definitions:
       event_codes: *rssis
   reports:
     - report_name: establish_rsna_time_per_rssi
+      id: 19595201 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
     - report_name: establish_rsna_time_per_rssi_per_board
+      id: 346901228 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [BOARD_NAME]
     - report_name: establish_rsna_time_per_rssi_per_product
+      id: 2044426145 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [PRODUCT_NAME]
@@ -1693,14 +1782,17 @@ metric_definitions:
   metric_type: ELAPSED_TIME
   reports:
     - report_name: numeric_aggregation
+      id: 1233664577 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
     - report_name: numeric_aggregation_per_board
+      id: 3648821612 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [BOARD_NAME]
     - report_name: numeric_aggregation_per_product
+      id: 2605427233 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [PRODUCT_NAME]
@@ -1720,14 +1812,17 @@ metric_definitions:
   metric_type: ELAPSED_TIME
   reports:
     - report_name: connection_queued_time
+      id: 1536125649 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
     - report_name: connection_queued_time_per_board
+      id: 4127903836 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [BOARD_NAME]
     - report_name: connection_queued_time_per_product
+      id: 886152177 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: [PRODUCT_NAME]
@@ -1753,6 +1848,7 @@ metric_definitions:
   metric_type: ELAPSED_TIME
   reports:
     - report_name: numeric_aggregation
+      id: 1233664577 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
@@ -1780,6 +1876,7 @@ metric_definitions:
         1: Drop
   reports:
     - report_name: numeric_aggregation
+      id: 1233664577 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       percentiles: [90, 95, 99]
       system_profile_field: []
@@ -1812,9 +1909,11 @@ metric_definitions:
         10: ConnectedThreeDays
   reports:
     - report_name: connection_count_by_duration
+      id: 1341197894 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: connection_count_by_duration_per_device
+      id: 3748489403 # legacy long report_id
       report_type: PER_DEVICE_NUMERIC_STATS
       aggregation_type: SUM
       window_size:
@@ -1848,6 +1947,7 @@ metric_definitions:
       event_codes: *rssis
   reports:
     - report_name: lost_connection_count
+      id: 2393361650 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       candidate_file: fuchsia/connectivity_wlan/ouis.txt
@@ -1877,6 +1977,7 @@ metric_definitions:
       max_event_code: 10
   reports:
     - report_name: unique_n_day_actives
+      id: 2596147864 # legacy long report_id
       report_type: UNIQUE_N_DAY_ACTIVES
       local_privacy_noise_level: NONE
       window_size:

@@ -26,6 +26,7 @@ metric_definitions:
     # Exponential histogram starting from 1ms to 1048576ms (about 17min)
     #####################################################################
     - report_name: update_check_response_timing_histogram
+      id: 1631481055 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       int_buckets:
         exponential:
@@ -59,6 +60,7 @@ metric_definitions:
     # Exponential histogram starting from 1 seconds to 12.13 days.
     #####################################################################
     - report_name: update_check_interval_histogram
+      id: 454244994 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       int_buckets:
         exponential:
@@ -93,6 +95,7 @@ metric_definitions:
     # Exponential histogram starting from 10 seconds to 170 minutes.
     #####################################################################
     - report_name: update_duration_histogram
+      id: 4031733934 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       int_buckets:
         exponential:
@@ -126,6 +129,7 @@ metric_definitions:
     # Exponential histogram starting from 10 seconds to 121 days.
     #####################################################################
     - report_name: update_duration_from_first_seen_histogram
+      id: 4083657128 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       int_buckets:
         exponential:
@@ -163,6 +167,7 @@ metric_definitions:
     # Occurrence count for each failure reason.
     #####################################################################
     - report_name: update_check_failure_reason_count
+      id: 14257767 # legacy long report_id
       report_type: SIMPLE_OCCURRENCE_COUNT
       local_privacy_noise_level: NONE
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
@@ -190,6 +195,7 @@ metric_definitions:
     # Exponential histogram starting from 1 to 1024.
     #####################################################################
     - report_name: update_check_retries_histogram
+      id: 3306701443 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       int_buckets:
         exponential:
@@ -222,6 +228,7 @@ metric_definitions:
     # Exponential histogram starting from 1 to 1024.
     #####################################################################
     - report_name: attempts_to_succeed_histogram
+      id: 2840086323 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       int_buckets:
         exponential:
@@ -256,6 +263,7 @@ metric_definitions:
     # Exponential histogram starting from 1 seconds to 12.13 days.
     #####################################################################
     - report_name: waited_for_reboot_duration_histogram
+      id: 97126065 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       int_buckets:
         exponential:
@@ -289,6 +297,7 @@ metric_definitions:
     # Exponential histogram starting from 1 to 1024.
     #####################################################################
     - report_name: failed_boot_attempts_histogram
+      id: 3468066989 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       int_buckets:
         exponential:

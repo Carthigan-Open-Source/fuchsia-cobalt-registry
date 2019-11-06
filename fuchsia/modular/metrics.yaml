@@ -32,6 +32,7 @@ metric_definitions:
     # fleet, for each day.
     #####################################################################
     - report_name: modular_lifetime_event_counts
+      id: 1039746643 # legacy long report_id
       report_type: SIMPLE_OCCURRENCE_COUNT
       # Don't add any noise to observations. Report exact counts.
       local_privacy_noise_level: NONE
@@ -65,6 +66,7 @@ metric_definitions:
     # of that module in the fleet, for each day.
     #####################################################################
     - report_name: module_launch_time_stats
+      id: 3123328019 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       # A file listing the module urls which may be logged as the
       # |component| field of an ElapsedTimeEvent for this report.
@@ -97,6 +99,7 @@ metric_definitions:
     # Statistics of the story launch time across the fleet, for each day.
     #####################################################################
     - report_name: module_launch_time_stats
+      id: 3123328019 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
   meta_data:
@@ -127,6 +130,7 @@ metric_definitions:
     # the fleet, for each session agent, for each day.
     #####################################################################
     - report_name: session_agent_event_count_stats
+      id: 957282360 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       # A file listing the module urls which may be logged as the
       # |component| field of a CountEvent for this report.

@@ -32,6 +32,7 @@ metric_definitions:
       step_size: 5     # 0.5 millisec
   reports:
     - report_name: scenic_latch_to_actual_presentation_histogram
+      id: 399182032 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
   meta_data:
@@ -61,6 +62,7 @@ metric_definitions:
       step_size: 5     # 0.5 millisec
   reports:
     - report_name: scenic_render_time_histogram
+      id: 2034434512 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, ARCH, SYSTEM_VERSION, OS, CHANNEL]
   meta_data:

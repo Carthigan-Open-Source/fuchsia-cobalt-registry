@@ -28,6 +28,7 @@ metric_definitions:
       max_event_code: 200
   reports:
     - report_name: "logger_calls_count"
+      id: 2752717923 # legacy long report_id
       report_type: SIMPLE_OCCURRENCE_COUNT
       local_privacy_noise_level: NONE
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
@@ -56,6 +57,7 @@ metric_definitions:
         3: Valid    # SetChannel was called with something else.
   reports:
     - report_name: "set_channel_called_count_per_device"
+      id: 2249694334 # legacy long report_id
       report_type: PER_DEVICE_NUMERIC_STATS
       window_size: [1]
       aggregation_type: SUM
@@ -84,11 +86,13 @@ metric_definitions:
         2: Succeeded
   reports:
     - report_name: "per_device_bytes_uploaded_count"
+      id: 909311638 # legacy long report_id
       report_type: PER_DEVICE_NUMERIC_STATS
       window_size: [1]
       aggregation_type: SUM
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     - report_name: "per_device_bytes_uploaded_histogram"
+      id: 3585902129 # legacy long report_id
       report_type: PER_DEVICE_HISTOGRAM
       int_buckets:
         linear:
@@ -122,12 +126,14 @@ metric_definitions:
         2: Succeeded
   reports:
     - report_name: "per_project_bytes_stored_count"
+      id: 457329306 # legacy long report_id
       report_type: PER_DEVICE_NUMERIC_STATS
       window_size: [1]
       aggregation_type: SUM
       candidate_file: cobalt_internal/metrics/project_list.txt
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     - report_name: "per_project_bytes_stored_histogram"
+      id: 66121589 # legacy long report_id
       report_type: PER_DEVICE_HISTOGRAM
       int_buckets:
         linear:
@@ -158,12 +164,14 @@ metric_definitions:
       event_codes: *cobalt_logger_method_list
   reports:
     - report_name: per_project_logger_calls_made_count
+      id: 722094259 # legacy long report_id
       report_type: PER_DEVICE_NUMERIC_STATS
       window_size: [1]
       aggregation_type: SUM
       candidate_file: cobalt_internal/metrics/project_list.txt
       system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     - report_name: per_project_logger_calls_made_histogram
+      id: 442710744 # legacy long report_id
       report_type: PER_DEVICE_HISTOGRAM
       int_buckets:
         linear:
@@ -191,10 +199,12 @@ metric_definitions:
   metric_type: EVENT_COUNT
   reports:
     - report_name: inaccurate_clock_events_cached_count
+      id: 1576071636 # legacy long report_id
       report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
       candidate_file: cobalt_internal/metrics/project_list.txt
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
     - report_name: inaccurate_clock_events_cached_per_device_count
+      id: 2798016925 # legacy long report_id
       report_type: PER_DEVICE_NUMERIC_STATS
       window_size: [1]
       aggregation_type: SUM
@@ -217,10 +227,12 @@ metric_definitions:
   metric_type: EVENT_COUNT
   reports:
     - report_name: inaccurate_clock_events_dropped_count
+      id: 4212632604 # legacy long report_id
       report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
       candidate_file: cobalt_internal/metrics/project_list.txt
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
     - report_name: inaccurate_clock_events_dropped_per_device_count
+      id: 911321925 # legacy long report_id
       report_type: PER_DEVICE_NUMERIC_STATS
       window_size: [1]
       aggregation_type: SUM
@@ -254,6 +266,7 @@ metric_definitions:
         2: Succeeded
   reports:
     - report_name: "per_project_bytes_uploaded_histogram_0_5_20"
+      id: 726514302 # legacy long report_id
       report_type: PER_DEVICE_HISTOGRAM
       int_buckets:
         linear:
@@ -265,6 +278,7 @@ metric_definitions:
       candidate_file: cobalt_internal/metrics/project_list.txt
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
     - report_name: "per_project_bytes_uploaded_histogram_0_500_20"
+      id: 4265629286 # legacy long report_id
       report_type: PER_DEVICE_HISTOGRAM
       int_buckets:
         linear:

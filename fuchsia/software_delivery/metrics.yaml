@@ -30,9 +30,11 @@ metric_definitions:
       max_event_code: 23
   reports:
     - report_name: system_up_to_date_counts
+      id: 3897546620 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
     - report_name: system_up_to_date_per_device_count
+      id: 2703326378 # legacy long report_id
       report_type: PER_DEVICE_NUMERIC_STATS
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
       window_size:
@@ -60,6 +62,7 @@ metric_definitions:
       max_event_code: 23
   reports:
     - report_name: ota_start_counts
+      id: 276244619 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       # The |component| string is used to capture the target build version
       candidate_file: fuchsia/software_delivery/build_versions.txt
@@ -101,6 +104,7 @@ metric_definitions:
         4: error_networking
   reports:
     - report_name: ota_result_attempts_histogram
+      id: 1235984927 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       # The |component| string is used to capture the target build version
       candidate_file: fuchsia/software_delivery/build_versions.txt
@@ -111,6 +115,7 @@ metric_definitions:
           num_buckets: 100
           step_size: 1
     - report_name: ota_result_attempts
+      id: 1004304452 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       # The |component| string is used to capture the target build version
       candidate_file: fuchsia/software_delivery/build_versions.txt
@@ -145,6 +150,7 @@ metric_definitions:
       event_codes: *ota_result_status_codes
   reports:
     - report_name: ota_result_duration_histogram
+      id: 845188937 # legacy long report_id
       report_type: INT_RANGE_HISTOGRAM
       # The |component| string is used to capture the target build version
       candidate_file: fuchsia/software_delivery/build_versions.txt
@@ -155,6 +161,7 @@ metric_definitions:
           num_buckets: 100
           step_size: 500
     - report_name: ota_result_duration__stats
+      id: 3514494109 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       # The |component| string is used to capture the target build version
       candidate_file: fuchsia/software_delivery/build_versions.txt
@@ -187,6 +194,7 @@ metric_definitions:
       event_codes: *ota_result_status_codes
   reports:
     - report_name: ota_result_free_space_delta_stats
+      id: 4160859516 # legacy long report_id
       report_type: NUMERIC_AGGREGATION
       # The |component| string is used to capture the target build version
       candidate_file: fuchsia/software_delivery/build_versions.txt
