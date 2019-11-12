@@ -1,68 +1,68 @@
-- customer_name: cobalt_internal
+- customer_name:      cobalt_internal
   # Customer ID MaxInt32 is reserved for cobalt-internal metrics
-  customer_id: 2147483647
+  customer_id:        2147483647
   projects:
 
 ################################################################################
 # Cobalt Internal Projects
 ################################################################################
-    - name: metrics
-      contact: tq-cobalt-core@google.com
+    - name:           metrics
+      contact:        tq-cobalt-core@google.com
       cobalt_version: 1
 
-- customer_name: fuchsia
-  customer_id: 1
+- customer_name:      fuchsia
+  customer_id:        1
   projects:
 
 ################################################################################
 # Fuchsia Test Projects
 ################################################################################
-    - name: prober
-      contact: tq-cobalt-core@google.com
+    - name:           prober
+      contact:        tq-cobalt-core@google.com
       cobalt_version: 1
-    - name: test_app2
-      contact: tq-cobalt-core@google.com
+    - name:           test_app2
+      contact:        tq-cobalt-core@google.com
       cobalt_version: 1
 
 ################################################################################
 # Fuchsia Projects
 ################################################################################
-    - name: bluetooth
+    - name:           bluetooth
       cobalt_version: 1
-      contact: tq-sapphire@google.com
-    - name: connectivity_wlan
+      contact:        tq-sapphire@google.com
+    - name:           connectivity_wlan
       cobalt_version: 1
-      contact:  tq-connectivity-eng@google.com
-    - name: feedback
+      contact:        tq-connectivity-eng@google.com
+    - name:           feedback
       cobalt_version: 1
-      contact:  tq-feedback-eng@google.com
-    - name: frame_metrics
+      contact:        tq-feedback-eng@google.com
+    - name:           frame_metrics
       cobalt_version: 1
-      contact: tq-performance@google.com
-    - name: fuchsia_ledger
-      contact: tq-ledger-team@google.com
+      contact:        tq-performance@google.com
+    - name:           fuchsia_ledger
+      contact:        tq-ledger-team@google.com
       cobalt_version: 1
-    - name: fuchsia_system_metrics
-      contact: tq-cobalt-core@google.com
+    - name:           fuchsia_system_metrics
+      contact:        tq-cobalt-core@google.com
       cobalt_version: 1
-    - name: local_storage
+    - name:           local_storage
       cobalt_version: 1
-      contact: tq-local-storage@google.com
-    - name: managed_os
+      contact:        tq-local-storage@google.com
+    - name:           managed_os
       cobalt_version: 1
-      contact: tq-mos-team@google.com
-    - name: media
+      contact:        tq-mos-team@google.com
+    - name:           media
       cobalt_version: 1
-      contact: tq-media@google.com
-    - name: memory
+      contact:        tq-media@google.com
+    - name:           memory
       cobalt_version: 1
-      contact: davemoore@google.com
-    - name: modular
+      contact:        davemoore@google.com
+    - name:           modular
       cobalt_version: 1
-      contact: tq-modular-team@google.com
-    - name: session_framework
+      contact:        tq-modular-team@google.com
+    - name:           session_framework
       cobalt_version: 1
-      contact: tq-sfw-team@google.com
-    - name: software_delivery
+      contact:        tq-sfw-team@google.com
+    - name:           software_delivery
       cobalt_version: 1
-      contact: tq-sw-delivery-team@google.com
+      contact:        tq-sw-delivery-team@google.com
