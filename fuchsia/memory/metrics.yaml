@@ -37,6 +37,8 @@ metric_definitions:
         19: "Undigested"
         20: "Flutter"
         21: "Fshost"
+        22: "Archivist"
+        23: "Cobalt"
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/11/01"
