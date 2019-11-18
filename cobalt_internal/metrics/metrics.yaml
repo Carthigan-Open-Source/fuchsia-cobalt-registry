@@ -85,12 +85,6 @@ metric_definitions:
         1: Attempted
         2: Succeeded
   reports:
-    - report_name: "per_device_bytes_uploaded_count"
-      id: 909311638 # legacy long report_id
-      report_type: PER_DEVICE_NUMERIC_STATS
-      window_size: [1]
-      aggregation_type: SUM
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     - report_name: "per_device_bytes_uploaded_histogram"
       id: 3585902129 # legacy long report_id
       report_type: PER_DEVICE_HISTOGRAM
@@ -125,13 +119,6 @@ metric_definitions:
         1: Attempted
         2: Succeeded
   reports:
-    - report_name: "per_project_bytes_stored_count"
-      id: 457329306 # legacy long report_id
-      report_type: PER_DEVICE_NUMERIC_STATS
-      window_size: [1]
-      aggregation_type: SUM
-      candidate_file: cobalt_internal/metrics/project_list.txt
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     - report_name: "per_project_bytes_stored_histogram"
       id: 66121589 # legacy long report_id
       report_type: PER_DEVICE_HISTOGRAM
@@ -163,13 +150,6 @@ metric_definitions:
     - dimension: logger_method
       event_codes: *cobalt_logger_method_list
   reports:
-    - report_name: per_project_logger_calls_made_count
-      id: 722094259 # legacy long report_id
-      report_type: PER_DEVICE_NUMERIC_STATS
-      window_size: [1]
-      aggregation_type: SUM
-      candidate_file: cobalt_internal/metrics/project_list.txt
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     - report_name: per_project_logger_calls_made_histogram
       id: 442710744 # legacy long report_id
       report_type: PER_DEVICE_HISTOGRAM
