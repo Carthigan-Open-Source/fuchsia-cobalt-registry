@@ -5,38 +5,6 @@
 metric_definitions:
 
 #####################################################################
-# logger_calls_made
-#
-# This metric will be used to count how much each type of event is logged.
-#####################################################################
-- id: 1
-  metric_name: "logger_calls_made"
-  metric_type: EVENT_OCCURRED
-  metric_dimensions:
-    - dimension: logger_method
-      event_codes: &cobalt_logger_method_list
-        0: Unknown
-        1: LogEvent
-        2: LogEventCount
-        3: LogElapsedTime
-        4: LogFrameRate
-        5: LogMemoryUsage
-        6: LogIntHistogram
-        7: LogString
-        8: LogCustomEvent
-        199: LogCobaltEvents
-      max_event_code: 200
-  reports:
-    - report_name: "logger_calls_count"
-      id: 2752717923 # legacy long report_id
-      report_type: SIMPLE_OCCURRENCE_COUNT
-      local_privacy_noise_level: NONE
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2019/10/30"
-
-#####################################################################
 # set_channel_called
 #
 # Whenever the SetChannel() method from the SystemDataUpdater interface is
@@ -148,7 +116,18 @@ metric_definitions:
   metric_type: EVENT_COUNT
   metric_dimensions:
     - dimension: logger_method
-      event_codes: *cobalt_logger_method_list
+      event_codes: &cobalt_logger_method_list
+        0: Unknown
+        1: LogEvent
+        2: LogEventCount
+        3: LogElapsedTime
+        4: LogFrameRate
+        5: LogMemoryUsage
+        6: LogIntHistogram
+        7: LogString
+        8: LogCustomEvent
+        199: LogCobaltEvents
+      max_event_code: 200
   reports:
     - report_name: per_project_logger_calls_made_histogram
       id: 442710744 # legacy long report_id
@@ -272,3 +251,32 @@ metric_definitions:
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/05/06"
+
+#####################################################################
+# logger_calls_made
+#
+# This metric will be used to count how much each type of event is logged on a device per day. Each
+# time a method from the logger interface is called, an event will be logged with the respective
+# logger_method value and a count of 1.
+#####################################################################
+- id: 9
+  metric_name: "logger_calls_made"
+  metric_type: EVENT_COUNT
+  metric_dimensions:
+    - dimension: logger_method
+      event_codes: *cobalt_logger_method_list
+  reports:
+    - report_name: "per_device_logger_calls_histogram"
+      id: 1
+      report_type: PER_DEVICE_HISTOGRAM
+      int_buckets:
+        linear:
+          floor: 0
+          step_size: 2000  # 2K
+          num_buckets: 20  # max: 40K
+      window_size: [1]
+      aggregation_type: SUM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/11/20"
