@@ -54,7 +54,8 @@ metric_definitions:
         2: Uploaded
         3: Archived
         4: GarbageCollected
-      max_event_code: 4
+        5: Dropped
+      max_event_code: 32
   reports:
       #####################################################################
       # crash_event_counts
