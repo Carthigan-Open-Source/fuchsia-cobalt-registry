@@ -71,7 +71,6 @@
       project_contact: tq-modular-team@google.com
     - project_name:    networking
       project_id:      1
-      cobalt_version:  1
       project_contact: tq-netstack-eng@google.com
     - project_name:    session_framework
       project_id:      2550112954 # legacy long project_id
