@@ -20,7 +20,7 @@ metric_definitions:
   metric_type: EVENT_COUNT
   meta_data:
     max_release_stage: GA
-    expiration_date: "2020/09/06"
+    expiration_date: "2020/12/10"
   reports:
     - report_name: socket_count_max
       id: 1
@@ -58,7 +58,7 @@ metric_definitions:
   metric_type: EVENT_COUNT
   meta_data:
     max_release_stage: GA
-    expiration_date: "2020/09/06"
+    expiration_date: "2020/12/10"
   reports:
     - report_name: sockets_created
       id: 1
@@ -96,7 +96,7 @@ metric_definitions:
   metric_type: EVENT_COUNT
   meta_data:
     max_release_stage: GA
-    expiration_date: "2020/09/06"
+    expiration_date: "2020/12/10"
   reports:
     - report_name: sockets_destroyed
       id: 1
@@ -120,4 +120,116 @@ metric_definitions:
           floor: 0
           num_buckets: 8
           initial_step: 25
+          step_multiplier: 2
+
+#####################################################################
+# packets_sent
+#
+# Count of the number of packets sent in the last period.
+# This will be logged with the same periodicity as the
+# socket_count_max metric.
+#####################################################################
+- id: 4
+  metric_name: packets_sent
+  metric_type: EVENT_COUNT
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/12/10"
+  reports:
+    - report_name: packets_sent
+      id: 1
+      report_type: PER_DEVICE_HISTOGRAM
+      aggregation_type: MAX
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      window_size:
+        - 1
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 16
+          initial_step: 10
+          step_multiplier: 2
+
+#####################################################################
+# packets_received
+#
+# Count of the number of packets received in the last period.
+# This will be logged with the same periodicity as the
+# socket_count_max metric.
+#####################################################################
+- id: 5
+  metric_name: packets_received
+  metric_type: EVENT_COUNT
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/12/10"
+  reports:
+    - report_name: packets_received
+      id: 1
+      report_type: PER_DEVICE_HISTOGRAM
+      aggregation_type: MAX
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      window_size:
+        - 1
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 16
+          initial_step: 10
+          step_multiplier: 2
+
+#####################################################################
+# bytes_sent
+#
+# Count of the number of bytes sent in the last period.
+# This will be logged with the same periodicity as the
+# socket_count_max metric.
+#####################################################################
+- id: 6
+  metric_name: bytes_sent
+  metric_type: EVENT_COUNT
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/12/10"
+  reports:
+    - report_name: bytes_sent
+      id: 1
+      report_type: PER_DEVICE_HISTOGRAM
+      aggregation_type: MAX
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      window_size:
+        - 1
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 16
+          initial_step: 100
+          step_multiplier: 10
+
+#####################################################################
+# bytes_received
+#
+# Count of the number of bytes received in the last period.
+# This will be logged with the same periodicity as the
+# socket_count_max metric.
+#####################################################################
+- id: 7
+  metric_name: bytes_received
+  metric_type: EVENT_COUNT
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/12/10"
+  reports:
+    - report_name: bytes_received
+      id: 1
+      report_type: PER_DEVICE_HISTOGRAM
+      aggregation_type: MAX
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      window_size:
+        - 1
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 16
+          initial_step: 10
           step_multiplier: 2
