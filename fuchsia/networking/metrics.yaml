@@ -233,3 +233,161 @@ metric_definitions:
           num_buckets: 16
           initial_step: 10
           step_multiplier: 2
+
+#####################################################################
+# tcp_connections_established_total
+#
+# Log the number of TCP connections established at the end of last period.
+# This will be logged with the same periodicity as the socket_count_max metric.
+# Such a metric when viewed over-time, would help understand the number of
+# TCP connections that are building up in the system. A build-up can occur
+# due to many long-lived sessions and/or TCP connections waiting to be
+# purged by the stack. Such a wait occurs on passive close, waiting for
+# application to initiate a close and on active close, waiting for certain
+# timeouts to trigger.
+#
+# This is different from the socket_count metric above as the socket close
+# and destruction triggered by the application is independent of the time the
+# TCP connections would actually linger in the stack.
+#####################################################################
+- id: 8
+  metric_name: tcp_connections_established_total
+  metric_type: EVENT_COUNT
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/12/10"
+  reports:
+    - report_name: tcp_connections_established_total
+      id: 1
+      report_type: INT_RANGE_HISTOGRAM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 8
+          initial_step: 25
+          step_multiplier: 2
+    - report_name: tcp_connections_established_total_per_device_max
+      id: 2
+      report_type: PER_DEVICE_HISTOGRAM
+      aggregation_type: MAX
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      window_size:
+        - 1
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 8
+          initial_step: 25
+          step_multiplier: 2
+
+#####################################################################
+# tcp_connections_closed
+#
+# Count the number of established TCP connections that got closed because
+# of passive or active TCP close by the applications in the last period.
+#####################################################################
+- id: 9
+  metric_name: tcp_connections_closed
+  metric_type: EVENT_COUNT
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/12/10"
+  reports:
+    - report_name: tcp_connections_closed
+      id: 1
+      report_type: INT_RANGE_HISTOGRAM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 8
+          initial_step: 25
+          step_multiplier: 2
+    - report_name: tcp_connections_closed_per_device_max
+      id: 2
+      report_type: PER_DEVICE_HISTOGRAM
+      aggregation_type: MAX
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      window_size:
+        - 1
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 8
+          initial_step: 25
+          step_multiplier: 2
+
+#####################################################################
+# tcp_connections_reset
+#
+# Count the number of established TCP connections that got aborted
+# whenever a TCP RST is sent/received by the stack in the last period.
+#####################################################################
+- id: 10
+  metric_name: tcp_connections_reset
+  metric_type: EVENT_COUNT
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/12/10"
+  reports:
+    - report_name: tcp_connections_reset
+      id: 1
+      report_type: INT_RANGE_HISTOGRAM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 8
+          initial_step: 25
+          step_multiplier: 2
+    - report_name: tcp_connections_reset_per_device_max
+      id: 2
+      report_type: PER_DEVICE_HISTOGRAM
+      aggregation_type: MAX
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      window_size:
+        - 1
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 8
+          initial_step: 25
+          step_multiplier: 2
+
+#####################################################################
+# tcp_connections_timed_out
+#
+# Count the number of established TCP connections that got closed
+# because of TCP keepalive timeout expiry in the last period.
+#####################################################################
+- id: 11
+  metric_name: tcp_connections_timed_out
+  metric_type: EVENT_COUNT
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/12/10"
+  reports:
+    - report_name: tcp_connections_timed_out
+      id: 1
+      report_type: INT_RANGE_HISTOGRAM
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 8
+          initial_step: 25
+          step_multiplier: 2
+    - report_name: tcp_connections_timedout_per_device_max
+      id: 2
+      report_type: PER_DEVICE_HISTOGRAM
+      aggregation_type: MAX
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      window_size:
+        - 1
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 8
+          initial_step: 25
+          step_multiplier: 2
