@@ -114,7 +114,6 @@ metric_definitions:
   meta_data:
     max_release_stage: GA
     expiration_date: 2020/08/27
-
 #####################################################################
 # crashpad_errors
 #
@@ -151,3 +150,41 @@ metric_definitions:
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/08/27"
+
+#####################################################################
+# feedback_data_collection_timeout
+#
+# Record the number of times each data collection function times out
+# during feedback data collection.
+# We send an event each time collection of some data times out.
+#####################################################################
+- id: 5
+  metric_name: feedback_data_collection_timeout
+  metric_type: EVENT_OCCURRED
+  metric_dimensions:
+    - dimension: data
+      event_codes:
+        0: Unknown
+        1: SystemLog
+        2: KernelLog
+        3: Screenshot
+        4: Inspect
+        5: Channel
+        6: ProductInfo
+        7: BoardInfo
+      max_event_code: 32
+  reports:
+      #####################################################################
+      # counts
+      #
+      # Count the number of times each data collection funtion times out.
+      #####################################################################
+    - report_name: counts
+      id: 1
+      report_type: SIMPLE_OCCURRENCE_COUNT
+      local_privacy_noise_level: NONE
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2020/08/27"
+
