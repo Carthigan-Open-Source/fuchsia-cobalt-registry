@@ -40,3 +40,42 @@ metric_definitions:
   meta_data:
     max_release_stage: GA
     expiration_date: "2020/12/10"
+
+#####################################################################
+# cache_read
+#
+# Count of times we attempted to read properties from Isolated
+# Persistent Storage. This metric is intended to both:
+# * quantify cache effectiveness, and
+# * help debug cache problems
+#
+# This will be reported once each time that flash_ts service starts.
+# We expect that this will be once per boot. However, if the flash_ts
+# service is terminated (due, e.g., to low-memory conditions), this
+# metric could be reported multiple times for a single boot.
+#####################################################################
+- id: 2
+  metric_name: cache_read
+  metric_type: EVENT_OCCURRED
+  metric_dimensions:
+    - dimension: result
+      event_codes:
+        0: Success
+        1: NotFound
+        2: MiscIoError
+        3: ParseFailure
+      max_event_code: 3
+  reports:
+      #####################################################################
+      # cache_read_counts
+      #
+      # Count of each of the types of cache_read occurrences.
+      #####################################################################
+    - report_name: cache_read_counts
+      id: 1
+      report_type: SIMPLE_OCCURRENCE_COUNT
+      local_privacy_noise_level: NONE
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, SYSTEM_VERSION, CHANNEL]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2021/01/21"
