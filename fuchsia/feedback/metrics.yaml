@@ -8,8 +8,6 @@ metric_definitions:
 # reboot
 #
 # Count of times the system rebooted.
-# Currently we only track crashes and OOMs (Out Of Memory).
-# There is a plan to add additional types.
 # We send the event upon reboot.
 #####################################################################
 - id: 1
@@ -20,12 +18,18 @@ metric_definitions:
       event_codes:
         0: KernelPanic
         1: OOM
-      max_event_code: 1
+        2: Clean
+        3: Cold
+        4: Unknown
+        5: HardwareWatchdog
+        6: SoftwareWatchdog
+        7: Brownout
+      max_event_code: 7
   reports:
       #####################################################################
       # reboot_event_counts
       #
-      # Count of each of the types of reboot occurances.
+      # Count of each of the types of reboot occurrences.
       #####################################################################
     - report_name: reboot_event_counts
       id: 3671940974 # legacy long report_id
