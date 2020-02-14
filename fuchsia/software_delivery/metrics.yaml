@@ -101,6 +101,7 @@ metric_definitions:
         2: error_storage
         3: error_storage_out_of_space
         4: error_networking
+        5: error_untrusted_tuf_repo
   reports:
     - report_name: ota_result_attempts_histogram
       id: 1235984927 # legacy long report_id
