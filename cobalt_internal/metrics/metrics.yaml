@@ -118,15 +118,21 @@ metric_definitions:
     - dimension: logger_method
       event_codes: &cobalt_logger_method_list
         0: Unknown
+        # Old logger methods for Cobalt 1.0.
         1: LogEvent
         2: LogEventCount
         3: LogElapsedTime
         4: LogFrameRate
         5: LogMemoryUsage
         6: LogIntHistogram
+        199: LogCobaltEvents
+        # New Logger methods for the new Cobalt 1.1.
+        9: LogOccurrence
+        10: LogInteger
+        11: LogIntegerHistogram
         7: LogString
         8: LogCustomEvent
-        199: LogCobaltEvents
+        198: LogMetricEvents
       max_event_code: 200
   reports:
     - report_name: per_project_logger_calls_made_histogram
