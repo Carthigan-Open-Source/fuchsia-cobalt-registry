@@ -183,7 +183,7 @@ metric_definitions:
 # We log the number of seconds of audio streamed each time a stream
 # ends, noting the audio codec used.
 #####################################################################
-  id: 8
+- id: 8
   metric_name: "a2dp_stream_duration_in_seconds"
   metric_type: ELAPSED_TIME
   metric_dimensions:
