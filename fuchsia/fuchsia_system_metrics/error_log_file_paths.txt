@@ -1681,7 +1681,7 @@ src/devices/block/drivers/ahci/pci-bus.cc
 src/devices/block/drivers/ahci/port.cc
 src/devices/block/drivers/ahci/sata.cc
 src/devices/block/drivers/ahci/sata.h
-src/devices/block/drivers/aml-sd-emmc/aml-sd-emmc.cc
+src/devices/block/drivers/aml-sdmmc/aml-sdmmc.cc
 src/devices/block/drivers/as370-sdhci/as370-sdhci.cc
 src/devices/block/drivers/block-verity/config.cc
 src/devices/block/drivers/block-verity/debug.h
