@@ -3188,19 +3188,18 @@ metric_definitions:
 ################################################################################
 - id: 4072
   metric_name: policy_roam_disconnect_count_by_roam_reason
-  <<: &disconnect_counts_metric
-    <<: *occurrence_metric_template__metric_portion
-    metric_dimensions:
-      - *roam_reason_dimension
-    reports:
-    - id: 1
-      report_name: device_daily_occurrence_histograms
-      <<: *occurrence_metric_template__report_device_daily_occurrence_histograms
-      int_buckets:
-        linear:
-          floor: 0
-          num_buckets: 150
-          step_size: 1
+  <<: *occurrence_metric_template__metric_portion
+  metric_dimensions:
+    - *roam_reason_dimension
+  reports:
+  - id: 1
+    report_name: device_daily_occurrence_histograms
+    <<: *occurrence_metric_template__report_device_daily_occurrence_histograms
+    int_buckets:
+      linear:
+        floor: 0
+        num_buckets: 150
+        step_size: 1
 
 ################################################################################
 # SAR setting requests broken down by Tx power scenario.
