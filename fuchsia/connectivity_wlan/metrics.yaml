@@ -2446,95 +2446,6 @@ metric_definitions:
         sparse_output: true
 
 ################################################################################
-# Percent good policy-initiated roams
-#
-# Once a day, if the device has has any policy-initiated roams,  log what percent
-# of roams that happened on the device resulted in a good network connection. A
-# good connection is considered one that we wouldn't roam away from soon after
-# connecting.
-################################################################################
-- id: 4042
-  metric_name: policy_roam_percent_good_decision
-  <<: *device_log_local_ratio_once_daily_monitoring_metric_template__metric_portion
-  metric_dimensions:
-    - *roam_reason_dimension
-  deleted_report_ids: [1]
-  reports:
-    - id: 101
-      report_name: device_daily_max_histograms
-      <<: *device_log_local_ratio_once_daily_monitoring_metric_template__report_device_daily_max_histograms
-      int_buckets:
-        linear:
-          floor: 0
-          num_buckets: 101
-          ## The unit is TenThousandths, so each bucket is .01 to represent 1%.
-          step_size: 100
-
-################################################################################
-# Percent good roams out of 5+
-#
-# Same as above, but only if the device has roamed at least 5 times that day.
-################################################################################
-- id: 4043
-  metric_name: policy_roam_percent_good_decision_at_least_five
-  <<: *device_log_local_ratio_once_daily_monitoring_metric_template__metric_portion
-  metric_dimensions:
-    - *roam_reason_dimension
-  deleted_report_ids: [1]
-  reports:
-    - id: 101
-      report_name: device_daily_max_histograms
-      <<: *device_log_local_ratio_once_daily_monitoring_metric_template__report_device_daily_max_histograms
-      int_buckets:
-        linear:
-          floor: 0
-          num_buckets: 101
-          ## The unit is TenThousandths, so each bucket is .01 to represent 1%.
-          step_size: 100
-
-
-################################################################################
-# Policy roam to insufficient BSS
-#
-# When a policy-initiated roam happens to a BSS that has an issue soon
-# after connecting, log an occurrence. The issues correspond to reasons that
-# WLAN would roam away from a BSS, such as bad or worsening signal or
-# insufficient network speed, plus whether there was a non-user, non-roaming
-# disconnect soon after connecting.
-################################################################################
-- id: 4044
-  metric_name: policy_roam_to_insufficent_count
-  <<: *occurrence_metric_template__metric_portion
-  metric_dimensions:
-    - *roam_reason_dimension
-    - dimension: has_insufficient_signal
-      event_codes: &yes_no
-        0: "Yes"
-        1: "No"
-    - dimension: has_insufficient_data_rate
-      event_codes: *yes_no
-    - dimension: disconnect
-      event_codes: *yes_no
-    - dimension: imminent_disconnect
-      event_codes: *yes_no
-  reports:
-    - id: 1
-      report_name: fleetwide_occurrence_counts
-      <<: *occurrence_metric_template__report_fleetwide_occurrence_counts
-    # Counts per device can be used for a more detailed view when there is a
-    # change in the total count report for a combination of dimensions (ie for
-    # report 1). For example there could be a few devices heavily affected, or
-    # many devices slightly affected.
-    - id: 101
-      report_name: device_daily_occurrence_histograms
-      <<: *occurrence_metric_template__report_device_daily_occurrence_histograms
-      int_buckets:
-        linear:
-          floor: 0
-          num_buckets: 10
-          step_size: 1
-
-################################################################################
 # Device attempts to create an interface and fails
 #
 # Interfaces are created in the course of service the WLAN policy API in an
@@ -4111,68 +4022,6 @@ metric_definitions:
       int_buckets: *dbm_delta_int_buckets
 
 ################################################################################
-# Fleetwide histogram of average RSSI delta before a roam - breakdown by
-# roam reason and time before roam.
-#
-# * Logs 4 times, one for each time_before_roam event_code iff connection
-#   duration reaches 30s. Else, none are logged.
-# * I.E.
-#   * (average RSSI over 1 second before roam) - (RSSI at roam time)
-#   * (average RSSI over 5 seconds before roam) - (RSSI at roam time)
-#   * (average RSSI over 10 seconds before roam) - (RSSI at roam time)
-#   * (average RSSI over 30 seconds before roam) - (RSSI at roam time)
-################################################################################
-- id: 6311
-  metric_name: policy_roam_avg_rssi_delta_pre_roam_by_roam_reason
-  metric_units: METRIC_UNITS_OTHER
-  metric_units_other: "dBm"
-  <<: *integer_metric_template__metric_portion
-  metric_dimensions:
-    - *roam_reason_dimension
-    - dimension: time_before_roam
-      event_codes:
-        1: OneSecond
-        2: FiveSeconds
-        3: TenSeconds
-        4: ThirtySeconds
-  reports:
-    - id: 1
-      report_name: fleetwide_histogram
-      <<: *integer_metric_template__report_fleetwide_histograms
-      int_buckets: *dbm_delta_int_buckets
-
-################################################################################
-# Fleetwide histogram of average RSSI delta after a roam connection - breakdown by
-# roam reason and time since roam.
-#
-# * Logs 4 times, one for each time_since_roam event_code iff connection
-#   duration reaches 30s. Else, none are logged.
-# * I.E.
-#   * (average RSSI over 1 second after roam) - (RSSI at roam connect time)
-#   * (average RSSI over 5 seconds after roam) - (RSSI at roam connect time)
-#   * (average RSSI over 10 seconds after connect) - (RSSI at roam connect time)
-#   * (average RSSI over 30 seconds after connect) - (RSSI at roam connect time)
-################################################################################
-- id: 6312
-  metric_name: policy_roam_avg_rssi_delta_post_roam_by_roam_reason
-  metric_units: METRIC_UNITS_OTHER
-  metric_units_other: "dBm"
-  <<: *integer_metric_template__metric_portion
-  metric_dimensions:
-    - *roam_reason_dimension
-    - dimension: time_since_roam
-      event_codes:
-        1: OneSecond
-        2: FiveSeconds
-        3: TenSeconds
-        4: ThirtySeconds
-  reports:
-    - id: 1
-      report_name: fleetwide_histogram
-      <<: *integer_metric_template__report_fleetwide_histograms
-      int_buckets: *dbm_delta_int_buckets
-
-################################################################################
 # Fleetwide count of policy-initiated roam attempts, broken down by several
 # dimensions so we can observe correlations.
 #
@@ -4901,4 +4750,6 @@ deleted_metric_ids: [2,3,4,5,6,7,8,9,10,11,12,13,14,15,
                      400,401,
                      902,903,907,914,915,
                      3000,3001,3002,3003,3004,3005,3006,3007,3008,3009,3010,
-                     4000,4001,4002,4016,4017,4024,4025,4041,5010]
+                     4000,4001,4002,4016,4017,4024,4025,4041,4042,4043, 4044,
+                     5010,
+                     6311, 6312]
