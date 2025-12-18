@@ -216,6 +216,7 @@ metric_definitions:
         23: DeveloperRequest
         24: AndroidCriticalProcessFailure
         25: AndroidRescueParty
+        26: AndroidNoReason
   reports:
       #####################################################################
       # histogram
