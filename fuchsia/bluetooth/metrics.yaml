@@ -428,6 +428,7 @@ metric_definitions:
         2: LinkError
         3: ZeroRef
         4: RemoteDisconnection
+        5: GattDiscoveryFailure
   reports:
     - report_name: le_disconnection_fleetwide_events
       id: 1
