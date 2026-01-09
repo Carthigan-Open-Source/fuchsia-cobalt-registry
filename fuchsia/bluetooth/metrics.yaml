@@ -78,8 +78,6 @@ metric_definitions:
     expiration_date: "2026/07/01"
 
 
-
-
 #####################################################################
 # pairing_result
 #
@@ -105,7 +103,11 @@ metric_definitions:
         9: ErrorInvalidArguments
         10: ErrorAlready
         11: ErrorProtocolError
-      max_event_code: 11
+        12: ErrorCentralLmpTransactionCollision
+        13: ErrorCentralDifferentTransactionCollision
+        14: ErrorPeripheralLmpTransactionCollision
+        15: ErrorPeripheralDifferentTransactionCollision
+      max_event_code: 15
   reports:
      #####################################################################
     # pairing_result_frequency_by_result_reason
