@@ -23,7 +23,6 @@ metric_definitions:
         3: AAC
         4: ATRAC
         5: VendorSpecific
-      max_event_code: 8
   reports:
     #####################################################################
     # a2dp_remote_codec_availability
@@ -59,7 +58,6 @@ metric_definitions:
         1: PasskeyDisplay
         2: PasskeyComparison
         3: PasskeyEntry
-      max_event_code: 3
   reports:
     #####################################################################
     # pairing_frequency_by_method
@@ -107,7 +105,6 @@ metric_definitions:
         13: ErrorCentralDifferentTransactionCollision
         14: ErrorPeripheralLmpTransactionCollision
         15: ErrorPeripheralDifferentTransactionCollision
-      max_event_code: 15
   reports:
      #####################################################################
     # pairing_result_frequency_by_result_reason
@@ -233,7 +230,6 @@ metric_definitions:
       event_codes:
         0: LE
         1: BrEdr
-      max_event_code: 3
     - dimension: "event"
       event_codes:
         0: OpenL2capChannelRequest
