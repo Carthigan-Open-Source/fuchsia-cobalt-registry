@@ -217,6 +217,7 @@ metric_definitions:
         24: AndroidCriticalProcessFailure
         25: AndroidRescueParty
         26: AndroidNoReason
+        27: UserRequestDeviceStuck
   reports:
       #####################################################################
       # histogram
