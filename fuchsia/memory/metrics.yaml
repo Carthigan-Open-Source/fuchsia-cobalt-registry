@@ -96,6 +96,7 @@ metric_definitions:
         76: "[Addl]ZramCompressedBytes"
         77: "StarnixKernel"
         78: "StarnixContainer"
+        79: "StarnixRunner"
   reports:
     - report_name: memory_bucket_bytes_per_hour_max
       id: 1
