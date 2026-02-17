@@ -391,5 +391,69 @@ metric_definitions:
     max_release_stage: GA
     expiration_date: "2026/10/01"
 
+#####################################################################
+# syslog_bytes_at_capacity
+#
+# The size of the log.system.txt file included in snapshots in bytes.
+# We log the metric upon generating a snapshot iff the syslog is at
+# capacity.
+#####################################################################
+- id: 112
+  metric_name: syslog_bytes_at_capacity
+  metric_type: INTEGER
+  metric_units: BYTES
+  metric_semantics: [DATA_SIZE]
+  reports:
+      #####################################################################
+      # fleetwide_histogram
+      #
+      # Determine the distribution of syslog size
+      #####################################################################
+    - report_name: fleetwide_histogram
+      id: 1
+      report_type: FLEETWIDE_HISTOGRAMS
+      privacy_mechanism: DE_IDENTIFICATION
+      int_buckets:
+        linear:
+          floor: 0
+          num_buckets: 192 # Up to 12 MiB
+          step_size: 65536 # 64 KiB
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2026/10/01"
+
+#####################################################################
+# syslog_duration_at_capacity
+#
+# The duration the log.system.txt file included in snapshots covers
+# in minutes. We log the metric upon generating a snapshot iff the
+# syslog is at capacity.
+#####################################################################
+- id: 113
+  metric_name: syslog_duration_at_capacity
+  metric_type: INTEGER
+  metric_units: MINUTES
+  metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
+  reports:
+      #####################################################################
+      # fleetwide_histogram
+      #
+      # Determine the distribution of syslog length
+      #####################################################################
+    - report_name: fleetwide_histogram
+      id: 1
+      report_type: FLEETWIDE_HISTOGRAMS
+      privacy_mechanism: DE_IDENTIFICATION
+      int_buckets:
+        linear:
+          floor: 0
+          num_buckets: 288 # Up to 24 hours
+          step_size: 5 # 5 minutes
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2026/10/01"
+
 # Deleted metric IDs that must not be reused.
 deleted_metric_ids: [1,2,3,4,5,6,7,8,9,10,11,107]
