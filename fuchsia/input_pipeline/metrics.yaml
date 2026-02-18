@@ -72,6 +72,9 @@ metric_definitions:
         41: TouchInjectorViewportUpdateStreamTerminatedUnexpectedly
         42: LightEmptyDeviceInfo
         43: LightFailedToSendEvent
+        44: HandlerReceivedUninterestedEvent
+        45: InputFrameContainsMultipleTypesOfEvents
+        46: TouchInjectorReceivedInputFrameContainsEventsFromMultipleDevices
   reports:
     - report_name: error_counts
       id: 1
