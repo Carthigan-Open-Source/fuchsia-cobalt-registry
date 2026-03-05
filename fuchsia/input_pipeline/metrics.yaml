@@ -75,6 +75,12 @@ metric_definitions:
         44: HandlerReceivedUninterestedEvent
         45: InputFrameContainsMultipleTypesOfEvents
         46: TouchInjectorReceivedInputFrameContainsEventsFromMultipleDevices
+        47: TouchscreenPreviousReportHasWakeLease
+        48: TouchpadPreviousReportHasWakeLease
+        49: MousePreviousReportHasWakeLease
+        50: KeyboardPreviousReportHasWakeLease
+        51: ButtonPreviousReportHasWakeLease
+        52: LightSensorPreviousReportHasWakeLease
   reports:
     - report_name: error_counts
       id: 1
