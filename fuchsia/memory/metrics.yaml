@@ -391,5 +391,24 @@ metric_definitions:
     max_release_stage: GA
     expiration_date: "2026/04/01"
 
+################################################################################
+# System trashing events
+#
+# Thrasher logs the number of times it has detected memory thrashing.
+################################################################################
+- id: 107
+  metric_name: memory_thrashing_events
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING]
+  reports:
+    - report_name: fleetwide_occurrence_counts
+      id: 1
+      report_type: FLEETWIDE_OCCURRENCE_COUNTS
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2026/04/01"
+
 # Deleted metric IDs that must not be reused.
 deleted_metric_ids: [1,2,3,4,5]
