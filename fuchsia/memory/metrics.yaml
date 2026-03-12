@@ -98,6 +98,7 @@ metric_definitions:
         78: "StarnixContainer"
         79: "StarnixRunner"
         80: "[Addl]PopulatedAnonymousBytes"
+        81: "Ext4"
   reports:
     - report_name: memory_bucket_bytes_per_hour_max
       id: 1
