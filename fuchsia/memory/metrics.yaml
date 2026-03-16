@@ -99,6 +99,10 @@ metric_definitions:
         79: "StarnixRunner"
         80: "[Addl]PopulatedAnonymousBytes"
         81: "Ext4"
+        82: "PlatformDrivers"
+        83: "MCU"
+        84: "ConnectivityDrivers"
+        85: "SecurityDrivers"
   reports:
     - report_name: memory_bucket_bytes_per_hour_max
       id: 1
