@@ -3225,6 +3225,25 @@ metric_definitions:
       id: 2
       <<: *occurrence_metric_template__report_device_daily_counts
 
+################################################################################
+# Daily triggerSubsystemReset calls broken down by success or failure.
+################################################################################
+- id: 4074
+  metric_name: trigger_subsystem_reset_breakdown_by_result
+  <<: *occurrence_metric_template__metric_portion
+  metric_dimensions:
+    - dimension: result
+      event_codes:
+        1: Success
+        2: Failure
+  reports:
+    - report_name: fleetwide_occurrence_counts
+      id: 1
+      <<: *occurrence_metric_template__report_fleetwide_occurrence_counts
+    - report_name: device_daily_counts
+      id: 2
+      <<: *occurrence_metric_template__report_device_daily_counts
+
 ##################################################
 ### 5XXX - Statistics metrics (Usage distribution)
 ##################################################
