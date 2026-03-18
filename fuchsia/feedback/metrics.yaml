@@ -218,7 +218,7 @@ metric_definitions:
         25: AndroidRescueParty
         26: AndroidNoReason
         27: UserRequestDeviceStuck
-        28: LowBattery
+        28: BatteryDrained
   reports:
       #####################################################################
       # histogram
