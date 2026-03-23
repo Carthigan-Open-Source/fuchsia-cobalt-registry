@@ -457,5 +457,68 @@ metric_definitions:
     max_release_stage: GA
     expiration_date: "2026/10/01"
 
+#####################################################################
+# report_upload_duration
+#
+# The amount of time it took to upload a crash report. This is logged
+# every time upload is attempted, whether successful or unsuccessful.
+#####################################################################
+- id: 114
+  metric_name: report_upload_duration
+  metric_type: INTEGER
+  metric_units: SECONDS
+  metric_semantics: [LATENCY, NETWORK_COMMUNICATION]
+  metric_dimensions:
+    - dimension: upload_status
+      event_codes:
+        0: Unknown
+        1: Success
+        2: Failure
+        3: Throttled
+        4: TimedOut
+    - dimension: size_kib
+      event_codes:
+        0: Unknown
+        1: LessThan250
+        2: LessThan500
+        3: LessThan750
+        4: LessThan1000
+        5: LessThan1250
+        6: LessThan1500
+        7: LessThan1750
+        8: LessThan2000
+        9: LessThan2250
+        10: LessThan2500
+        11: LessThan2750
+        12: LessThan3000
+        13: LessThan3250
+        14: LessThan3500
+        15: LessThan3750
+        16: LessThan4000
+        17: LessThan4250
+        18: LessThan4500
+        19: LessThan4750
+        20: LessThan5000
+        21: GreaterThan5000
+  reports:
+      #####################################################################
+      # fleetwide_histogram
+      #
+      # Determine the distribution of upload duration
+      #####################################################################
+    - report_name: fleetwide_histogram
+      id: 1
+      report_type: FLEETWIDE_HISTOGRAMS
+      privacy_mechanism: DE_IDENTIFICATION
+      int_buckets:
+        linear:
+          floor: 0
+          num_buckets: 120 # Up to 10 minutes
+          step_size: 5
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2026/10/01"
+
 # Deleted metric IDs that must not be reused.
 deleted_metric_ids: [1,2,3,4,5,6,7,8,9,10,11,107]
