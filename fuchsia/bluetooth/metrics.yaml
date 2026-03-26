@@ -611,5 +611,29 @@ metric_definitions:
     max_release_stage: GA
     expiration_date: "2026/07/01"
 
+#####################################################################
+# broadcom_core_dumps
+#
+# Log an event when a Broadcom core dump is reported.
+# Track unique devices reporting it daily.
+#####################################################################
+- id: 109
+  metric_name: broadcom_core_dumps
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING]
+  reports:
+    - report_name: broadcom_core_dumps_unique_actives_1_day
+      id: 1
+      report_type: UNIQUE_DEVICE_COUNTS
+      local_aggregation_procedure: AT_LEAST_ONCE
+      local_aggregation_period: WINDOW_1_DAY
+      system_profile_selection: SELECT_LAST
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2026/07/01"
+
+
 # Deleted metric IDs that must not be reused.
 deleted_metric_ids: [1,2,3,4,5,6,7,8,7,12,13,14,16,17,23,24,25,107]
