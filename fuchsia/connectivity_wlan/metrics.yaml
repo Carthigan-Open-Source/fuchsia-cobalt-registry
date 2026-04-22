@@ -3244,6 +3244,66 @@ metric_definitions:
       id: 2
       <<: *occurrence_metric_template__report_device_daily_counts
 
+################################################################################
+# Daily PNO scan cancellation events
+#
+# Scan cancellations are further broken down by whether or not they surfaced any
+# scan results and whether they were cancelled by an API request or by a
+# firmware event.
+################################################################################
+- id: 4075
+  metric_name: pno_scan_cancellation_breakdown_by_results_and_source
+  <<: *occurrence_metric_template__metric_portion
+  metric_dimensions:
+    - dimension: has_scan_results
+      event_codes:
+        1: "True"
+        2: "False"
+    - dimension: cancellation_source
+      event_codes:
+        1: ApiRequest
+        2: Internal
+        3: Firmware
+  reports:
+    - report_name: fleetwide_occurrence_counts
+      id: 1
+      <<: *occurrence_metric_template__report_fleetwide_occurrence_counts
+    - report_name: device_daily_counts
+      id: 2
+      <<: *occurrence_metric_template__report_device_daily_counts
+
+################################################################################
+# Daily overlapping PNO scan requests
+#
+# This metric tracks instances where API clients request a PNO scan without
+# cancelling an ongoing PNO scan.
+################################################################################
+- id: 4076
+  metric_name: pno_scan_request_collision
+  <<: *occurrence_metric_template__metric_portion
+  reports:
+    - report_name: fleetwide_occurrence_counts
+      id: 1
+      <<: *occurrence_metric_template__report_fleetwide_occurrence_counts
+    - report_name: device_daily_counts
+      id: 2
+      <<: *occurrence_metric_template__report_device_daily_counts
+
+################################################################################
+# Daily PNO scan enabled while connected
+#
+# This metric tracks instances where API clients request a PNO scan while the
+# device is already connected to a network or when PNO scanning is left enabled
+# after a connection succeeds.
+################################################################################
+- id: 4077
+  metric_name: pno_scan_enabled_while_connected
+  <<: *occurrence_metric_template__metric_portion
+  reports:
+    - report_name: fleetwide_occurrence_counts
+      id: 1
+      <<: *occurrence_metric_template__report_fleetwide_occurrence_counts
+
 ##################################################
 ### 5XXX - Statistics metrics (Usage distribution)
 ##################################################
@@ -4841,6 +4901,79 @@ metric_definitions:
           initial_step: 1
           <<: *step_multiplier_1dot1_10k_contrast
         sparse_output: true
+
+################################################################################
+# Time to receive first PNO scan results
+#
+# Tracks the amount of time it takes for a scheduled scan to return a succesful
+# result
+################################################################################
+- id: 7025
+  metric_name: pno_scan_first_results_elapsed_time
+  metric_units: MILLISECONDS
+  <<: *integer_metric_template__metric_portion
+  reports:
+    - report_name: fleetwide_histogram
+      id: 1
+      int_buckets:
+        exponential:
+          floor: 0
+          initial_step: 1000
+          <<: *step_multiplier_1dot1_1mil_contrast
+        sparse_output: true
+      <<: *integer_metric_template__report_fleetwide_histograms
+
+################################################################################
+# Time before a PNO scan is cancelled
+#
+# Tracks the amount of time a scheduled scan is allowed to run before before it
+# is cancelled.
+################################################################################
+- id: 7026
+  metric_name: pno_scan_cancelled_elapsed_time
+  metric_units: MILLISECONDS
+  <<: *integer_metric_template__metric_portion
+  metric_dimensions:
+    - dimension: had_any_scan_results
+      event_codes:
+        1: "True"
+        2: "False"
+  reports:
+    - report_name: fleetwide_histogram
+      id: 1
+      int_buckets:
+        exponential:
+          floor: 0
+          initial_step: 1000
+          <<: *step_multiplier_1dot1_1mil_contrast
+        sparse_output: true
+      <<: *integer_metric_template__report_fleetwide_histograms
+
+################################################################################
+# Ongoing PNO scan duration
+#
+# Tracks the number of hours that a PNO scan has been running without being
+# cancelled.
+################################################################################
+- id: 7027
+  metric_name: ongoing_pno_scan_elapsed_hours
+  metric_units: METRIC_UNITS_OTHER
+  metric_units_other: "hours"
+  <<: *integer_metric_template__metric_portion
+  reports:
+    - id: 1
+      report_name: device_daily_max_histograms
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      system_profile_selection: SELECT_LAST
+      local_aggregation_period: WINDOW_1_DAY
+      local_aggregation_procedure: MAX_PROCEDURE
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: *default_system_profile_field
+      int_buckets:
+        linear:
+          floor: 0
+          num_buckets: 25
+          step_size: 1
 
 # Deleted metric IDs that must not be reused.
 deleted_metric_ids: [2,3,4,5,6,7,8,9,10,11,12,13,14,15,
