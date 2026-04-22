@@ -220,6 +220,7 @@ metric_definitions:
         27: UserRequestDeviceStuck
         28: BatteryDrained
         29: UserHardReset
+        30: SuspensionFailure
   reports:
       #####################################################################
       # histogram
