@@ -2045,6 +2045,8 @@ metric_definitions:
         # 10 removed by http://fxrev.dev/470379
         11: Wpa1Wpa2PersonalTkipOnly
         12: Wpa2PersonalTkipOnly
+        13: Owe
+        14: OpenOweTransition
 
 ################################################################################
 # Successful connect breakdown by WLAN primary channel
