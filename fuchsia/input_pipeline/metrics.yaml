@@ -81,6 +81,8 @@ metric_definitions:
         50: KeyboardPreviousReportHasWakeLease
         51: ButtonPreviousReportHasWakeLease
         52: LightSensorPreviousReportHasWakeLease
+        53: TouchReportMissingContact
+        54: TouchReportContactMissingField
   reports:
     - report_name: error_counts
       id: 1
