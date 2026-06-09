@@ -3306,6 +3306,23 @@ metric_definitions:
       id: 1
       <<: *occurrence_metric_template__report_fleetwide_occurrence_counts
 
+################################################################################
+# Connect success rate per day breakdown by is_owe_transition
+#
+# Every day, separately compute the device's daily connect success rate where
+# the OWE transition step has been performed and where it has not. Log a
+# number for each dimension
+################################################################################
+- <<: *device_log_local_ratio_once_daily_monitoring_metric_template
+  id: 4078
+  metric_name: daily_connect_success_rate_breakdown_by_is_owe_transition
+  metric_dimensions:
+    - &is_owe_transition
+      dimension: is_owe_transition
+      event_codes:
+        1: "Yes"
+        2: "No"
+
 ##################################################
 ### 5XXX - Statistics metrics (Usage distribution)
 ##################################################
@@ -3427,6 +3444,15 @@ metric_definitions:
 - <<: *device_counts_metric_template
   id: 5012
   metric_name: connect_to_likely_hidden_network
+
+################################################################################
+# Device connected to AP breakdown by is_owe_transition
+################################################################################
+- <<: *device_counts_metric_template
+  id: 5013
+  metric_name: device_connected_to_ap_breakdown_by_is_owe_transition
+  metric_dimensions:
+    - *is_owe_transition
 
 ##############################
 ### 6XXX - Connection Selection And Roaming Metrics
