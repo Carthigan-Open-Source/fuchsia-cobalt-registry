@@ -433,8 +433,35 @@ metric_definitions:
     max_release_stage: GA
     expiration_date: "2026/05/04"
 
+################################################################################
+# Keymint Unseal Event
+#
+# An event which logs '1' every time keymint fails to unseal during boot.
+################################################################################
+- id: 71
+  metric_name: keymint_unseal_failure_events
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING]
+  metric_dimensions:
+    - dimension: "source"
+      event_codes:
+        0: Unknown
+        1: Fvm
+        2: BlobFs
+        3: MinFs
+        4: FxFs
+  reports:
+    - report_name: unseal_failure_per_device
+      id: 1
+      report_type: UNIQUE_DEVICE_NUMERIC_STATS
+      local_aggregation_period: WINDOW_1_DAY
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2027/06/22"
 
-# Next ID: 71
+# Next ID: 72
 
 
 ################################################################################
