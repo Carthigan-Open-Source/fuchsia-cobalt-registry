@@ -544,11 +544,49 @@ metric_definitions:
 #####################################################################
 # previous_boot_log_message_count_at_capacity
 #
-# The number of deduplicated messages that the previous boot logs
-# contain. This is only logged if the logs are at capacity.
+# The number of messages that the previous boot logs contain. Note
+# that these messages are not deduplicated.
+# This is only logged if the logs are at capacity.
 #####################################################################
 - id: 115
   metric_name: previous_boot_log_message_count_at_capacity
+  metric_type: INTEGER
+  metric_units_other: "number of messages"
+  metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
+  metric_dimensions:
+    - dimension: provider
+      event_codes:
+        0: Unknown
+        1: Feedback
+        2: Diagnostics
+  reports:
+      #####################################################################
+      # fleetwide_histogram
+      #
+      # Determine the distribution of message counts
+      #####################################################################
+    - report_name: fleetwide_histogram
+      id: 1
+      report_type: FLEETWIDE_HISTOGRAMS
+      privacy_mechanism: DE_IDENTIFICATION
+      int_buckets:
+        linear:
+          floor: 0
+          num_buckets: 200 # Up to 200,000 messages
+          step_size: 1000
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2026/10/01"
+
+#####################################################################
+# previous_boot_log_deduplicated_message_count_at_capacity
+#
+# The number of deduplicated messages that the previous boot logs
+# contain. This is only logged if the logs are at capacity.
+#####################################################################
+- id: 116
+  metric_name: previous_boot_log_deduplicated_message_count_at_capacity
   metric_type: INTEGER
   metric_units_other: "number of messages"
   metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
@@ -584,7 +622,7 @@ metric_definitions:
 # The uptime the previous boot logs cover in minutes. This is only
 # logged if the logs are at capacity.
 #####################################################################
-- id: 116
+- id: 117
   metric_name: previous_boot_log_duration_at_capacity
   metric_type: INTEGER
   metric_units: MINUTES
@@ -622,7 +660,7 @@ metric_definitions:
 # and the greater of a) the uptime persisted by the kernel, and b)
 # the uptime persisted by Feedback.
 #####################################################################
-- id: 117
+- id: 118
   metric_name: previous_boot_log_last_timestamp_delta
   metric_type: INTEGER
   metric_units: MILLISECONDS
