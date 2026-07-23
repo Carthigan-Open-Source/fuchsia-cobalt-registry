@@ -105,6 +105,7 @@ metric_definitions:
         85: "SecurityDrivers"
         86: "MemoryTooling"
         87: "AndroidHALs"
+        88: "Code88"
   reports:
     - report_name: memory_bucket_bytes_per_hour_max
       id: 1
