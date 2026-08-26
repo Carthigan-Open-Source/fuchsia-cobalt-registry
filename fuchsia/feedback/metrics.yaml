@@ -221,6 +221,7 @@ metric_definitions:
         28: BatteryDrained
         29: UserHardReset
         30: SuspensionFailure
+        31: CriticalDriverFailure
   reports:
       #####################################################################
       # histogram
