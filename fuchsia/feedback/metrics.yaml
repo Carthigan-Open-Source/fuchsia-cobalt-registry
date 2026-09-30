@@ -208,8 +208,8 @@ metric_definitions:
         17: RetrySystemUpdate
         18: ZbiSwap
         19: RootJobTermination
-        # TODO(https://fxbug.dev/42081574): Remove this reason once Netstack2 is
-        # fully migrated to Netstack3.
+        # No longer logged now that the Netstack2 to Netstack3 migration is
+        # complete.
         20: NetstackMigration
         21: UnexpectedReasonGraceful
         22: AndroidUnexpectedReason
