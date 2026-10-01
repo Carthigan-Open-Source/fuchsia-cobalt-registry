@@ -400,7 +400,7 @@ metric_definitions:
     expiration_date: "2026/04/01"
 
 ################################################################################
-# System trashing events
+# System thrashing events
 #
 # Thrasher logs the number of times it has detected memory thrashing.
 ################################################################################
@@ -417,6 +417,40 @@ metric_definitions:
   meta_data:
     max_release_stage: GA
     expiration_date: "2026/04/01"
+
+################################################################################
+# System memory page refaults per hour
+#
+# Memory monitor 2 logs the difference between the last and current page refault
+# count once per hour of runtime.
+#
+# The bucket boundaries are the powers of two, which keeps the partition free of
+# hand-picked constants while spreading the fleet over the buckets: page
+# refaults per hour span five orders of magnitude, so a linear partition would
+# either collapse most samples into a single bucket or need thousands of
+# buckets.
+################################################################################
+- id: 108
+  metric_name: memory_page_refaults_per_hour
+  metric_type: INTEGER
+  metric_semantics: [MEMORY_USAGE, USAGE_COUNTING]
+  metric_units_other: "page refaults"
+  reports:
+    - report_name: fleetwide_histogram
+      id: 1
+      report_type: FLEETWIDE_HISTOGRAMS
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      int_buckets:
+        exponential:
+          floor: 0  # First bucket is [0, 1), isolating refault-free periods.
+          num_buckets: 24  # Last bucket is [2^23, +infinity).
+          initial_step: 1
+          step_multiplier_float: 2.0
+        sparse_output: true
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2027/09/01"
 
 # Deleted metric IDs that must not be reused.
 deleted_metric_ids: [1,2,3,4,5]
