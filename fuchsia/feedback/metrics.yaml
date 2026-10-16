@@ -222,6 +222,7 @@ metric_definitions:
         29: UserHardReset
         30: SuspensionFailure
         31: CriticalDriverFailure
+        32: PowerLevelTransitionStuck
   reports:
       #####################################################################
       # histogram
