@@ -518,5 +518,125 @@ metric_definitions:
     expiration_date: "2026/07/02"
     max_release_stage: GA
 
+################################################################################
+# ODPM suspend and resume average power consumption in microwatts
+#
+# Records average power consumption for each ODPM power rail across system
+# suspension and resumption periods.
+################################################################################
+- id: 16
+  metric_name: odpm_suspend_resume_avg_power_uw
+  metric_type: INTEGER
+  metric_units: METRIC_UNITS_OTHER
+  metric_units_other: "microwatts"
+  metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
+  metric_dimensions:
+    - dimension: rail
+      max_event_code: 1000
+    - dimension: phase
+      event_codes:
+        0: Unknown
+        1: Suspended
+        2: Active
+  reports:
+    - report_name: hourly_stats
+      id: 1
+      report_type: HOURLY_VALUE_NUMERIC_STATS
+      local_aggregation_procedure: MEAN
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_selection: REPORT_ALL
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+    - report_name: per_device_daily_stats
+      id: 2
+      report_type: UNIQUE_DEVICE_NUMERIC_STATS
+      local_aggregation_period: WINDOW_1_DAY
+      local_aggregation_procedure: MEAN
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_selection: REPORT_ALL
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    expiration_date: "2027/09/29"
+    max_release_stage: GA
+
+################################################################################
+# ODPM suspend and resume minimum power consumption in microwatts
+#
+# Records minimum power consumption for each ODPM power rail across system
+# suspension and resumption periods.
+################################################################################
+- id: 17
+  metric_name: odpm_suspend_resume_min_power_uw
+  metric_type: INTEGER
+  metric_units: METRIC_UNITS_OTHER
+  metric_units_other: "microwatts"
+  metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
+  metric_dimensions:
+    - dimension: rail
+      max_event_code: 1000
+    - dimension: phase
+      event_codes:
+        0: Unknown
+        1: Suspended
+        2: Active
+  reports:
+    - report_name: hourly_stats
+      id: 1
+      report_type: HOURLY_VALUE_NUMERIC_STATS
+      local_aggregation_procedure: MIN_PROCEDURE
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_selection: REPORT_ALL
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+    - report_name: per_device_daily_stats
+      id: 2
+      report_type: UNIQUE_DEVICE_NUMERIC_STATS
+      local_aggregation_period: WINDOW_1_DAY
+      local_aggregation_procedure: MIN_PROCEDURE
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_selection: REPORT_ALL
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    expiration_date: "2027/09/29"
+    max_release_stage: GA
+
+################################################################################
+# ODPM suspend and resume maximum power consumption in microwatts
+#
+# Records maximum power consumption for each ODPM power rail across system
+# suspension and resumption periods.
+################################################################################
+- id: 18
+  metric_name: odpm_suspend_resume_max_power_uw
+  metric_type: INTEGER
+  metric_units: METRIC_UNITS_OTHER
+  metric_units_other: "microwatts"
+  metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
+  metric_dimensions:
+    - dimension: rail
+      max_event_code: 1000
+    - dimension: phase
+      event_codes:
+        0: Unknown
+        1: Suspended
+        2: Active
+  reports:
+    - report_name: hourly_stats
+      id: 1
+      report_type: HOURLY_VALUE_NUMERIC_STATS
+      local_aggregation_procedure: MAX_PROCEDURE
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_selection: REPORT_ALL
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+    - report_name: per_device_daily_stats
+      id: 2
+      report_type: UNIQUE_DEVICE_NUMERIC_STATS
+      local_aggregation_period: WINDOW_1_DAY
+      local_aggregation_procedure: MAX_PROCEDURE
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_selection: REPORT_ALL
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    expiration_date: "2027/09/29"
+    max_release_stage: GA
+
 # Deleted metric IDs that must not be reused.
 deleted_metric_ids: [1,2,3,4,5,6,10,101,1000,1001,1002,1003]
