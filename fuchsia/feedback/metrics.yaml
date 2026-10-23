@@ -223,6 +223,7 @@ metric_definitions:
         30: SuspensionFailure
         31: CriticalDriverFailure
         32: PowerLevelTransitionStuck
+        33: SpontaneousRebootDuringShutdown
   reports:
       #####################################################################
       # histogram
