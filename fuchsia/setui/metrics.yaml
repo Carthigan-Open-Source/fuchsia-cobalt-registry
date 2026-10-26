@@ -103,6 +103,9 @@ metric_definitions:
         15: CommunicationError
         16: IrrecoverableError
         17: TimeoutError
+        18: AlreadySubscribed
+        19: MaximumInputDevicesReached
+        20: Cancelled
   reports:
       #####################################################################
       # per_device_counts
