@@ -1102,5 +1102,37 @@ metric_definitions:
     max_release_stage: DEBUG
     expiration_date: "2026/06/01"
 
+#####################################################################
+# atomic_submit_test
+#
+# This is a fictional metric used to exercise atomic changes (circular
+# Depends-on) between cobalt-registry and fuchsia.git. It is logged by
+# the Cobalt testapp in fuchsia.git (//src/cobalt/bin/testapp).
+#####################################################################
+- id: 25
+  metric_name: atomic_submit_test
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING]
+  metric_dimensions:
+    - dimension: status
+      event_codes:
+        0: Success
+        1: Failure
+  reports:
+    #####################################################################
+    # atomic_submit_test_counts
+    #
+    # For each day, the total number of logged occurrences across the
+    # fleet, broken down by status.
+    #####################################################################
+    - report_name: atomic_submit_test_counts
+      id: 1
+      report_type: FLEETWIDE_OCCURRENCE_COUNTS
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+  meta_data:
+    max_release_stage: DEBUG
+    expiration_date: "2027/04/27"
+
 # Deleted metric IDs that must not be reused.
 deleted_metric_ids: [1,2,3,4,5,6,7,8,9,10,11,23]
