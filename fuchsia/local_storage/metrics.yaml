@@ -1110,6 +1110,115 @@ metric_definitions:
 
 ################################################################################
 
+# Block Device Metrics
+# Reserved Range: [5000, 6000)
+
+################################################################################
+# Block Device: Operation Events
+#
+# A media-agnostic counter representing the number of block operations (read,
+# write, flush, trim) received by the underlying storage block driver (e.g.
+# FTL, SDMMC, UFS).
+#
+# Allows measuring the operation-level IO pressure on storage devices across
+# versions and over time regardless of storage media type.
+#
+# Sampling Frequency: 1 sample per 30 minutes.
+#
+# |operation_type|: Refers to the type of block operation received by the
+#                   storage block driver.
+################################################################################
+- id: 5000
+  metric_name: block_operation_events
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING]
+  metric_dimensions:
+    - &block_operation_type_dimension
+      dimension: operation_type
+      event_codes:
+        0: Unknown
+        1: BLOCK_READ
+        2: BLOCK_WRITE
+        3: BLOCK_FLUSH
+        4: BLOCK_TRIM
+  reports:
+    ################################################
+    # Percentile ranges for daily block operations.
+    ################################################
+    - report_name: block_daily_operations_per_device
+      id: 1
+      report_type: UNIQUE_DEVICE_NUMERIC_STATS
+      local_aggregation_period: WINDOW_1_DAY
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+    ############################################################################
+    # Percentile ranges for weekly block operations. Combined with the daily
+    # report can provide insight into whether higher operation counts are bursty
+    # or more consistent per-device.
+    ############################################################################
+    - report_name: block_weekly_operations_per_device
+      id: 2
+      report_type: UNIQUE_DEVICE_NUMERIC_STATS
+      local_aggregation_period: WINDOW_7_DAYS
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2027/10/13"
+
+################################################################################
+# Block Device: Operation Kibibytes
+#
+# A media-agnostic counter representing the number of kibibytes (1024 bytes)
+# transferred by block operations (read, write, flush, trim) received by the
+# underlying storage block driver (e.g. FTL, SDMMC, UFS).
+#
+# Note that BLOCK_FLUSH carries no payload, so its count in this metric will
+# always be 0. For BLOCK_TRIM, the kibibytes represent the discarded range length.
+#
+# Allows measuring the kibibyte-level IO pressure on storage devices across
+# versions and over time regardless of storage media type.
+#
+# Sampling Frequency: 1 sample per 30 minutes.
+#
+# |operation_type|: Refers to the type of block operation received by the
+#                   storage block driver.
+################################################################################
+- id: 5001
+  metric_name: block_operation_kibibytes
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING]
+  metric_dimensions:
+    - *block_operation_type_dimension
+  reports:
+    ################################################
+    # Percentile ranges for daily block kibibytes.
+    ################################################
+    - report_name: block_daily_kibibytes_per_device
+      id: 1
+      report_type: UNIQUE_DEVICE_NUMERIC_STATS
+      local_aggregation_period: WINDOW_1_DAY
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+    ############################################################################
+    # Percentile ranges for weekly block kibibytes. Combined with the daily
+    # report can provide insight into whether higher kibibyte counts are bursty
+    # or more consistent per-device.
+    ############################################################################
+    - report_name: block_weekly_kibibytes_per_device
+      id: 2
+      report_type: UNIQUE_DEVICE_NUMERIC_STATS
+      local_aggregation_period: WINDOW_7_DAYS
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2027/10/13"
+
+# Next ID: 5002
+
+################################################################################
+
 # Fxfs Metrics
 # Reserved Range: [8000, 9000)
 
