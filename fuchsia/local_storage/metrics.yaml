@@ -513,9 +513,23 @@ metric_definitions:
           step_multiplier_float: 2.0
       privacy_mechanism: DE_IDENTIFICATION
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+    - report_name: ftl_wear_count_linear_histogram_per_device
+      id: 3
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      local_aggregation_procedure: MAX_PROCEDURE
+      local_aggregation_period: WINDOW_1_DAY
+      system_profile_selection: SELECT_LAST
+      int_buckets:
+        linear:
+          # Exact 2,000-cycle steps from 0 to 160,000 P/E cycles (50k, 64k, 100k exact).
+          floor: 0
+          num_buckets: 80
+          step_size: 2000
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/11/15"
 
 ################################################################################
 # Nand bit flips corrected by ECC per call.
@@ -547,7 +561,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/11/15"
 
 ################################################################################
 # Repeated read attempts to nand before a successful read, or giving up.
@@ -582,7 +596,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/11/15"
 
 ################################################################################
 # Number of failed read attempts to the nand.
@@ -618,7 +632,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/11/15"
 
 ################################################################################
 # Number of failed reads where we exhausted all attempts
@@ -654,7 +668,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/11/15"
 
 ################################################################################
 # Number of bad blocks found on a device
@@ -700,7 +714,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/11/15"
 
 ################################################################################
 # Intermittent failures reading the last page in a map block
@@ -740,7 +754,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/11/15"
 
 ################################################################################
 # FTL: Block Operation Events
@@ -791,7 +805,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/11/15"
 
 ################################################################################
 # FTL: NAND Operation Events
@@ -851,7 +865,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/11/15"
 
 ################################################################################
 # NAND worn out blocks
@@ -888,7 +902,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/06/24"
+    expiration_date: "2027/11/15"
 
 ################################################################################
 # NAND projected bad blocks
@@ -925,9 +939,57 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/06/24"
+    expiration_date: "2027/11/15"
 
-# Next ID: 2016
+################################################################################
+# FTL: Wear-Lag Distribution Counters
+#
+# Number of FTL blocks whose wear count lags the highest wear count (high_wc)
+# by at least 255 cycles. On Astro there are 1673 FTL blocks.
+#
+# The FTL stores per-block wear lag in a uint8_t clamped at 255, so this tracks
+# the count of saturated blocks. Cycle-unit statistics (such as average or
+# maximum lag) belong in a separate cycle-unit metric if lag is widened later.
+#
+# Sampling Frequency: 1 sample per 30 minutes.
+################################################################################
+- id: 2016
+  metric_name: ftl_wear_lag
+  metric_type: INTEGER
+  metric_units_other: "blocks"
+  metric_semantics: [USAGE_COUNTING]
+  metric_dimensions:
+   - dimension: lag_metric
+     event_codes:
+       0: Unknown
+       1: WEAR_LAG_GE_255_BLOCKS
+  reports:
+    - report_name: per_device_daily_max
+      id: 1
+      report_type: UNIQUE_DEVICE_NUMERIC_STATS
+      local_aggregation_procedure: MAX_PROCEDURE
+      local_aggregation_period: WINDOW_1_DAY
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+    - report_name: per_device_daily_max_histogram
+      id: 2
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      local_aggregation_procedure: MAX_PROCEDURE
+      local_aggregation_period: WINDOW_1_DAY
+      system_profile_selection: SELECT_LAST
+      int_buckets:
+        linear:
+          # 50-block steps from 0 to 1700 blocks.
+          floor: 0
+          num_buckets: 34
+          step_size: 50
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2027/11/15"
+
+# Next ID: 2017
 
 ################################################################################
 
