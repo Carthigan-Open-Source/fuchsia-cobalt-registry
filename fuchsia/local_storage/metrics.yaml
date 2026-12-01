@@ -1277,7 +1277,62 @@ metric_definitions:
     max_release_stage: GA
     expiration_date: "2027/10/13"
 
-# Next ID: 5002
+################################################################################
+# Block Device: I/O Errors
+#
+# A media-agnostic counter representing the number of failed block operations
+# (read, write, flush, trim) reported by the underlying leaf storage block
+# driver (e.g. FTL, SDMMC, UFS, virtio-block).
+#
+# In practice, different devices will typically only populate one driver
+# dimension each (corresponding to their storage hardware), so the
+# operation_type x driver buckets will not form a large cross-product per device
+# in reality.
+#
+# Excludes client argument validation errors (e.g. ZX_ERR_OUT_OF_RANGE,
+# ZX_ERR_NOT_SUPPORTED) and driver shutdown cancellations.
+#
+# Sampling Frequency: 1 sample per 30 minutes.
+#
+# |operation_type|: Refers to the type of block operation that failed.
+# |driver|:         Refers to the leaf hardware block driver reporting the error.
+################################################################################
+- id: 5002
+  metric_name: block_io_errors
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING]
+  metric_dimensions:
+    - *block_operation_type_dimension
+    - dimension: driver
+      event_codes:
+        0: Unknown
+        1: FTL
+        2: SDMMC
+        3: UFS
+        4: VIRTIO_BLOCK
+  reports:
+    ############################################################################
+    # A daily per-device histogram of block I/O errors.
+    ############################################################################
+    - report_name: per_device_daily_counts
+      id: 1
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      system_profile_selection: SELECT_LAST
+      local_aggregation_period: WINDOW_1_DAY
+      int_buckets:
+        exponential:
+          # 0, 1, 2, 4, 8... 64, 128
+          floor: 0
+          num_buckets: 9
+          initial_step: 1
+          step_multiplier_float: 2.0
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2027/11/20"
+
+# Next ID: 5003
 
 ################################################################################
 
