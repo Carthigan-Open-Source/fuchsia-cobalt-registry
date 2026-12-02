@@ -50,7 +50,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/11/24"
+    expiration_date: "2027/12/01"
 
 #####################################################################
 # ambient_request_period
@@ -80,7 +80,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/11/24"
+    expiration_date: "2027/12/01"
 
 #####################################################################
 # client_op_events
@@ -108,4 +108,4 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/11/24"
+    expiration_date: "2027/12/01"
