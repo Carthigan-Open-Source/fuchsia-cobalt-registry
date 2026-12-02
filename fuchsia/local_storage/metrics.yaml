@@ -1462,38 +1462,6 @@ metric_definitions:
 # Reserved Range: [9000, 10000)
 
 ################################################################################
-# Data partition upgrade
-#
-# Used to track the progress of a one-time data partition upgrade.
-# Each `stage` is triggered as a one-off event when that stage begins, which
-# occurs during boot.  Since the overall procedure is intended to be a one-time
-# event, this should only trigger once per device.
-################################################################################
-- id: 9003
-  metric_name: data_partition_upgrade_migrated
-  metric_type: OCCURRENCE
-  metric_semantics: [USAGE_COUNTING]
-  metric_dimensions:
-   - dimension: stage
-     event_codes:
-       0: Unknown
-       1: Skipped
-       2: DetectedFailedUpgrade
-       3: ReadOldData
-       4: WriteNewData
-       5: Done
-     max_event_code: 15
-  reports:
-    - report_name: counts
-      id: 1
-      report_type: FLEETWIDE_OCCURRENCE_COUNTS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2026/05/04"
-
-################################################################################
 # Recovered Out-Of-Space Events
 #
 # Indicates a successful volume extension after performing a corrective action.
@@ -1627,4 +1595,4 @@ metric_definitions:
 # Next ID: 9009
 
 # Deleted metric IDs that must not be reused.
-deleted_metric_ids: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,51,52,53,54,55,56,57,58,59,60,68,69,2000,2001,2002,2004,2005,3000,4000,4002,4004,4006,9000,9001,9002,9005]
+deleted_metric_ids: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,51,52,53,54,55,56,57,58,59,60,68,69,2000,2001,2002,2004,2005,3000,4000,4002,4004,4006,9000,9001,9002,9003,9005]
