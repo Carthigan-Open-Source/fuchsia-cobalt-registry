@@ -44,7 +44,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/12/01"
 
 ################################################################################
 # Compression format
@@ -96,7 +96,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/12/01"
 
 ################################################################################
 # Page fault latency
@@ -193,7 +193,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/12/01"
 
 #####################################################################
 # Total inodes
@@ -223,7 +223,7 @@ metric_definitions:
 
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/12/01"
 
 #####################################################################
 # Files in use
@@ -251,7 +251,7 @@ metric_definitions:
 
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/12/01"
 
 
 #####################################################################
@@ -280,7 +280,7 @@ metric_definitions:
 
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/12/01"
 
 ################################################################################
 # Extents per file fragmentation
@@ -314,7 +314,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/12/01"
 
 ################################################################################
 # In use block fragmentation
@@ -349,7 +349,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/12/01"
 
 ################################################################################
 # Free fragments.
@@ -382,7 +382,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/12/01"
 
 
 ################################################################################
@@ -431,7 +431,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/12/01"
 
 ################################################################################
 # Keymint Unseal Event
@@ -1023,7 +1023,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/12/01"
 
 # Next ID: 3002
 
@@ -1056,7 +1056,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/12/01"
 
 ################################################################################
 # Data Bytes Allocated
@@ -1082,7 +1082,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/12/01"
 
 ################################################################################
 # Inodes Used
@@ -1107,7 +1107,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/12/01"
 
 ################################################################################
 # Inodes Allocated
@@ -1132,7 +1132,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/12/01"
 
 
 ################################################################################
@@ -1166,7 +1166,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/12/01"
 
 # Next ID: 4009
 
@@ -1364,7 +1364,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/12/01"
 
 # Same as above, but as a percentage of the total disk size (integer, 0-100)
 - id: 8001
@@ -1382,7 +1382,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/12/01"
 
 ################################################################################
 # Bytes Borrowed
@@ -1408,7 +1408,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/12/01"
 
 ################################################################################
 # Journal Size
@@ -1434,7 +1434,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/12/01"
 
 # Same as above, but as a percentage of the total disk size (integer, 0-100).
 - id: 8004
@@ -1452,7 +1452,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/12/01"
 
 # Next ID: 8005
 
@@ -1525,7 +1525,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/12/01"
 
 ################################################################################
 # Allocation size histogram.
@@ -1557,7 +1557,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/12/01"
 
 ################################################################################
 # Allocator rebuild trigger histogram.
@@ -1593,7 +1593,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/05/04"
+    expiration_date: "2027/12/01"
 
 ################################################################################
 # Blobfs migrating away from the legacy padded format will have an intermediate
@@ -1622,7 +1622,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/09/02"
+    expiration_date: "2027/12/01"
 
 # Next ID: 9009
 
