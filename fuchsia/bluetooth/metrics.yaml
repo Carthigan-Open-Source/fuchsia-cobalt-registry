@@ -38,42 +38,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/07/01"
-
-
-#####################################################################
-# pairing_method
-#
-# Log an event with the given pairing method event code whenever a
-# pairing request is made by this device or its peer.
-#####################################################################
-- id: 104
-  metric_name: pairing_method_migrated
-  metric_type: OCCURRENCE
-  metric_semantics: [USAGE_COUNTING]
-  metric_dimensions:
-    - dimension: "method"
-      event_codes:
-        0: Consent
-        1: PasskeyDisplay
-        2: PasskeyComparison
-        3: PasskeyEntry
-  reports:
-    #####################################################################
-    # pairing_frequency_by_method
-    #
-    # Generate a histogram where the buckets indicate the pairing method
-    # used for a pairing request and the frequency is the count of
-    # pairing requests initiated.
-    #####################################################################
-    - report_name: pairing_frequency_by_method
-      id: 1
-      report_type: FLEETWIDE_OCCURRENCE_COUNTS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2026/07/01"
+    expiration_date: "2027/12/02"
 
 
 #####################################################################
@@ -120,38 +85,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/07/01"
-
-
-#####################################################################
-# l2cap_open_channel
-#
-# Each time a new l2cap channel is created, an event is generated with
-# the link layer type of channel specified and whether the reporting
-# device is in the LL master role.
-#####################################################################
-- id: 106
-  metric_name: l2cap_open_channel_migrated
-  metric_type: OCCURRENCE
-  metric_semantics: [USAGE_COUNTING]
-  metric_dimensions:
-    - dimension: "link_layer_type"
-      event_codes:
-        0: ACL
-        1: LE
-    - dimension: "initiator"
-      event_codes:
-        0: "True"
-        1: "False"
-  reports:
-    - report_name: l2cap_open_channel_frequency_by_type
-      id: 1
-      report_type: HOURLY_VALUE_NUMERIC_STATS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2026/07/01"
+    expiration_date: "2027/12/02"
 
 #####################################################################
 # a2dp_stream_duration_in_seconds
@@ -213,7 +147,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/07/01"
+    expiration_date: "2027/12/02"
 
 #####################################################################
 # bt_host_adapter_event
@@ -280,7 +214,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/07/01"
+    expiration_date: "2027/12/02"
 
 #####################################################################
 # bt_host_peer_bonding_event
@@ -325,7 +259,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/07/01"
+    expiration_date: "2027/12/02"
 
 #####################################################################
 # bt_host_peer_connection_event
@@ -377,7 +311,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/07/01"
+    expiration_date: "2027/12/02"
 
 #####################################################################
 # avrcp_remote_peer_capabilities
@@ -406,7 +340,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/07/01"
+    expiration_date: "2027/12/02"
 
 ###################################################################
 # bt_host_le_peer_disconnection_event
@@ -451,7 +385,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/07/01"
+    expiration_date: "2027/12/02"
 
 ########################################################################
 # bt_host_bredr_peer_disconnection_event
@@ -496,7 +430,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/07/01"
+    expiration_date: "2027/12/02"
 
 ########################################################################
 # a2dp_remote_peer_capabilities
@@ -526,7 +460,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/07/01"
+    expiration_date: "2027/12/02"
 
 #####################################################################
 # avdtp_delay_report_in_nanoseconds
@@ -568,7 +502,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/07/01"
+    expiration_date: "2027/12/02"
 
 #####################################################################
 # avrcp_target_distinct_peer_player_capabilities
@@ -609,7 +543,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/07/01"
+    expiration_date: "2027/12/02"
 
 #####################################################################
 # broadcom_core_dumps
@@ -632,8 +566,8 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2026/07/01"
+    expiration_date: "2027/12/02"
 
 
 # Deleted metric IDs that must not be reused.
-deleted_metric_ids: [1,2,3,4,5,6,7,8,7,12,13,14,16,17,23,24,25,107]
+deleted_metric_ids: [1,2,3,4,5,6,7,8,7,12,13,14,16,17,23,24,25,104,106,107]
