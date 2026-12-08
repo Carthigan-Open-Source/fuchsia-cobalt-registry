@@ -419,5 +419,56 @@ metric_definitions:
     max_release_stage: GA
     expiration_date: "2027/12/01"
 
+############################################################################
+# key_fetch_status
+#
+# Whenever KeyFetcher attempts to fetch rotating public keys from the static
+# content server, an event is logged with the fetch outcome.
+############################################################################
+- id: 19
+  metric_name: key_fetch_status
+  metric_type: OCCURRENCE
+  metric_semantics: [NETWORK_COMMUNICATION]
+  metric_dimensions:
+    - dimension: result
+      event_codes:
+        0: Unset
+        1: Success
+        2: NetworkError
+        3: ParseError
+        4: InvalidTinkKeyset
+        5: ExpiredKey
+  reports:
+    # Number of devices that saw each fetch result at least once per day.
+    - id: 1
+      report_name: unique_device_counts
+      report_type: UNIQUE_DEVICE_COUNTS
+      local_aggregation_period: WINDOW_1_DAY
+      local_aggregation_procedure: AT_LEAST_ONCE
+      system_profile_selection: SELECT_LAST
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+    # Distribution of the daily per-device count of each fetch result. A
+    # healthy device fetches once per day, or hourly when its keys are close
+    # to expiring. A failing device retries about 27 times per day on backoff
+    # alone; network reconnects and reboots can add more, which land in the
+    # overflow bucket.
+    - id: 2
+      report_name: per_device_histogram
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      local_aggregation_period: WINDOW_1_DAY
+      system_profile_selection: SELECT_LAST
+      privacy_mechanism: DE_IDENTIFICATION
+      int_buckets:
+        linear:
+          floor: 1
+          step_size: 1
+          num_buckets: 40
+        sparse_output: true
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2027/12/01"
+
 # Deleted metric IDs that must not be reused.
 deleted_metric_ids: [1,2,3,4,5,6,7,8,9,10,11,16,18,111]
