@@ -6,6 +6,33 @@
 # Cobalt Project: local_storage
 ################################################################################
 
+project_defaults:
+  expiration_date: "2027/12/01"
+  system_profile_preset: default
+  de_identified_only_config:
+    de_identification_only_project: true
+    max_release_stage: GA
+
+system_profile_presets:
+  default:
+    system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+
+aggregation_presets:
+  daily_device_numeric_stats_max:
+    report_type: UNIQUE_DEVICE_NUMERIC_STATS
+    local_aggregation_procedure: MAX_PROCEDURE
+    local_aggregation_period: WINDOW_1_DAY
+  daily_device_numeric_stats:
+    report_type: UNIQUE_DEVICE_NUMERIC_STATS
+    local_aggregation_period: WINDOW_1_DAY
+  weekly_device_numeric_stats:
+    report_type: UNIQUE_DEVICE_NUMERIC_STATS
+    local_aggregation_period: WINDOW_7_DAYS
+  daily_device_histograms:
+    report_type: UNIQUE_DEVICE_HISTOGRAMS
+    system_profile_selection: SELECT_LAST
+    local_aggregation_period: WINDOW_1_DAY
+
 metric_definitions:
 
 ################################################################################
@@ -38,13 +65,7 @@ metric_definitions:
     ############################################################################
     - report_name: corruption_per_device
       id: 2
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
+      aggregation_preset: daily_device_numeric_stats
 
 ################################################################################
 # Compression format
@@ -80,8 +101,7 @@ metric_definitions:
     ############################################################################
     - report_name: compression_per_device_histogram
       id: 1
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
+      aggregation_preset: daily_device_histograms
       ##########################################################################
       # Since we only log the count once per boot, we use MAX here in case a
       # device reboots several times during the day.
@@ -91,12 +111,6 @@ metric_definitions:
         linear:
           step_size: 20971520 # 20MB
           num_buckets: 100
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 ################################################################################
 # Page fault latency
@@ -155,10 +169,7 @@ metric_definitions:
     - report_name: page_fault_latency_histogram
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2026/05/04"
 
 ################################################################################
@@ -188,12 +199,7 @@ metric_definitions:
     - report_name: version_mount_counts
       id: 1
       report_type: STRING_COUNTS
-      privacy_mechanism: DE_IDENTIFICATION
       string_buffer_max: 10
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 #####################################################################
 # Total inodes
@@ -215,15 +221,7 @@ metric_definitions:
   reports:
     - report_name: total_inodes_count
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_procedure: MAX_PROCEDURE
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
+      aggregation_preset: daily_device_numeric_stats_max
 
 #####################################################################
 # Files in use
@@ -243,15 +241,7 @@ metric_definitions:
   reports:
     - report_name: files_in_use_count
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_procedure: MAX_PROCEDURE
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
+      aggregation_preset: daily_device_numeric_stats_max
 
 
 #####################################################################
@@ -272,15 +262,7 @@ metric_definitions:
   reports:
     - report_name: extent_containers_in_use_count
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_procedure: MAX_PROCEDURE
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
+      aggregation_preset: daily_device_numeric_stats_max
 
 ################################################################################
 # Extents per file fragmentation
@@ -310,11 +292,6 @@ metric_definitions:
     - report_name: fragmentation_extents_per_file_histogram
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 ################################################################################
 # In use block fragmentation
@@ -345,11 +322,6 @@ metric_definitions:
     - report_name: fragmentation_in_use_fragments_histogram
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 ################################################################################
 # Free fragments.
@@ -378,11 +350,6 @@ metric_definitions:
     - report_name: fragmentation_free_fragments_histogram
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 
 ################################################################################
@@ -427,11 +394,6 @@ metric_definitions:
     - report_name: histogram
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 ################################################################################
 # Keymint Unseal Event
@@ -453,13 +415,7 @@ metric_definitions:
   reports:
     - report_name: unseal_failure_per_device
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
+      aggregation_preset: daily_device_numeric_stats
 
 # Next ID: 72
 
@@ -497,11 +453,7 @@ metric_definitions:
     ############################################################################
     - report_name: ftl_wear_count_per_device
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_procedure: MAX_PROCEDURE
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      aggregation_preset: daily_device_numeric_stats_max
     - report_name: ftl_wear_count_histogram_per_device
       id: 2
       report_type: FLEETWIDE_HISTOGRAMS
@@ -511,25 +463,16 @@ metric_definitions:
           num_buckets: 20
           initial_step: 1
           step_multiplier_float: 2.0
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: ftl_wear_count_linear_histogram_per_device
       id: 3
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      aggregation_preset: daily_device_histograms
       local_aggregation_procedure: MAX_PROCEDURE
-      local_aggregation_period: WINDOW_1_DAY
-      system_profile_selection: SELECT_LAST
       int_buckets:
         linear:
           # Exact 2,000-cycle steps from 0 to 160,000 P/E cycles (50k, 64k, 100k exact).
           floor: 0
           num_buckets: 80
           step_size: 2000
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 ################################################################################
 # Nand bit flips corrected by ECC per call.
@@ -557,11 +500,6 @@ metric_definitions:
     - report_name: nand_ecc_bit_flips_histogram
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 ################################################################################
 # Repeated read attempts to nand before a successful read, or giving up.
@@ -592,11 +530,6 @@ metric_definitions:
     - report_name: attempts_histogram
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 ################################################################################
 # Number of failed read attempts to the nand.
@@ -618,8 +551,7 @@ metric_definitions:
     ############################################################################
     - report_name: failures_histogram
       id: 1
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      local_aggregation_period: WINDOW_1_DAY
+      aggregation_preset: daily_device_histograms
       int_buckets:
         exponential:
           # 0, 1, 2, 4, 8... 32768, 65536
@@ -627,12 +559,6 @@ metric_definitions:
           num_buckets: 18
           initial_step: 1
           step_multiplier_float: 2.0
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_selection: SELECT_LAST
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 ################################################################################
 # Number of failed reads where we exhausted all attempts
@@ -654,8 +580,7 @@ metric_definitions:
     ############################################################################
     - report_name: exhausted_histogram
       id: 1
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      local_aggregation_period: WINDOW_1_DAY
+      aggregation_preset: daily_device_histograms
       int_buckets:
         exponential:
           # 0, 1, 2, 4, 8... 64, 128
@@ -663,12 +588,6 @@ metric_definitions:
           num_buckets: 9
           initial_step: 1
           step_multiplier_float: 2.0
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_selection: SELECT_LAST
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 ################################################################################
 # Number of bad blocks found on a device
@@ -699,8 +618,7 @@ metric_definitions:
     ############################################################################
     - report_name: bad_blocks_histogram
       id: 1
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      local_aggregation_period: WINDOW_1_DAY
+      aggregation_preset: daily_device_histograms
       local_aggregation_procedure: MAX_PROCEDURE
       int_buckets:
         exponential:
@@ -709,12 +627,6 @@ metric_definitions:
           num_buckets: 8
           initial_step: 1
           step_multiplier_float: 2.0
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_selection: SELECT_LAST
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 ################################################################################
 # Intermittent failures reading the last page in a map block
@@ -750,11 +662,6 @@ metric_definitions:
     - report_name: counts
       id: 1
       report_type: FLEETWIDE_OCCURRENCE_COUNTS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 ################################################################################
 # FTL: Block Operation Events
@@ -788,10 +695,7 @@ metric_definitions:
     ###################################################
     - report_name: ftl_nand_daily_operations_per_device
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      aggregation_preset: daily_device_numeric_stats
     ############################################################################
     # Percentile ranges for weekly ftl block operations. Combined with the daily
     # report can provide insight into whether higher operation counts are bursty
@@ -799,13 +703,7 @@ metric_definitions:
     ############################################################################
     - report_name: ftl_nand_weekly_operations_per_device
       id: 2
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_7_DAYS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
+      aggregation_preset: weekly_device_numeric_stats
 
 ################################################################################
 # FTL: NAND Operation Events
@@ -848,10 +746,7 @@ metric_definitions:
     ##############################################
     - report_name: ftl_nand_daily_operations_per_device
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      aggregation_preset: daily_device_numeric_stats
     ############################################################################
     # Percentile ranges for weekly nand operations. Combined with the daily
     # report can provide insight into whether higher operation counts are bursty
@@ -859,13 +754,7 @@ metric_definitions:
     ############################################################################
     - report_name: ftl_nand_weekly_operations_per_device
       id: 2
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_7_DAYS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
+      aggregation_preset: weekly_device_numeric_stats
 
 ################################################################################
 # NAND worn out blocks
@@ -887,8 +776,7 @@ metric_definitions:
     ############################################################################
     - report_name: bad_blocks_histogram
       id: 1
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      local_aggregation_period: WINDOW_1_DAY
+      aggregation_preset: daily_device_histograms
       local_aggregation_procedure: MAX_PROCEDURE
       int_buckets:
         exponential:
@@ -897,12 +785,6 @@ metric_definitions:
           num_buckets: 8
           initial_step: 1
           step_multiplier_float: 2.0
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_selection: SELECT_LAST
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 ################################################################################
 # NAND projected bad blocks
@@ -923,8 +805,7 @@ metric_definitions:
     ############################################################################
     - report_name: projected_bad_blocks_histogram
       id: 1
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      local_aggregation_period: WINDOW_1_DAY
+      aggregation_preset: daily_device_histograms
       local_aggregation_procedure: MAX_PROCEDURE
       int_buckets:
         linear:
@@ -934,12 +815,6 @@ metric_definitions:
           floor: 1
           num_buckets: 9
           step_size: 5
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_selection: SELECT_LAST
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 ################################################################################
 # FTL: Wear-Lag Distribution Counters
@@ -966,28 +841,17 @@ metric_definitions:
   reports:
     - report_name: per_device_daily_max
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_procedure: MAX_PROCEDURE
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      aggregation_preset: daily_device_numeric_stats_max
     - report_name: per_device_daily_max_histogram
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      aggregation_preset: daily_device_histograms
       local_aggregation_procedure: MAX_PROCEDURE
-      local_aggregation_period: WINDOW_1_DAY
-      system_profile_selection: SELECT_LAST
       int_buckets:
         linear:
           # 50-block steps from 0 to 1700 blocks.
           floor: 0
           num_buckets: 34
           step_size: 50
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 # Next ID: 2017
 
@@ -1019,11 +883,6 @@ metric_definitions:
     - report_name: fvm_slice_allocations
       id: 3000
       report_type: HOURLY_VALUE_NUMERIC_STATS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 # Next ID: 3002
 
@@ -1049,14 +908,7 @@ metric_definitions:
   reports:
     - report_name: per_device_daily_max
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_procedure: MAX_PROCEDURE
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
+      aggregation_preset: daily_device_numeric_stats_max
 
 ################################################################################
 # Data Bytes Allocated
@@ -1075,14 +927,7 @@ metric_definitions:
   reports:
     - report_name: per_device_daily_max
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_procedure: MAX_PROCEDURE
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
+      aggregation_preset: daily_device_numeric_stats_max
 
 ################################################################################
 # Inodes Used
@@ -1100,14 +945,7 @@ metric_definitions:
   reports:
     - report_name: per_device_daily_max
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_procedure: MAX_PROCEDURE
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
+      aggregation_preset: daily_device_numeric_stats_max
 
 ################################################################################
 # Inodes Allocated
@@ -1125,14 +963,7 @@ metric_definitions:
   reports:
     - report_name: per_device_daily_max
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_procedure: MAX_PROCEDURE
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
+      aggregation_preset: daily_device_numeric_stats_max
 
 
 ################################################################################
@@ -1152,9 +983,7 @@ metric_definitions:
   reports:
     - report_name: per_device_daily_counts
       id: 1
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_1_DAY
+      aggregation_preset: daily_device_histograms
       int_buckets:
         exponential:
           # 0, 1, 2, 4, 8... 64, 128, 256
@@ -1162,11 +991,6 @@ metric_definitions:
           num_buckets: 10
           initial_step: 1
           step_multiplier_float: 2.0
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 # Next ID: 4009
 
@@ -1209,10 +1033,7 @@ metric_definitions:
     ################################################
     - report_name: block_daily_operations_per_device
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      aggregation_preset: daily_device_numeric_stats
     ############################################################################
     # Percentile ranges for weekly block operations. Combined with the daily
     # report can provide insight into whether higher operation counts are bursty
@@ -1220,13 +1041,7 @@ metric_definitions:
     ############################################################################
     - report_name: block_weekly_operations_per_device
       id: 2
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_7_DAYS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
+      aggregation_preset: weekly_device_numeric_stats
 
 ################################################################################
 # Block Device: Operation Kibibytes
@@ -1258,10 +1073,7 @@ metric_definitions:
     ################################################
     - report_name: block_daily_kibibytes_per_device
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      aggregation_preset: daily_device_numeric_stats
     ############################################################################
     # Percentile ranges for weekly block kibibytes. Combined with the daily
     # report can provide insight into whether higher kibibyte counts are bursty
@@ -1269,13 +1081,7 @@ metric_definitions:
     ############################################################################
     - report_name: block_weekly_kibibytes_per_device
       id: 2
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_7_DAYS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
+      aggregation_preset: weekly_device_numeric_stats
 
 ################################################################################
 # Block Device: I/O Errors
@@ -1316,9 +1122,7 @@ metric_definitions:
     ############################################################################
     - report_name: per_device_daily_counts
       id: 1
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_1_DAY
+      aggregation_preset: daily_device_histograms
       int_buckets:
         exponential:
           # 0, 1, 2, 4, 8... 64, 128
@@ -1326,11 +1130,6 @@ metric_definitions:
           num_buckets: 9
           initial_step: 1
           step_multiplier_float: 2.0
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 # Next ID: 5003
 
@@ -1357,14 +1156,7 @@ metric_definitions:
   reports:
     - report_name: per_device_daily_max
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_procedure: MAX_PROCEDURE
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
+      aggregation_preset: daily_device_numeric_stats_max
 
 # Same as above, but as a percentage of the total disk size (integer, 0-100)
 - id: 8001
@@ -1375,14 +1167,7 @@ metric_definitions:
   reports:
     - report_name: per_device_daily_max
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_procedure: MAX_PROCEDURE
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
+      aggregation_preset: daily_device_numeric_stats_max
 
 ################################################################################
 # Bytes Borrowed
@@ -1401,14 +1186,7 @@ metric_definitions:
   reports:
     - report_name: per_device_daily_max
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_procedure: MAX_PROCEDURE
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
+      aggregation_preset: daily_device_numeric_stats_max
 
 ################################################################################
 # Journal Size
@@ -1427,14 +1205,7 @@ metric_definitions:
   reports:
     - report_name: per_device_daily_max
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_procedure: MAX_PROCEDURE
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
+      aggregation_preset: daily_device_numeric_stats_max
 
 # Same as above, but as a percentage of the total disk size (integer, 0-100).
 - id: 8004
@@ -1445,14 +1216,7 @@ metric_definitions:
   reports:
     - report_name: per_device_daily_max
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_procedure: MAX_PROCEDURE
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
+      aggregation_preset: daily_device_numeric_stats_max
 
 # Next ID: 8005
 
@@ -1479,9 +1243,7 @@ metric_definitions:
   reports:
     - report_name: per_device_daily_counts
       id: 1
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_1_DAY
+      aggregation_preset: daily_device_histograms
       int_buckets:
         exponential:
           # 0, 1, 2, 4, 8... 64, 128, 256
@@ -1489,11 +1251,6 @@ metric_definitions:
           num_buckets: 10
           initial_step: 1
           step_multiplier_float: 2.0
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 ################################################################################
 # Allocation size histogram.
@@ -1521,11 +1278,6 @@ metric_definitions:
     - report_name: allocation_size_histogram_report
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 ################################################################################
 # Allocator rebuild trigger histogram.
@@ -1557,11 +1309,6 @@ metric_definitions:
     - report_name: rebuild_strategy_triggers_report
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 ################################################################################
 # Blobfs migrating away from the legacy padded format will have an intermediate
@@ -1583,14 +1330,7 @@ metric_definitions:
   reports:
     - report_name: files_in_layout
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_procedure: MAX_PROCEDURE
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
+      aggregation_preset: daily_device_numeric_stats_max
 
 # Next ID: 9009
 
