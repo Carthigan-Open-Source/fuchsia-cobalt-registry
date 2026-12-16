@@ -1,0 +1,148 @@
+# Copyright 2019 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+metric_definitions:
+
+###############################################################################
+# fuchsia networking
+#
+# All metrics are logged every 10 minutes as a result of Sampler forwarding
+# Netstack's Inspect data.
+###############################################################################
+
+###############################################################################
+# need_more_fragments
+#
+# The number of times since boot that the netstack has required more fragments
+# to reassemble a packet.
+###############################################################################
+- id: 39
+  metric_name: need_more_fragments
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING, NETWORK_COMMUNICATION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2027/12/02"
+  metric_dimensions:
+    - dimension: ip_version
+      event_codes:
+        4: ipv4
+        6: ipv6
+  reports:
+    - report_name: per_device_histograms_1day
+      id: 1
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      system_profile_selection: SELECT_LAST
+      local_aggregation_period: WINDOW_1_DAY
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 16
+          initial_step: 10
+          step_multiplier_float: 2.0
+
+###############################################################################
+# conntrack_table_limit_hits
+#
+# The number of times since boot that the conntrack connection limit has been
+# hit.
+###############################################################################
+- id: 41
+  metric_name: conntrack_table_limit_hits
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING, NETWORK_COMMUNICATION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2027/12/02"
+  metric_dimensions:
+    - dimension: ip_version
+      event_codes:
+        4: ipv4
+        6: ipv6
+  reports:
+    - report_name: per_device_histograms_1day
+      id: 1
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      system_profile_selection: SELECT_LAST
+      local_aggregation_period: WINDOW_1_DAY
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 16
+          initial_step: 10
+          step_multiplier_float: 2.0
+
+###############################################################################
+# conntrack_table_limit_drops
+#
+# The number of times since boot that a packet has been dropped because room
+# could not be made in the conntrack table.
+###############################################################################
+- id: 42
+  metric_name: conntrack_table_limit_drops
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING, NETWORK_COMMUNICATION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2027/12/02"
+  metric_dimensions:
+    - dimension: ip_version
+      event_codes:
+        4: ipv4
+        6: ipv6
+  reports:
+    - report_name: device_histogram
+      id: 1
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      system_profile_selection: SELECT_LAST
+      local_aggregation_period: WINDOW_1_DAY
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 16
+          initial_step: 10
+          step_multiplier_float: 2.0
+
+###############################################################################
+# conntrack_num_entries
+#
+# The current number of connections currently being tracked by conntrack.
+###############################################################################
+- id: 43
+  metric_name: conntrack_num_entries
+  metric_type: INTEGER
+  metric_units_other: "entries"
+  metric_semantics: [USAGE_COUNTING, NETWORK_COMMUNICATION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2027/12/02"
+  metric_dimensions:
+    - dimension: ip_version
+      event_codes:
+        4: ipv4
+        6: ipv6
+  reports:
+    - report_name: per_device_histograms_1day
+      id: 1
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      system_profile_selection: SELECT_LAST
+      local_aggregation_period: WINDOW_1_DAY
+      local_aggregation_procedure: MAX_PROCEDURE
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      int_buckets:
+        exponential:
+          floor: 0
+          num_buckets: 16
+          initial_step: 10
+          step_multiplier_float: 2.0
+
+# Deleted metric IDs that must not be reused.
+deleted_metric_ids: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,40,500,501,502,503]

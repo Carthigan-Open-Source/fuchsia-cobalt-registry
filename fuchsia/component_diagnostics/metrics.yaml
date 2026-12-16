@@ -1,0 +1,185 @@
+# Copyright 2020 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+metric_definitions:
+################################################################################
+# GetNext Requests
+#
+# The number of times that a client of Archivist reads a new batch.
+#
+# Every minute we log the number of times that a client of Archivist
+# has read a new batch, along with event codes specifying which pipeline
+# was read and the data type of the batch read.
+#
+################################################################################
+- id: 101
+  metric_name: batch_iterator_get_next_requests_migrated
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING]
+  metric_dimensions:
+    - dimension: pipeline
+      event_codes: &pipelines
+        0: All
+        1: Feedback
+        2: LegacyMetrics
+        3: LoWPAN
+    - dimension: data_type
+      event_codes: &data_types
+        0: Inspect
+        1: Logs
+        2: Lifecycle
+  reports:
+    - report_name: batch_iterator_get_next_requests
+      id: 1
+      report_type: HOURLY_VALUE_NUMERIC_STATS
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2027/11/01"
+################################################################################
+# GetNext Result Count
+#
+# The number of results that were returned from GetNext calls
+#
+# Every minute we log the number of results Archivist returns in GetNext calls
+# along with event codes specifying which pipeline and data type was returned.
+#
+################################################################################
+- id: 103
+  metric_name: batch_iterator_get_next_result_count_migrated
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING]
+  metric_dimensions:
+    - dimension: pipeline
+      event_codes: *pipelines
+    - dimension: data_type
+      event_codes: *data_types
+  reports:
+    - report_name: batch_iterator_get_next_result_count
+      id: 1
+      report_type: HOURLY_VALUE_NUMERIC_STATS
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2027/11/01"
+################################################################################
+# GetNext Result Errors
+#
+# The number of results containing errors returned from GetNext
+#
+# Every minute we log the number of error results Archivist returns in GetNext calls
+# along with event codes specifying which pipeline and data type was returned.
+#
+################################################################################
+- id: 104
+  metric_name: batch_iterator_get_next_result_errors_migrated
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING]
+  metric_dimensions:
+    - dimension: pipeline
+      event_codes: *pipelines
+    - dimension: data_type
+      event_codes: *data_types
+  reports:
+    - report_name: batch_iterator_get_next_result_errors
+      id: 1
+      report_type: HOURLY_VALUE_NUMERIC_STATS
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2027/11/01"
+################################################################################
+# Component timeouts count
+#
+# The number of components that timed out while reading their data.
+#
+# Every minute we log the number of times the Archivist attempted to read data
+# for a component, but that component timed out, along with event codes
+# specifying which pipeline and data type Archivist was attempting to read.
+#
+################################################################################
+- id: 105
+  metric_name: component_timeouts_count_migrated
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING]
+  metric_dimensions:
+    - dimension: pipeline
+      event_codes: *pipelines
+    - dimension: data_type
+      event_codes: *data_types
+  reports:
+    - report_name: component_timeouts_count
+      id: 1
+      report_type: HOURLY_VALUE_NUMERIC_STATS
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2027/11/01"
+################################################################################
+# Archive Accessor Connections
+#
+# The number of connections opened to the ArchiveAccessor
+#
+# Every minute we log the number of incoming connections to the Archivist,
+# along with an event code specifying which pipeline was connected to.
+#
+################################################################################
+- id: 106
+  metric_name: archive_accessor_connections_opened_migrated
+  metric_type: OCCURRENCE
+  metric_semantics: [USAGE_COUNTING]
+  metric_dimensions:
+    - dimension: pipeline
+      event_codes: *pipelines
+  reports:
+    - report_name: archive_accessor_connections_opened
+      id: 1
+      report_type: HOURLY_VALUE_NUMERIC_STATS
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2027/11/01"
+################################################################################
+# Syslog buffer duration at capacity (monotonic)
+#
+# Over 1 day, the minimum period of monotonic time covered by the logs that
+# Archivist holds in its syslog buffer.
+#
+# Sampler reads the value, in minutes, from Archivist's Inspect: the monotonic
+# time elapsed since the oldest chunk of logs still in the buffer was started.
+# Archivist only publishes the value once the buffer is at capacity, that is
+# once it has dropped old logs to make room for new ones. Monotonic time does
+# not advance while the device is suspended, unlike the boot time measured by
+# syslog_duration_at_capacity in the feedback project.
+#
+################################################################################
+- id: 109
+  metric_name: syslog_buffer_duration_at_capacity_monotonic
+  metric_type: INTEGER
+  metric_units: MINUTES
+  metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
+  reports:
+    - report_name: per_device_daily_histogram_min
+      id: 1
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      local_aggregation_period: WINDOW_1_DAY
+      local_aggregation_procedure: MIN_PROCEDURE
+      system_profile_selection: REPORT_ALL
+      int_buckets:
+        linear:
+          floor: 0
+          step_size: 5 # 5 minutes
+          num_buckets: 288 # Up to 24 hours
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2027/11/01"
+
+deleted_metric_ids: [1,2,3,4,5,6,7,8,102,107,108]

@@ -1,0 +1,642 @@
+# Copyright 2020 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+################################################################################
+# Cobalt Project: power
+################################################################################
+
+metric_definitions:
+
+#####################################################################
+# thermal_limit_result_migrated
+#
+# Log the result of thermal mitigation. When the device is being
+# thermally limited, we will either exit limiting after successful
+# mitigation, or by device reboot if mitigation was not successful.
+# Entering thermal mitigation indicates the device is operating at a
+# higher temperature than is desired or expected, and should
+# therefore be considered a generally rare event without an estimate
+# on frequency.
+#####################################################################
+- id: 105
+  metric_name: thermal_limit_result_migrated
+  metric_type: OCCURRENCE
+  metric_semantics: [OUTSIDE_ENVIRONMENT, USAGE_COUNTING]
+  metric_dimensions:
+    - dimension: result
+      event_codes:
+        0: Mitigated
+        1: Shutdown
+      max_event_code: 7
+  reports:
+    - report_name: thermal_limit_result_count
+      id: 1
+      report_type: FLEETWIDE_OCCURRENCE_COUNTS
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      privacy_mechanism: DE_IDENTIFICATION
+    - report_name: thermal_limit_result_unique_devices_1_day
+      id: 2
+      report_type: UNIQUE_DEVICE_COUNTS
+      system_profile_selection: SELECT_LAST
+      local_aggregation_period: WINDOW_1_DAY
+      local_aggregation_procedure: AT_LEAST_ONCE
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+    - report_name: thermal_limit_result_unique_devices_7_day
+      id: 3
+      report_type: UNIQUE_DEVICE_COUNTS
+      system_profile_selection: SELECT_LAST
+      local_aggregation_period: WINDOW_7_DAYS
+      local_aggregation_procedure: AT_LEAST_ONCE
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2026/07/02"
+
+
+#####################################################################
+# raw_temperature_migrated
+#
+# Records the raw temperature as seen by the PowerManager at each
+# iteration of the thermal policy. The 'sensor' dimension is used to
+# select and identify which temperature sensor the metric is referring
+# to. The histogram data is flushed to Cobalt after 100 iterations
+# (100 seconds).
+#####################################################################
+- id: 106
+  metric_name: raw_temperature_migrated
+  metric_type: INTEGER_HISTOGRAM
+  metric_units_other: "°C"
+  metric_semantics: [OUTSIDE_ENVIRONMENT]
+  metric_dimensions:
+    - dimension: sensor
+      event_codes:
+        0: Ambient
+        1: ThermalPolicyInput1
+      max_event_code: 15
+  int_buckets:
+    linear:
+      floor: 20         # 20C
+      num_buckets: 80   # 20C - 100C
+      step_size: 1
+  reports:
+    - report_name: raw_temperature_histogram
+      id: 1
+      report_type: FLEETWIDE_HISTOGRAMS
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2026/07/02"
+
+################################################################################
+# min_power_consumption
+#
+# The minimum power consumption measured over the previous minute is logged
+# alongside the device idle status and identifiers for any onboard power sensors.
+################################################################################
+- id: 1004
+  metric_name: min_power_consumption
+  metric_type: INTEGER_HISTOGRAM
+  metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
+  metric_units_other: "milliwatts"
+  metric_dimensions:
+    - dimension: sensor_target
+      event_codes:
+        0: Unknown
+        1: Mlb
+        2: Audio
+    - dimension: idleness
+      event_codes:
+        0: Unknown
+        1: Idle
+        2: Active
+  int_buckets:
+    linear:
+      floor: 0
+      num_buckets: 100 # 0-5W, 50mW bucket
+      step_size: 50
+  reports:
+    - report_name: histograms
+      id: 1
+      report_type: FLEETWIDE_HISTOGRAMS
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      system_profile_selection: REPORT_ALL
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2026/07/02"
+################################################################################
+# max_power_consumption
+#
+# The maximum power consumption measured over the previous minute is logged
+# alongside the device idle status and identifiers for any onboard power sensors.
+################################################################################
+- id: 1005
+  metric_name: max_power_consumption
+  metric_type: INTEGER_HISTOGRAM
+  metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
+  metric_units_other: "milliwatts"
+  metric_dimensions:
+    - dimension: sensor_target
+      event_codes:
+        0: Unknown
+        1: Mlb
+        2: Audio
+    - dimension: idleness
+      event_codes:
+        0: Unknown
+        1: Idle
+        2: Active
+  int_buckets:
+    linear:
+      floor: 0
+      num_buckets: 100 # 0-5W, 50mW bucket
+      step_size: 50
+  reports:
+    - report_name: histograms
+      id: 1
+      report_type: FLEETWIDE_HISTOGRAMS
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      system_profile_selection: REPORT_ALL
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2026/07/02"
+################################################################################
+# avg_power_consumption
+#
+# The average power consumption measured over the previous minute is logged
+# alongside the device idle status and identifiers for any onboard power sensors.
+################################################################################
+- id: 1006
+  metric_name: avg_power_consumption
+  metric_type: INTEGER_HISTOGRAM
+  metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
+  metric_units_other: "milliwatts"
+  metric_dimensions:
+    - dimension: sensor_target
+      event_codes:
+        0: Unknown
+        1: Mlb
+        2: Audio
+    - dimension: idleness
+      event_codes:
+        0: Unknown
+        1: Idle
+        2: Active
+  int_buckets:
+    linear:
+      floor: 0
+      num_buckets: 100 # 0-5W, 50mW bucket
+      step_size: 50
+  reports:
+    - report_name: histograms
+      id: 1
+      report_type: FLEETWIDE_HISTOGRAMS
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      system_profile_selection: REPORT_ALL
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2026/07/02"
+################################################################################
+# median_power_consumption
+#
+# The median power consumption measured over the previous minute is logged
+# alongside the device idle status and identifiers for any onboard power sensors.
+################################################################################
+- id: 1007
+  metric_name: median_power_consumption
+  metric_type: INTEGER_HISTOGRAM
+  metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
+  metric_units_other: "milliwatts"
+  metric_dimensions:
+    - dimension: sensor_target
+      event_codes:
+        0: Unknown
+        1: Mlb
+        2: Audio
+    - dimension: idleness
+      event_codes:
+        0: Unknown
+        1: Idle
+        2: Active
+  int_buckets:
+    linear:
+      floor: 0
+      num_buckets: 100 # 0-5W, 50mW bucket
+      step_size: 50
+  reports:
+    - report_name: histograms
+      id: 1
+      report_type: FLEETWIDE_HISTOGRAMS
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      system_profile_selection: REPORT_ALL
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2026/07/02"
+
+################################################################################
+# Power Broker Inspect VMO, used bytes
+#
+# Over 1 day, the maximum observed bytes used in Power Broker's Inspect VMO.
+# If it gets too large, we will fail to capture events.
+################################################################################
+- id: 7
+  metric_name: power_broker_inspect_vmo_used_bytes
+  metric_type: INTEGER
+  metric_units: BYTES
+  metric_semantics: [DATA_SIZE]
+  reports:
+    - report_name: per_device_daily_max
+      id: 1
+      report_type: UNIQUE_DEVICE_NUMERIC_STATS
+      local_aggregation_period: WINDOW_1_DAY
+      local_aggregation_procedure: MAX_PROCEDURE
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+    - report_name: per_device_daily_histogram_max
+      id: 2
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      local_aggregation_period: WINDOW_1_DAY
+      local_aggregation_procedure: MAX_PROCEDURE
+      int_buckets:
+        linear:
+          floor: 0
+          step_size: 4096 # 4 KB, Page size
+          num_buckets: 1024 # up to 4 MB
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_selection: REPORT_ALL
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    expiration_date: "2026/07/02"
+    max_release_stage: GA
+
+################################################################################
+# Power Broker Inspect VMO, used fraction in fixed-point decimal with two
+# fractional digits. E.g., 5626 means 56.26%.
+#
+# Over 1 day, the maximum observed used ratio in Power Broker's Inspect VMO.
+# If it reaches 10000 (ie 100%), we will fail to capture events.
+# The values are truncated downward on the client.
+################################################################################
+- id: 8
+  metric_name: power_broker_inspect_vmo_used_per_ten_k
+  metric_type: INTEGER
+  metric_units: METRIC_UNITS_OTHER
+  metric_units_other: "per_ten_k"
+  metric_semantics: [DATA_SIZE]
+  reports:
+    - report_name: per_device_daily_max
+      id: 1
+      report_type: UNIQUE_DEVICE_NUMERIC_STATS
+      local_aggregation_period: WINDOW_1_DAY
+      local_aggregation_procedure: MAX_PROCEDURE
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+    - report_name: per_device_daily_histogram_max
+      id: 2
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      local_aggregation_period: WINDOW_1_DAY
+      local_aggregation_procedure: MAX_PROCEDURE
+      int_buckets:
+        linear:
+          floor: 0
+          step_size: 100
+          num_buckets: 100
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_selection: REPORT_ALL
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    expiration_date: "2026/07/02"
+    max_release_stage: GA
+
+################################################################################
+# Power Broker Inspect, capacity of power event buffer
+#
+# Over 1 day, the maximum buffer capacity observed in Power Broker's Inspect.
+# If we roll out a capacity increase, we want to observe its propagation.
+################################################################################
+- id: 9
+  metric_name: power_broker_inspect_event_buffer_capacity
+  metric_type: INTEGER
+  metric_units: METRIC_UNITS_OTHER
+  metric_units_other: "count"
+  metric_semantics: [DATA_SIZE]
+  reports:
+    - report_name: per_device_daily_max
+      id: 2
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      local_aggregation_period: WINDOW_1_DAY
+      local_aggregation_procedure: MAX_PROCEDURE
+      int_buckets:
+        linear:
+          floor: 0
+          step_size: 256    # Reasonable granularity of buffer sizing.
+          num_buckets: 1024 # Dynamic range is 0 - 262,144 events.
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_selection: SELECT_LAST
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  deleted_report_ids: [1]   # Do not reuse within this Metric.
+  meta_data:
+    expiration_date: "2026/07/02"
+    max_release_stage: GA
+
+################################################################################
+# Power Broker Inspect, power event history duration
+#
+# Over 1 day, the minimum wall clock period captured by Power Broker's Inspect.
+# If it gets smaller, we will fail to capture earlier events of interest.
+# Measurement happens on Inspect sampling, a lazy node is inflated with the
+# device's current history duration when Inspect event buffer is at capacity.
+################################################################################
+- id: 11
+  metric_name: power_broker_inspect_event_history_duration_seconds
+  metric_type: INTEGER
+  metric_units: SECONDS
+  metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
+  reports:
+    - report_name: per_device_daily_histogram_min
+      id: 1
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      local_aggregation_period: WINDOW_1_DAY
+      local_aggregation_procedure: MIN_PROCEDURE
+      system_profile_selection: REPORT_ALL
+      int_buckets:
+        linear:
+          floor: 0
+          step_size: 300 # 5min in s = 5 * 60
+          num_buckets: 288 # up to 24hrs.
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    expiration_date: "2026/07/02"
+    max_release_stage: GA
+
+################################################################################
+# System Activity Governor Inspect VMO, used bytes
+#
+# Over 1 day, the maximum observed bytes used in System Activity Governor's
+# Inspect VMO. If it gets too large, we will fail to capture events.
+################################################################################
+- id: 12
+  metric_name: system_activity_governor_inspect_vmo_used_bytes
+  metric_type: INTEGER
+  metric_units: BYTES
+  metric_semantics: [DATA_SIZE]
+  reports:
+    - report_name: per_device_daily_max
+      id: 1
+      report_type: UNIQUE_DEVICE_NUMERIC_STATS
+      local_aggregation_period: WINDOW_1_DAY
+      local_aggregation_procedure: MAX_PROCEDURE
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+    - report_name: per_device_daily_histogram_max
+      id: 2
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      local_aggregation_period: WINDOW_1_DAY
+      local_aggregation_procedure: MAX_PROCEDURE
+      int_buckets:
+        linear:
+          floor: 0
+          step_size: 4096 # 4 KB, Page size
+          num_buckets: 1024 # up to 4 MB
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_selection: REPORT_ALL
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    expiration_date: "2026/07/02"
+    max_release_stage: GA
+
+################################################################################
+# System Activity Governor Inspect VMO, used fraction in fixed-point decimal
+# with two fractional digits. E.g., 5626 means 56.26%.
+#
+# per_device_daily_max: Over 1 day, the maximum observed used ratio in System
+# Activity Governor's Inspect VMO. If it reaches 10000 (ie 100%), we will fail
+# to capture events. The values are truncated downward on the client.
+#
+# per_device_daily_histogram_max: Over 1 day, the maximum observed usage ratio,
+# collected across the fleet as percentages.
+################################################################################
+- id: 13
+  metric_name: system_activity_governor_inspect_vmo_used_per_ten_k
+  metric_type: INTEGER
+  metric_units: METRIC_UNITS_OTHER
+  metric_units_other: "per_ten_k"
+  metric_semantics: [DATA_SIZE]
+  reports:
+    - report_name: per_device_daily_max
+      id: 1
+      report_type: UNIQUE_DEVICE_NUMERIC_STATS
+      local_aggregation_period: WINDOW_1_DAY
+      local_aggregation_procedure: MAX_PROCEDURE
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+    - report_name: per_device_daily_histogram_max
+      id: 2
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      local_aggregation_period: WINDOW_1_DAY
+      local_aggregation_procedure: MAX_PROCEDURE
+      int_buckets:
+        linear:
+          floor: 0
+          step_size: 100
+          num_buckets: 100
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_selection: REPORT_ALL
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    expiration_date: "2026/07/02"
+    max_release_stage: GA
+
+################################################################################
+# System Activity Governor Inspect, capacity of power event buffer
+#
+# Over 1 day, the maximum buffer capacity observed in System Activity Governor's
+# Inspect. If we roll out a capacity increase, we want to observe its
+# propagation.
+################################################################################
+- id: 14
+  metric_name: system_activity_governor_inspect_event_buffer_capacity
+  metric_type: INTEGER
+  metric_units: METRIC_UNITS_OTHER
+  metric_units_other: "count"
+  metric_semantics: [DATA_SIZE]
+  reports:
+    - report_name: per_device_daily_max
+      id: 1
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      local_aggregation_period: WINDOW_1_DAY
+      local_aggregation_procedure: MAX_PROCEDURE
+      int_buckets:
+        linear:
+          floor: 0
+          step_size: 256    # Reasonable granularity of buffer sizing.
+          num_buckets: 1024 # Dynamic range is 0 - 262,144 events.
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_selection: SELECT_LAST
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    expiration_date: "2026/07/02"
+    max_release_stage: GA
+
+################################################################################
+# System Activity Governor Inspect, power event history duration
+#
+# Over 1 day, the minimum wall clock period captured by System Activity
+# Governor's Inspect. If it gets smaller, we will fail to capture earlier events
+# of interest. Measurement happens on Inspect sampling, a lazy node is inflated
+# with the device's current history duration when Inspect event buffer is at
+# capacity.
+################################################################################
+- id: 15
+  metric_name: system_activity_governor_inspect_event_history_duration_seconds
+  metric_type: INTEGER
+  metric_units: SECONDS
+  metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
+  reports:
+    - report_name: per_device_daily_histogram_min
+      id: 1
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      local_aggregation_period: WINDOW_1_DAY
+      local_aggregation_procedure: MIN_PROCEDURE
+      system_profile_selection: REPORT_ALL
+      int_buckets:
+        linear:
+          floor: 0
+          step_size: 300 # 5min in s = 5 * 60
+          num_buckets: 288 # up to 24hrs.
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    expiration_date: "2026/07/02"
+    max_release_stage: GA
+
+################################################################################
+# ODPM suspend and resume average power consumption in microwatts
+#
+# Records average power consumption for each ODPM power rail across system
+# suspension and resumption periods.
+################################################################################
+- id: 16
+  metric_name: odpm_suspend_resume_avg_power_uw
+  metric_type: INTEGER
+  metric_units: METRIC_UNITS_OTHER
+  metric_units_other: "microwatts"
+  metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
+  metric_dimensions:
+    - dimension: rail
+      max_event_code: 1000
+    - dimension: phase
+      event_codes:
+        0: Unknown
+        1: Suspended
+        2: Active
+  reports:
+    - report_name: hourly_stats
+      id: 1
+      report_type: HOURLY_VALUE_NUMERIC_STATS
+      local_aggregation_procedure: MEAN
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_selection: REPORT_ALL
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+    - report_name: per_device_daily_stats
+      id: 2
+      report_type: UNIQUE_DEVICE_NUMERIC_STATS
+      local_aggregation_period: WINDOW_1_DAY
+      local_aggregation_procedure: MEAN
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_selection: REPORT_ALL
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    expiration_date: "2027/09/29"
+    max_release_stage: GA
+
+################################################################################
+# ODPM suspend and resume minimum power consumption in microwatts
+#
+# Records minimum power consumption for each ODPM power rail across system
+# suspension and resumption periods.
+################################################################################
+- id: 17
+  metric_name: odpm_suspend_resume_min_power_uw
+  metric_type: INTEGER
+  metric_units: METRIC_UNITS_OTHER
+  metric_units_other: "microwatts"
+  metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
+  metric_dimensions:
+    - dimension: rail
+      max_event_code: 1000
+    - dimension: phase
+      event_codes:
+        0: Unknown
+        1: Suspended
+        2: Active
+  reports:
+    - report_name: hourly_stats
+      id: 1
+      report_type: HOURLY_VALUE_NUMERIC_STATS
+      local_aggregation_procedure: MIN_PROCEDURE
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_selection: REPORT_ALL
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+    - report_name: per_device_daily_stats
+      id: 2
+      report_type: UNIQUE_DEVICE_NUMERIC_STATS
+      local_aggregation_period: WINDOW_1_DAY
+      local_aggregation_procedure: MIN_PROCEDURE
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_selection: REPORT_ALL
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    expiration_date: "2027/09/29"
+    max_release_stage: GA
+
+################################################################################
+# ODPM suspend and resume maximum power consumption in microwatts
+#
+# Records maximum power consumption for each ODPM power rail across system
+# suspension and resumption periods.
+################################################################################
+- id: 18
+  metric_name: odpm_suspend_resume_max_power_uw
+  metric_type: INTEGER
+  metric_units: METRIC_UNITS_OTHER
+  metric_units_other: "microwatts"
+  metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
+  metric_dimensions:
+    - dimension: rail
+      max_event_code: 1000
+    - dimension: phase
+      event_codes:
+        0: Unknown
+        1: Suspended
+        2: Active
+  reports:
+    - report_name: hourly_stats
+      id: 1
+      report_type: HOURLY_VALUE_NUMERIC_STATS
+      local_aggregation_procedure: MAX_PROCEDURE
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_selection: REPORT_ALL
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+    - report_name: per_device_daily_stats
+      id: 2
+      report_type: UNIQUE_DEVICE_NUMERIC_STATS
+      local_aggregation_period: WINDOW_1_DAY
+      local_aggregation_procedure: MAX_PROCEDURE
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_selection: REPORT_ALL
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    expiration_date: "2027/09/29"
+    max_release_stage: GA
+
+# Deleted metric IDs that must not be reused.
+deleted_metric_ids: [1,2,3,4,5,6,10,101,1000,1001,1002,1003]

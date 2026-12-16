@@ -1,0 +1,384 @@
+# Copyright 2021 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+################################################################################
+# Cobalt Project: audio_drivers
+################################################################################
+
+metric_definitions:
+
+################################################################################
+# Next Metric ID: 23
+################################################################################
+
+################################################################################
+# seconds_until_error
+#
+# The number of seconds from boot to when a codec error is detected.
+# Very infrequent.
+# Logged by a codec driver via Lapis.
+################################################################################
+- id: 1
+  metric_name: seconds_until_error
+  metric_units: SECONDS
+  metric_type: INTEGER
+  metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
+  reports:
+    - report_name: histogram
+      id: 1
+      report_type: HOURLY_VALUE_HISTOGRAMS
+      system_profile_selection: SELECT_LAST
+      privacy_mechanism: DE_IDENTIFICATION
+      local_aggregation_procedure: MAX_PROCEDURE
+      int_buckets: &error_time_buckets
+        exponential:
+          floor: 1
+          num_buckets: 5
+          initial_step: 60
+          step_multiplier_float: 60.0
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+    - report_name: histogram_daily
+      id: 2
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      system_profile_selection: SELECT_LAST
+      local_aggregation_period: WINDOW_1_DAY
+      privacy_mechanism: DE_IDENTIFICATION
+      local_aggregation_procedure: MAX_PROCEDURE
+      int_buckets: *error_time_buckets
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2023/11/02"
+
+################################################################################
+# seconds_until_interrupt
+#
+# The number of seconds from boot to when a codec interrupt triggered.
+# Always occurs at boot once, afterwards not expected unless certain errors
+# trigger a new interrupt. Logged by a codec driver via Lapis.
+################################################################################
+- id: 2
+  metric_name: seconds_until_interrupt
+  metric_units: SECONDS
+  metric_type: INTEGER
+  metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
+  reports:
+    - report_name: histogram
+      id: 1
+      report_type: HOURLY_VALUE_HISTOGRAMS
+      system_profile_selection: SELECT_LAST
+      privacy_mechanism: DE_IDENTIFICATION
+      local_aggregation_procedure: MAX_PROCEDURE
+      int_buckets: &interrupt_time_buckets
+        exponential:
+          floor: 30
+          num_buckets: 5
+          initial_step: 60
+          step_multiplier_float: 60.0
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+    - report_name: histogram_daily
+      id: 2
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      system_profile_selection: SELECT_LAST
+      local_aggregation_period: WINDOW_1_DAY
+      privacy_mechanism: DE_IDENTIFICATION
+      local_aggregation_procedure: MAX_PROCEDURE
+      int_buckets: *interrupt_time_buckets
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2023/11/02"
+
+################################################################################
+# seconds_until_first_error
+#
+# The number of seconds from boot to when the first codec error is detected.
+# Very infrequent.
+# Logged by a codec driver via Lapis.
+################################################################################
+- id: 3
+  metric_name: seconds_until_first_error
+  metric_units: SECONDS
+  metric_type: INTEGER
+  metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
+  reports:
+    - report_name: histogram
+      id: 1
+      report_type: HOURLY_VALUE_HISTOGRAMS
+      system_profile_selection: SELECT_LAST
+      privacy_mechanism: DE_IDENTIFICATION
+      local_aggregation_procedure: MAX_PROCEDURE
+      int_buckets: &error_time_buckets
+        exponential:
+          floor: 1
+          num_buckets: 5
+          initial_step: 60
+          step_multiplier_float: 60.0
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+    - report_name: histogram_daily
+      id: 2
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      system_profile_selection: SELECT_LAST
+      local_aggregation_period: WINDOW_1_DAY
+      privacy_mechanism: DE_IDENTIFICATION
+      local_aggregation_procedure: MAX_PROCEDURE
+      int_buckets: *error_time_buckets
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2023/11/02"
+
+################################################################################
+# reset_count
+#
+# The number of codec resets.
+# Very infrequent.
+# Logged by a codec driver via Lapis.
+################################################################################
+- id: 4
+  metric_name: reset_count
+  metric_units_other: "reset_count"
+  metric_type: INTEGER
+  metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
+  reports:
+    - report_name: histogram
+      id: 1
+      report_type: HOURLY_VALUE_HISTOGRAMS
+      system_profile_selection: SELECT_LAST
+      privacy_mechanism: DE_IDENTIFICATION
+      local_aggregation_procedure: MAX_PROCEDURE
+      int_buckets: &count_buckets
+        linear:
+          floor: 1
+          num_buckets: 8
+          step_size: 1
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+    - report_name: histogram_daily
+      id: 2
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      system_profile_selection: SELECT_LAST
+      local_aggregation_period: WINDOW_1_DAY
+      privacy_mechanism: DE_IDENTIFICATION
+      local_aggregation_procedure: MAX_PROCEDURE
+      int_buckets: *count_buckets
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2023/11/02"
+
+################################################################################
+# audio_duration
+#
+# The duration for which audio is played.
+################################################################################
+- id: 17
+  metric_name: audio_duration
+  metric_units: SECONDS
+  metric_type: INTEGER
+  metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
+  metric_dimensions: &audio_element_id_dimension
+    - dimension: element_id
+      # Supports 256 unique audio element IDs.
+      # `0` is reserved for cobalt internal use and should not be used as element ID.
+      max_event_code: 256
+  reports:
+    - report_name: total_audio_duration_per_device
+      id: 1
+      report_type: UNIQUE_DEVICE_NUMERIC_STATS
+      privacy_mechanism: DE_IDENTIFICATION
+      local_aggregation_period: WINDOW_1_DAY
+      local_aggregation_procedure: SUM_PROCEDURE
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+    - report_name: fleetwide_audio_duration
+      id: 2
+      report_type: FLEETWIDE_HISTOGRAMS
+      privacy_mechanism: DE_IDENTIFICATION
+      int_buckets: &audio_duration_buckets
+      # (-inf, 0)
+      # [0, 2s) [2s, 4s) [4s, 8s) [8s, 16s) [16s, 32s)
+      # [32s, 1.1m) [1.1m, 2.1m) [2.1m, 4.3m) [4.3m, 8.5m) [8.5m, 17.1m)
+      # [17.1m, 34.1m) [34.1m, 1.1h) [1.1h, 2.3h) [2.3h, 4.6h) [4.6h, 9.1h)
+      # [9.1h, 18.2h) [18.2h, 36.4h) [36.4h, inf)
+        exponential:
+          floor: 0
+          num_buckets: 17 # 2^17 > 1 day in seconds
+          initial_step: 2
+          step_multiplier_float: 2.0
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2027/01/05"
+
+################################################################################
+# overrun_percentage
+#
+# The percentage of audio data transfer tasks that overran relative to total tasks.
+################################################################################
+- id: 18
+  metric_name: overrun_percentage
+  metric_units_other: "percent"
+  metric_type: INTEGER
+  metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
+  metric_dimensions: *audio_element_id_dimension
+  reports: &percent_histogram_reports
+    - report_name: fleetwide_histogram
+      id: 1
+      # What is the distribution of overrun percentages across the fleet?
+      report_type: FLEETWIDE_HISTOGRAMS
+      privacy_mechanism: DE_IDENTIFICATION
+      # [0, 1) [1, 2) ... [100, inf)
+      int_buckets: &percent_buckets
+        linear:
+          floor: 0
+          num_buckets: 101
+          step_size: 1
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+    - report_name: histogram_daily
+      id: 2
+      # What is the worst-case overrun percentage experienced by each device
+      # today?
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      system_profile_selection: SELECT_LAST
+      local_aggregation_period: WINDOW_1_DAY
+      privacy_mechanism: DE_IDENTIFICATION
+      local_aggregation_procedure: MAX_PROCEDURE
+      int_buckets: *percent_buckets
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2027/01/05"
+
+################################################################################
+# underrun_percentage
+#
+# The percentage of audio data transfer tasks that underran relative to total tasks.
+################################################################################
+- id: 19
+  metric_name: underrun_percentage
+  metric_units_other: "percent"
+  metric_type: INTEGER
+  metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
+  metric_dimensions: *audio_element_id_dimension
+  reports: *percent_histogram_reports
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2027/01/05"
+
+################################################################################
+# average_processing_time
+#
+# The average duration spent processing an audio data transfer task.
+################################################################################
+- id: 20
+  metric_name: average_processing_time
+  metric_units: MICROSECONDS
+  metric_type: INTEGER
+  metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
+  metric_dimensions: *audio_element_id_dimension
+  reports: &latency_histogram_reports
+    - report_name: fleetwide_histogram
+      id: 1
+      # What is the distribution of processing durations across the fleet? (e.g. usage patterns)
+      report_type: FLEETWIDE_HISTOGRAMS
+      privacy_mechanism: DE_IDENTIFICATION
+      int_buckets: &exp_duration_buckets
+        # [0, 25us), [25us, 150us), [150us, 775us), [775us, 3.9ms), [3.9ms, 19.5ms), [19.5ms, 97.6ms), [97.6ms, 488ms), [488ms, 2.44s), [2.44s, 12.2s), [12.2s, inf)
+        exponential:
+          floor: 0
+          num_buckets: 9
+          initial_step: 25
+          step_multiplier_float: 5.0
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+    - report_name: histogram_daily
+      id: 2
+      # What is the worst-case processing duration experienced by each device
+      # today? (Performance/Glitch tracking)
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      system_profile_selection: SELECT_LAST
+      local_aggregation_period: WINDOW_1_DAY
+      privacy_mechanism: DE_IDENTIFICATION
+      local_aggregation_procedure: MAX_PROCEDURE
+      int_buckets: *exp_duration_buckets
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2027/01/05"
+
+################################################################################
+# average_scheduling_delay
+#
+# The average duration between the expected wake-up time and actual wake-up time.
+################################################################################
+- id: 21
+  metric_name: average_scheduling_delay
+  metric_units: MICROSECONDS
+  metric_type: INTEGER
+  metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
+  metric_dimensions: *audio_element_id_dimension
+  reports: *latency_histogram_reports
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2027/01/05"
+
+################################################################################
+# audio_driver_lifecycle_events
+#
+# This metric tracks lifecycle events and error conditions for the audio driver.
+# Events are generated when the driver successfully initializes, encounters
+# fatal errors, or experiences failures in specific driver methods.
+################################################################################
+- id: 22
+  metric_name: audio_driver_lifecycle_events
+  metric_type: OCCURRENCE
+  metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
+  metric_dimensions:
+    - dimension: event_type
+      event_codes:
+        # The driver has successfully initialized and is ready to process audio.
+        # This event can be used to track the number of devices in a fleet.
+        1: DriverReady
+        # The driver encountered a fatal, non-recoverable error.
+        2: DriverFatalError
+        # The driver encountered an error during a specific method or operation.
+        3: DriverMethodError
+        # The driver detected a hardware failure.
+        4: HardwareError
+      max_event_code: 4
+    - dimension: error_code
+      # Platform specific error codes.
+      # Cobalt event codes must be non-negative. For negative error codes (e.g. zx_status_t),
+      # use the absolute value (e.g. std::abs(status)).
+      # 0 is reserved for OK/None.
+      max_event_code: 1000
+  reports:
+    - report_name: fleetwide_counts
+      id: 1
+      # How many total events occurred across the entire fleet?
+      report_type: FLEETWIDE_OCCURRENCE_COUNTS
+      privacy_mechanism: DE_IDENTIFICATION
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+    - report_name: daily_device_histograms
+      id: 2
+      # For devices that had errors/events, how bad/often was it? (Intensity)
+      # Summing counts across all buckets yields the total number of unique
+      # devices that observed this event today (Prevalence).
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      system_profile_selection: SELECT_LAST
+      local_aggregation_period: WINDOW_1_DAY
+      privacy_mechanism: DE_IDENTIFICATION
+      int_buckets:
+        # [0, 1), [1, 2), [2, 4), ... [64, 128), [128, inf)
+        exponential:
+          floor: 0
+          num_buckets: 8
+          initial_step: 1
+          step_multiplier_float: 2
+      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+  meta_data:
+    max_release_stage: GA
+    expiration_date: "2027/01/05"
+
+
+# Deleted metric IDs that must not be reused.
+deleted_metric_ids: [5,6,7,8,9,10,11,12,13,14,15,16]

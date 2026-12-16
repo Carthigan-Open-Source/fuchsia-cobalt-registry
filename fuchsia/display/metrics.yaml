@@ -1,0 +1,14 @@
+# Copyright 2021 The Fuchsia Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+metric_definitions:
+
+################################################################################
+# Next Metric ID: 3
+################################################################################
+
+# Deleted metric IDs that must not be reused.
+# ID 1 was for vsync_stalls
+# ID 2 was for amlogic_rdma_stalls
+deleted_metric_ids: [ 1,2, ]
