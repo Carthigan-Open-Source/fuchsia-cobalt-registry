@@ -459,7 +459,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2027/06/22"
+    expiration_date: "2027/12/01"
 
 # Next ID: 72
 
@@ -529,7 +529,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2027/11/15"
+    expiration_date: "2027/12/01"
 
 ################################################################################
 # Nand bit flips corrected by ECC per call.
@@ -561,7 +561,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2027/11/15"
+    expiration_date: "2027/12/01"
 
 ################################################################################
 # Repeated read attempts to nand before a successful read, or giving up.
@@ -596,7 +596,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2027/11/15"
+    expiration_date: "2027/12/01"
 
 ################################################################################
 # Number of failed read attempts to the nand.
@@ -632,7 +632,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2027/11/15"
+    expiration_date: "2027/12/01"
 
 ################################################################################
 # Number of failed reads where we exhausted all attempts
@@ -668,7 +668,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2027/11/15"
+    expiration_date: "2027/12/01"
 
 ################################################################################
 # Number of bad blocks found on a device
@@ -714,7 +714,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2027/11/15"
+    expiration_date: "2027/12/01"
 
 ################################################################################
 # Intermittent failures reading the last page in a map block
@@ -754,7 +754,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2027/11/15"
+    expiration_date: "2027/12/01"
 
 ################################################################################
 # FTL: Block Operation Events
@@ -805,7 +805,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2027/11/15"
+    expiration_date: "2027/12/01"
 
 ################################################################################
 # FTL: NAND Operation Events
@@ -865,7 +865,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2027/11/15"
+    expiration_date: "2027/12/01"
 
 ################################################################################
 # NAND worn out blocks
@@ -902,7 +902,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2027/11/15"
+    expiration_date: "2027/12/01"
 
 ################################################################################
 # NAND projected bad blocks
@@ -939,7 +939,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2027/11/15"
+    expiration_date: "2027/12/01"
 
 ################################################################################
 # FTL: Wear-Lag Distribution Counters
@@ -987,7 +987,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2027/11/15"
+    expiration_date: "2027/12/01"
 
 # Next ID: 2017
 
@@ -1226,7 +1226,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2027/10/13"
+    expiration_date: "2027/12/01"
 
 ################################################################################
 # Block Device: Operation Kibibytes
@@ -1275,7 +1275,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2027/10/13"
+    expiration_date: "2027/12/01"
 
 ################################################################################
 # Block Device: I/O Errors
@@ -1330,7 +1330,7 @@ metric_definitions:
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     max_release_stage: GA
-    expiration_date: "2027/11/20"
+    expiration_date: "2027/12/01"
 
 # Next ID: 5003
 
