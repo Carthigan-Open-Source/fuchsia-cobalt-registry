@@ -2,6 +2,36 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+project_defaults:
+  expiration_date: "2027/12/01"
+  system_profile_preset: board_product_system_profile
+
+system_profile_presets:
+  board_product_system_profile:
+    system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+  full_system_profile:
+    system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+
+aggregation_presets:
+  daily_mean_histograms:
+    report_type: UNIQUE_DEVICE_HISTOGRAMS
+    system_profile_selection: SELECT_LAST
+    local_aggregation_procedure: MEAN
+    local_aggregation_period: WINDOW_1_DAY
+
+privacy_presets:
+  debug_de_id:
+    max_release_stage: DEBUG
+    privacy_mechanism: DE_IDENTIFICATION
+  debug_dp:
+    max_release_stage: DEBUG
+    shuffled_dp:
+      epsilon: 10
+      delta: 1e-6
+      # setting it to 1 to allow tests and demo reports to always bypass
+      # Shuffler thresholding.
+      reporting_threshold: 1
+
 metric_definitions:
 
 #####################################################################
@@ -33,12 +63,12 @@ metric_definitions:
     - report_name: error_counts
       id: 1
       report_type: FLEETWIDE_OCCURRENCE_COUNTS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      privacy_preset: debug_de_id
+      system_profile_preset: full_system_profile
     - report_name: error_counts_experiment
       id: 3
       report_type: FLEETWIDE_OCCURRENCE_COUNTS
-      privacy_mechanism: DE_IDENTIFICATION
+      privacy_preset: debug_de_id
       system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION, EXPERIMENT_IDS]
       experiment_id: [48954961, 48954962]
     - report_name: error_counts_privacy_poisson
@@ -47,22 +77,13 @@ metric_definitions:
       # Max is 1 error per second.
       min_value: 0
       max_value: 3600
-      privacy_mechanism: SHUFFLED_DIFFERENTIAL_PRIVACY
-      reporting_threshold: 1
+      privacy_preset: debug_dp
       shuffled_dp:
-        epsilon: 10
-        delta: 1e-6
-        # setting it to 1 to all tests and demo reports to always bypass Shuffler
-        # thresholding.
-        reporting_threshold: 1
         poisson_mean: 0.00160138
         skip_poisson_mean_validation_test_only: true
       num_index_points: 10
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      system_profile_preset: full_system_profile
   deleted_report_ids: [2]
-  meta_data:
-    max_release_stage: DEBUG
-    expiration_date: "2027/12/01"
 
 #####################################################################
 # error_occurred_components
@@ -95,58 +116,43 @@ metric_definitions:
     - report_name: error_counts
       id: 1
       report_type: STRING_COUNTS
-      privacy_mechanism: DE_IDENTIFICATION
+      privacy_preset: debug_de_id
       string_buffer_max: 30
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      system_profile_preset: full_system_profile
     - report_name: error_counts_privacy
       id: 5
       report_type: STRING_COUNTS
       string_sketch_params: {num_hashes: 5, num_cells_per_hash: 10}
-      privacy_mechanism: SHUFFLED_DIFFERENTIAL_PRIVACY
-      reporting_threshold: 1
+      privacy_preset: debug_dp
       shuffled_dp:
-        epsilon: 10
-        delta: 1e-6
-        # setting it to 1 to all tests and demo reports to always bypass Shuffler
-        # thresholding.
-        reporting_threshold: 1
         poisson_mean: 0.00160138
         skip_poisson_mean_validation_test_only: true
       num_index_points: 10
       string_buffer_max: 30
       max_count: 10
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      system_profile_preset: full_system_profile
     - report_name: unique_error
       id: 3
       report_type: UNIQUE_DEVICE_STRING_COUNTS
       system_profile_selection: SELECT_LAST
-      privacy_mechanism: DE_IDENTIFICATION
+      privacy_preset: debug_de_id
       string_buffer_max: 30
       local_aggregation_period: WINDOW_7_DAYS
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      system_profile_preset: full_system_profile
     - report_name: unique_error_with_privacy
       id: 6
       report_type: UNIQUE_DEVICE_STRING_COUNTS
       system_profile_selection: SELECT_LAST
       string_sketch_params: {num_hashes: 5, num_cells_per_hash: 10}
-      privacy_mechanism: SHUFFLED_DIFFERENTIAL_PRIVACY
-      reporting_threshold: 1
+      privacy_preset: debug_dp
       shuffled_dp:
-        epsilon: 10
-        delta: 1e-6
-        # setting it to 1 to all tests and demo reports to always bypass Shuffler
-        # thresholding.
-        reporting_threshold: 1
         poisson_mean: 0.00160138
         skip_poisson_mean_validation_test_only: true
       num_index_points: 1
       string_buffer_max: 30
       local_aggregation_period: WINDOW_7_DAYS
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      system_profile_preset: full_system_profile
   deleted_report_ids: [2,4]
-  meta_data:
-    max_release_stage: DEBUG
-    expiration_date: "2027/12/01"
 
 #####################################################################
 # file_system_cache_misses_new
@@ -180,26 +186,18 @@ metric_definitions:
     - report_name: file_system_cache_miss_counts
       id: 1
       report_type: FLEETWIDE_OCCURRENCE_COUNTS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      privacy_preset: debug_de_id
     - report_name: file_system_cache_miss_counts_privacy
       id: 7
       report_type: FLEETWIDE_OCCURRENCE_COUNTS
-      privacy_mechanism: SHUFFLED_DIFFERENTIAL_PRIVACY
-      reporting_threshold: 1
+      privacy_preset: debug_dp
       shuffled_dp:
-        epsilon: 10
-        delta: 1e-6
-        # setting it to 1 to all tests and demo reports to always bypass Shuffler
-        # thresholding.
-        reporting_threshold: 1
         poisson_mean: 0.00160138
         skip_poisson_mean_validation_test_only: true
       num_index_points: 10
       # Max is one per millisecond.
       min_value: 0
       max_value: 3600000
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     #####################################################################
     # file_system_cache_miss_histograms
     #
@@ -211,26 +209,20 @@ metric_definitions:
       id: 2
       report_type: HOURLY_VALUE_HISTOGRAMS
       system_profile_selection: SELECT_LAST
-      privacy_mechanism: DE_IDENTIFICATION
+      privacy_preset: debug_de_id
       int_buckets:
         exponential:
           floor: 0
           num_buckets: 10
           initial_step: 1
           step_multiplier_float: 2.0
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      system_profile_preset: full_system_profile
     - report_name: file_system_cache_miss_histograms_privacy
       id: 8
       report_type: HOURLY_VALUE_HISTOGRAMS
       system_profile_selection: SELECT_LAST
-      privacy_mechanism: SHUFFLED_DIFFERENTIAL_PRIVACY
-      reporting_threshold: 1
+      privacy_preset: debug_dp
       shuffled_dp:
-        epsilon: 10
-        delta: 1e-6
-        # setting it to 1 to all tests and demo reports to always bypass Shuffler
-        # thresholding.
-        reporting_threshold: 1
         poisson_mean: 0.00160138
         skip_poisson_mean_validation_test_only: true
       num_index_points: 1
@@ -240,7 +232,7 @@ metric_definitions:
           num_buckets: 10
           initial_step: 1
           step_multiplier_float: 2.0
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      system_profile_preset: full_system_profile
     #####################################################################
     # file_system_cache_miss_stats
     #
@@ -251,30 +243,21 @@ metric_definitions:
     - report_name: file_system_cache_miss_stats
       id: 3
       report_type: HOURLY_VALUE_NUMERIC_STATS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      privacy_preset: debug_de_id
+      system_profile_preset: full_system_profile
     - report_name: file_system_cache_miss_stats_privacy
       id: 9
       report_type: HOURLY_VALUE_NUMERIC_STATS
-      privacy_mechanism: SHUFFLED_DIFFERENTIAL_PRIVACY
-      reporting_threshold: 1
+      privacy_preset: debug_dp
       shuffled_dp:
-        epsilon: 10
-        delta: 1e-6
-        # setting it to 1 to all tests and demo reports to always bypass Shuffler
-        # thresholding.
-        reporting_threshold: 1
         poisson_mean: 0.00160138
         skip_poisson_mean_validation_test_only: true
       num_index_points: 10
       # Max is one per millisecond.
       min_value: 0
       max_value: 3600000
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      system_profile_preset: full_system_profile
   deleted_report_ids: [4,5,6]
-  meta_data:
-    max_release_stage: DEBUG
-    expiration_date: "2027/12/01"
 
 #####################################################################
 # features_active_new
@@ -311,30 +294,23 @@ metric_definitions:
       privacy_mechanism: DE_IDENTIFICATION
       local_aggregation_period: WINDOW_7_DAYS
       local_aggregation_procedure: AT_LEAST_ONCE
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      system_profile_preset: full_system_profile
       reporting_threshold: 1
     - report_name: features_active_unique_devices_privacy
       id: 3
       report_type: UNIQUE_DEVICE_COUNTS
       system_profile_selection: SELECT_LAST
-      privacy_mechanism: SHUFFLED_DIFFERENTIAL_PRIVACY
-      reporting_threshold: 1
+      privacy_preset: debug_dp
       shuffled_dp:
-        epsilon: 10
-        delta: 1e-6
-        # setting it to 1 to all tests and demo reports to always bypass Shuffler
-        # thresholding.
-        reporting_threshold: 1
         poisson_mean: 0.00160138
         skip_poisson_mean_validation_test_only: true
       num_index_points: 1
       local_aggregation_period: WINDOW_7_DAYS
       local_aggregation_procedure: AT_LEAST_ONCE
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      system_profile_preset: full_system_profile
   deleted_report_ids: [2]
   meta_data:
     max_release_stage: DEBUG
-    expiration_date: "2027/12/01"
 
 #####################################################################
 # update_duration_new
@@ -372,19 +348,12 @@ metric_definitions:
     - report_name: update_duration_timing_stats
       id: 3
       report_type: FLEETWIDE_MEANS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      privacy_preset: debug_de_id
     - report_name: update_duration_timing_stats_privacy
       id: 7
       report_type: FLEETWIDE_MEANS
-      privacy_mechanism: SHUFFLED_DIFFERENTIAL_PRIVACY
-      reporting_threshold: 1
+      privacy_preset: debug_dp
       shuffled_dp:
-        epsilon: 10
-        delta: 1e-6
-        # setting it to 1 to all tests and demo reports to always bypass Shuffler
-        # thresholding.
-        reporting_threshold: 1
         poisson_mean: 0.00160138
         skip_poisson_mean_validation_test_only: true
       num_index_points: 10
@@ -393,7 +362,6 @@ metric_definitions:
       min_value: -1000
       # Max is one hour in milliseconds.
       max_value: 3600000
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     #####################################################################
     # update_duration_device_histograms
     #
@@ -404,32 +372,19 @@ metric_definitions:
     #####################################################################
     - report_name: update_duration_device_histograms
       id: 5
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_procedure: MEAN
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
+      aggregation_preset: daily_mean_histograms
+      privacy_preset: debug_de_id
       int_buckets:
         exponential:
           floor: 0
           num_buckets: 10
           initial_step: 1
           step_multiplier_float: 2.0
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     - report_name: update_duration_device_histograms_privacy
       id: 8
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_procedure: MEAN
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: SHUFFLED_DIFFERENTIAL_PRIVACY
-      reporting_threshold: 1
+      aggregation_preset: daily_mean_histograms
+      privacy_preset: debug_dp
       shuffled_dp:
-        epsilon: 10
-        delta: 1e-6
-        # setting it to 1 to all tests and demo reports to always bypass Shuffler
-        # thresholding.
-        reporting_threshold: 1
         poisson_mean: 0.00160138
         skip_poisson_mean_validation_test_only: true
       num_index_points: 1
@@ -439,35 +394,21 @@ metric_definitions:
           num_buckets: 10
           initial_step: 1
           step_multiplier_float: 2.0
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     - report_name: device_histograms_with_impossible_bucket
       id: 9
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_procedure: MEAN
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
+      aggregation_preset: daily_mean_histograms
+      privacy_preset: debug_de_id
       int_buckets:
         exponential:
           floor: 0
           num_buckets: 10
           initial_step: 1
           step_multiplier_float: 1.1
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     - report_name: device_histograms_with_impossible_bucket_privacy
       id: 10
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_procedure: MEAN
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: SHUFFLED_DIFFERENTIAL_PRIVACY
-      reporting_threshold: 1
+      aggregation_preset: daily_mean_histograms
+      privacy_preset: debug_dp
       shuffled_dp:
-        epsilon: 10
-        delta: 1e-6
-        # setting it to 1 to all tests and demo reports to always bypass Shuffler
-        # thresholding.
-        reporting_threshold: 1
         poisson_mean: 0.00160138
         skip_poisson_mean_validation_test_only: true
       num_index_points: 1
@@ -477,14 +418,9 @@ metric_definitions:
           num_buckets: 10
           initial_step: 1
           step_multiplier_float: 1.1
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
 
   # Deleted report IDs that must not be reused.
   deleted_report_ids: [1,2,4,6]
-
-  meta_data:
-    max_release_stage: DEBUG
-    expiration_date: "2027/12/01"
 
 #####################################################################
 # game_frame_rate_new
@@ -525,25 +461,19 @@ metric_definitions:
     - report_name: game_frame_rate_histograms
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
+      privacy_preset: debug_de_id
       int_buckets:
         exponential:
           floor: 0
           num_buckets: 10
           initial_step: 1000
           step_multiplier_float: 2.0
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      system_profile_preset: full_system_profile
     - report_name: game_frame_rate_histograms_privacy
       id: 7
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: SHUFFLED_DIFFERENTIAL_PRIVACY
-      reporting_threshold: 1
+      privacy_preset: debug_dp
       shuffled_dp:
-        epsilon: 10
-        delta: 1e-6
-        # setting it to 1 to all tests and demo reports to always bypass Shuffler
-        # thresholding.
-        reporting_threshold: 1
         poisson_mean: 0.00160138
         skip_poisson_mean_validation_test_only: true
       num_index_points: 10
@@ -555,7 +485,7 @@ metric_definitions:
           num_buckets: 5
           initial_step: 1000
           step_multiplier_float: 4.0
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      system_profile_preset: full_system_profile
     #####################################################################
     # game_frame_rate_histograms_linear_constant_width
     #
@@ -569,24 +499,17 @@ metric_definitions:
     - report_name: game_frame_rate_histograms_linear_constant_width
       id: 2
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
+      privacy_preset: debug_de_id
       int_buckets:
         linear:
           floor: 0
           num_buckets: 120
           step_size: 1000
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     - report_name: game_frame_rate_histograms_linear_constant_width_privacy
       id: 8
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: SHUFFLED_DIFFERENTIAL_PRIVACY
-      reporting_threshold: 1
+      privacy_preset: debug_dp
       shuffled_dp:
-        epsilon: 10
-        delta: 1e-6
-        # setting it to 1 to all tests and demo reports to always bypass Shuffler
-        # thresholding.
-        reporting_threshold: 1
         poisson_mean: 0.00160138
         skip_poisson_mean_validation_test_only: true
       num_index_points: 10
@@ -597,7 +520,6 @@ metric_definitions:
           floor: 0
           num_buckets: 8
           step_size: 15000
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     #####################################################################
     # game_frame_rate_stats
     #
@@ -609,19 +531,13 @@ metric_definitions:
     - report_name: game_frame_rate_stats
       id: 3
       report_type: FLEETWIDE_MEANS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      privacy_preset: debug_de_id
+      system_profile_preset: full_system_profile
     - report_name: game_frame_rate_stats_privacy
       id: 9
       report_type: FLEETWIDE_MEANS
-      privacy_mechanism: SHUFFLED_DIFFERENTIAL_PRIVACY
-      reporting_threshold: 1
+      privacy_preset: debug_dp
       shuffled_dp:
-        epsilon: 10
-        delta: 1e-6
-        # setting it to 1 to all tests and demo reports to always bypass Shuffler
-        # thresholding.
-        reporting_threshold: 1
         poisson_mean: 0.00160138
         skip_poisson_mean_validation_test_only: true
       num_index_points: 10
@@ -630,11 +546,8 @@ metric_definitions:
       min_value: 0
       # Max is exponential bucket max of 1023000, times 3600.
       max_value: 3682800000
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      system_profile_preset: full_system_profile
   deleted_report_ids: [4,5,6]
-  meta_data:
-    max_release_stage: DEBUG
-    expiration_date: "2027/12/01"
 
 #####################################################################
 # application_memory_new
@@ -678,25 +591,18 @@ metric_definitions:
     - report_name: application_memory_histograms
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
+      privacy_preset: debug_de_id
       int_buckets:
         exponential:
           floor: 0
           num_buckets: 10
           initial_step: 1000
           step_multiplier_float: 2.0
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     - report_name: application_memory_histograms_privacy
       id: 7
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: SHUFFLED_DIFFERENTIAL_PRIVACY
-      reporting_threshold: 1
+      privacy_preset: debug_dp
       shuffled_dp:
-        epsilon: 10
-        delta: 1e-6
-        # setting it to 1 to all tests and demo reports to always bypass Shuffler
-        # thresholding.
-        reporting_threshold: 1
         poisson_mean: 0.00160138
         skip_poisson_mean_validation_test_only: true
       num_index_points: 10
@@ -708,7 +614,6 @@ metric_definitions:
           num_buckets: 4
           initial_step: 1000
           step_multiplier_float: 4.0
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     #####################################################################
     # application_memory_histograms_linear_constant_width
     #
@@ -722,24 +627,17 @@ metric_definitions:
     - report_name: application_memory_histograms_linear_constant_width
       id: 2
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
+      privacy_preset: debug_de_id
       int_buckets:
         linear:
           floor: 0
           num_buckets: 50
           step_size: 5000
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     - report_name: application_memory_histograms_linear_constant_width_privacy
       id: 8
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: SHUFFLED_DIFFERENTIAL_PRIVACY
-      reporting_threshold: 1
+      privacy_preset: debug_dp
       shuffled_dp:
-        epsilon: 10
-        delta: 1e-6
-        # setting it to 1 to all tests and demo reports to always bypass Shuffler
-        # thresholding.
-        reporting_threshold: 1
         poisson_mean: 0.00160138
         skip_poisson_mean_validation_test_only: true
       num_index_points: 10
@@ -750,7 +648,6 @@ metric_definitions:
           floor: 0
           num_buckets: 4
           step_size: 50000
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     #####################################################################
     # application_memory_stats
     #
@@ -762,19 +659,12 @@ metric_definitions:
     - report_name: application_memory_stats
       id: 3
       report_type: FLEETWIDE_MEANS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      privacy_preset: debug_de_id
     - report_name: application_memory_stats_privacy
       id: 9
       report_type: FLEETWIDE_MEANS
-      privacy_mechanism: SHUFFLED_DIFFERENTIAL_PRIVACY
-      reporting_threshold: 1
+      privacy_preset: debug_dp
       shuffled_dp:
-        epsilon: 10
-        delta: 1e-6
-        # setting it to 1 to all tests and demo reports to always bypass Shuffler
-        # thresholding.
-        reporting_threshold: 1
         poisson_mean: 0.00160138
         skip_poisson_mean_validation_test_only: true
       num_index_points: 10
@@ -783,11 +673,7 @@ metric_definitions:
       min_value: 0
       # Max is exponential bucket max of 1023000, times 3600.
       max_value: 3682800000
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   deleted_report_ids: [4,5,6,10,11]
-  meta_data:
-    max_release_stage: DEBUG
-    expiration_date: "2027/12/01"
 
 #####################################################################
 # power_usage_new
@@ -826,29 +712,18 @@ metric_definitions:
     - report_name: power_usage_histograms
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      privacy_preset: debug_de_id
     - report_name: power_usage_histograms_privacy
       id: 3
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: SHUFFLED_DIFFERENTIAL_PRIVACY
-      reporting_threshold: 1
+      privacy_preset: debug_dp
       shuffled_dp:
-        epsilon: 10
-        delta: 1e-6
-        # setting it to 1 to all tests and demo reports to always bypass Shuffler
-        # thresholding.
-        reporting_threshold: 1
         poisson_mean: 0.00160138
         skip_poisson_mean_validation_test_only: true
       num_index_points: 10
       max_count: 3600
       event_vector_buffer_max: 2
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   deleted_report_ids: [2]
-  meta_data:
-    max_release_stage: DEBUG
-    expiration_date: "2027/12/01"
 
 #####################################################################
 # bandwidth_usage_new
@@ -888,29 +763,18 @@ metric_definitions:
     - report_name: bandwidth_usage_histograms
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      privacy_preset: debug_de_id
     - report_name: bandwidth_usage_histograms_privacy
       id: 3
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: SHUFFLED_DIFFERENTIAL_PRIVACY
-      reporting_threshold: 1
+      privacy_preset: debug_dp
       shuffled_dp:
-        epsilon: 10
-        delta: 1e-6
-        # setting it to 1 to all tests and demo reports to always bypass Shuffler
-        # thresholding.
-        reporting_threshold: 1
         poisson_mean: 0.00160138
         skip_poisson_mean_validation_test_only: true
       num_index_points: 10
       max_count: 3600
       event_vector_buffer_max: 5
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   deleted_report_ids: [2]
-  meta_data:
-    max_release_stage: DEBUG
-    expiration_date: "2027/12/01"
 
 #####################################################################
 # connection_attempts_new
@@ -946,20 +810,14 @@ metric_definitions:
     - report_name: connection_attempts_per_device_count
       id: 1
       report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      privacy_mechanism: DE_IDENTIFICATION
+      privacy_preset: debug_de_id
       local_aggregation_period: WINDOW_7_DAYS
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      system_profile_preset: full_system_profile
     - report_name: connection_attempts_per_device_count_privacy
       id: 3
       report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      privacy_mechanism: SHUFFLED_DIFFERENTIAL_PRIVACY
-      reporting_threshold: 1
+      privacy_preset: debug_dp
       shuffled_dp:
-        epsilon: 10
-        delta: 1e-6
-        # setting it to 1 to all tests and demo reports to always bypass Shuffler
-        # thresholding.
-        reporting_threshold: 1
         poisson_mean: 0.00160138
         skip_poisson_mean_validation_test_only: true
       num_index_points: 10
@@ -967,11 +825,8 @@ metric_definitions:
       min_value: 0
       max_value: 70000
       local_aggregation_period: WINDOW_7_DAYS
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      system_profile_preset: full_system_profile
   deleted_report_ids: [2]
-  meta_data:
-    max_release_stage: DEBUG
-    expiration_date: "2027/12/01"
 
 #####################################################################
 # streaming_time_new
@@ -1009,21 +864,14 @@ metric_definitions:
     - report_name: streaming_time_per_device_total
       id: 1
       report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      privacy_mechanism: DE_IDENTIFICATION
+      privacy_preset: debug_de_id
       local_aggregation_period: WINDOW_7_DAYS
       local_aggregation_procedure: SUM_PROCEDURE
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
     - report_name: streaming_time_per_device_total_privacy
       id: 3
       report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      privacy_mechanism: SHUFFLED_DIFFERENTIAL_PRIVACY
-      reporting_threshold: 1
+      privacy_preset: debug_dp
       shuffled_dp:
-        epsilon: 10
-        delta: 1e-6
-        # setting it to 1 to all tests and demo reports to always bypass Shuffler
-        # thresholding.
-        reporting_threshold: 1
         poisson_mean: 0.00160138
         skip_poisson_mean_validation_test_only: true
       num_index_points: 10
@@ -1032,11 +880,7 @@ metric_definitions:
       max_value: 604800
       local_aggregation_period: WINDOW_7_DAYS
       local_aggregation_procedure: SUM_PROCEDURE
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
   deleted_report_ids: [2]
-  meta_data:
-    max_release_stage: DEBUG
-    expiration_date: "2027/12/01"
 
 #####################################################################
 # data_usage_with_impossible_bucket
@@ -1079,28 +923,17 @@ metric_definitions:
     - report_name: fleetwide_histograms
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      privacy_preset: debug_de_id
     - report_name: fleetwide_histograms_privacy
       id: 2
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: SHUFFLED_DIFFERENTIAL_PRIVACY
-      reporting_threshold: 1
+      privacy_preset: debug_dp
       shuffled_dp:
-        epsilon: 10
-        delta: 1e-6
-        # setting it to 1 to all tests and demo reports to always bypass Shuffler
-        # thresholding.
-        reporting_threshold: 1
         poisson_mean: 0.00160138
         skip_poisson_mean_validation_test_only: true
       num_index_points: 10
       max_count: 3600
       event_vector_buffer_max: 5
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
-  meta_data:
-    max_release_stage: DEBUG
-    expiration_date: "2027/12/01"
 
 #####################################################################
 # atomic_submit_test
@@ -1128,10 +961,8 @@ metric_definitions:
     - report_name: atomic_submit_test_counts
       id: 1
       report_type: FLEETWIDE_OCCURRENCE_COUNTS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME]
+      privacy_preset: debug_de_id
   meta_data:
-    max_release_stage: DEBUG
     expiration_date: "2027/04/27"
 
 # Deleted metric IDs that must not be reused.
