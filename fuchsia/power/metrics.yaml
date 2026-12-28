@@ -6,6 +6,26 @@
 # Cobalt Project: power
 ################################################################################
 
+project_defaults:
+  expiration_date: "2027/09/29"
+  system_profile_preset: default_system_profile
+  de_identified_only_config:
+    de_identification_only_project: true
+    max_release_stage: GA
+
+system_profile_presets:
+  default_system_profile:
+    system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+
+aggregation_presets:
+  daily_unique_device_histograms:
+    report_type: UNIQUE_DEVICE_HISTOGRAMS
+    system_profile_selection: REPORT_ALL
+    local_aggregation_period: WINDOW_1_DAY
+  daily_unique_device_numeric_stats:
+    report_type: UNIQUE_DEVICE_NUMERIC_STATS
+    local_aggregation_period: WINDOW_1_DAY
+
 metric_definitions:
 
 #####################################################################
@@ -33,26 +53,19 @@ metric_definitions:
     - report_name: thermal_limit_result_count
       id: 1
       report_type: FLEETWIDE_OCCURRENCE_COUNTS
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-      privacy_mechanism: DE_IDENTIFICATION
     - report_name: thermal_limit_result_unique_devices_1_day
       id: 2
       report_type: UNIQUE_DEVICE_COUNTS
       system_profile_selection: SELECT_LAST
       local_aggregation_period: WINDOW_1_DAY
       local_aggregation_procedure: AT_LEAST_ONCE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: thermal_limit_result_unique_devices_7_day
       id: 3
       report_type: UNIQUE_DEVICE_COUNTS
       system_profile_selection: SELECT_LAST
       local_aggregation_period: WINDOW_7_DAYS
       local_aggregation_procedure: AT_LEAST_ONCE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2026/07/02"
 
 
@@ -85,10 +98,7 @@ metric_definitions:
     - report_name: raw_temperature_histogram
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2026/07/02"
 
 ################################################################################
@@ -122,11 +132,7 @@ metric_definitions:
     - report_name: histograms
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-      system_profile_selection: REPORT_ALL
   meta_data:
-    max_release_stage: GA
     expiration_date: "2026/07/02"
 ################################################################################
 # max_power_consumption
@@ -159,11 +165,7 @@ metric_definitions:
     - report_name: histograms
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-      system_profile_selection: REPORT_ALL
   meta_data:
-    max_release_stage: GA
     expiration_date: "2026/07/02"
 ################################################################################
 # avg_power_consumption
@@ -196,11 +198,7 @@ metric_definitions:
     - report_name: histograms
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-      system_profile_selection: REPORT_ALL
   meta_data:
-    max_release_stage: GA
     expiration_date: "2026/07/02"
 ################################################################################
 # median_power_consumption
@@ -233,11 +231,7 @@ metric_definitions:
     - report_name: histograms
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-      system_profile_selection: REPORT_ALL
   meta_data:
-    max_release_stage: GA
     expiration_date: "2026/07/02"
 
 ################################################################################
@@ -254,27 +248,19 @@ metric_definitions:
   reports:
     - report_name: per_device_daily_max
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
+      aggregation_preset: daily_unique_device_numeric_stats
       local_aggregation_procedure: MAX_PROCEDURE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: per_device_daily_histogram_max
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      local_aggregation_period: WINDOW_1_DAY
+      aggregation_preset: daily_unique_device_histograms
       local_aggregation_procedure: MAX_PROCEDURE
       int_buckets:
         linear:
           floor: 0
           step_size: 4096 # 4 KB, Page size
           num_buckets: 1024 # up to 4 MB
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_selection: REPORT_ALL
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     expiration_date: "2026/07/02"
-    max_release_stage: GA
 
 ################################################################################
 # Power Broker Inspect VMO, used fraction in fixed-point decimal with two
@@ -293,27 +279,19 @@ metric_definitions:
   reports:
     - report_name: per_device_daily_max
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
+      aggregation_preset: daily_unique_device_numeric_stats
       local_aggregation_procedure: MAX_PROCEDURE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: per_device_daily_histogram_max
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      local_aggregation_period: WINDOW_1_DAY
+      aggregation_preset: daily_unique_device_histograms
       local_aggregation_procedure: MAX_PROCEDURE
       int_buckets:
         linear:
           floor: 0
           step_size: 100
           num_buckets: 100
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_selection: REPORT_ALL
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     expiration_date: "2026/07/02"
-    max_release_stage: GA
 
 ################################################################################
 # Power Broker Inspect, capacity of power event buffer
@@ -338,13 +316,10 @@ metric_definitions:
           floor: 0
           step_size: 256    # Reasonable granularity of buffer sizing.
           num_buckets: 1024 # Dynamic range is 0 - 262,144 events.
-      privacy_mechanism: DE_IDENTIFICATION
       system_profile_selection: SELECT_LAST
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   deleted_report_ids: [1]   # Do not reuse within this Metric.
   meta_data:
     expiration_date: "2026/07/02"
-    max_release_stage: GA
 
 ################################################################################
 # Power Broker Inspect, power event history duration
@@ -362,20 +337,15 @@ metric_definitions:
   reports:
     - report_name: per_device_daily_histogram_min
       id: 1
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      local_aggregation_period: WINDOW_1_DAY
+      aggregation_preset: daily_unique_device_histograms
       local_aggregation_procedure: MIN_PROCEDURE
-      system_profile_selection: REPORT_ALL
       int_buckets:
         linear:
           floor: 0
           step_size: 300 # 5min in s = 5 * 60
           num_buckets: 288 # up to 24hrs.
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     expiration_date: "2026/07/02"
-    max_release_stage: GA
 
 ################################################################################
 # System Activity Governor Inspect VMO, used bytes
@@ -391,27 +361,19 @@ metric_definitions:
   reports:
     - report_name: per_device_daily_max
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
+      aggregation_preset: daily_unique_device_numeric_stats
       local_aggregation_procedure: MAX_PROCEDURE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: per_device_daily_histogram_max
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      local_aggregation_period: WINDOW_1_DAY
+      aggregation_preset: daily_unique_device_histograms
       local_aggregation_procedure: MAX_PROCEDURE
       int_buckets:
         linear:
           floor: 0
           step_size: 4096 # 4 KB, Page size
           num_buckets: 1024 # up to 4 MB
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_selection: REPORT_ALL
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     expiration_date: "2026/07/02"
-    max_release_stage: GA
 
 ################################################################################
 # System Activity Governor Inspect VMO, used fraction in fixed-point decimal
@@ -433,27 +395,19 @@ metric_definitions:
   reports:
     - report_name: per_device_daily_max
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
+      aggregation_preset: daily_unique_device_numeric_stats
       local_aggregation_procedure: MAX_PROCEDURE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: per_device_daily_histogram_max
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      local_aggregation_period: WINDOW_1_DAY
+      aggregation_preset: daily_unique_device_histograms
       local_aggregation_procedure: MAX_PROCEDURE
       int_buckets:
         linear:
           floor: 0
           step_size: 100
           num_buckets: 100
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_selection: REPORT_ALL
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     expiration_date: "2026/07/02"
-    max_release_stage: GA
 
 ################################################################################
 # System Activity Governor Inspect, capacity of power event buffer
@@ -479,12 +433,9 @@ metric_definitions:
           floor: 0
           step_size: 256    # Reasonable granularity of buffer sizing.
           num_buckets: 1024 # Dynamic range is 0 - 262,144 events.
-      privacy_mechanism: DE_IDENTIFICATION
       system_profile_selection: SELECT_LAST
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     expiration_date: "2026/07/02"
-    max_release_stage: GA
 
 ################################################################################
 # System Activity Governor Inspect, power event history duration
@@ -503,20 +454,15 @@ metric_definitions:
   reports:
     - report_name: per_device_daily_histogram_min
       id: 1
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      local_aggregation_period: WINDOW_1_DAY
+      aggregation_preset: daily_unique_device_histograms
       local_aggregation_procedure: MIN_PROCEDURE
-      system_profile_selection: REPORT_ALL
       int_buckets:
         linear:
           floor: 0
           step_size: 300 # 5min in s = 5 * 60
           num_buckets: 288 # up to 24hrs.
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
     expiration_date: "2026/07/02"
-    max_release_stage: GA
 
 ################################################################################
 # ODPM suspend and resume average power consumption in microwatts
@@ -543,20 +489,10 @@ metric_definitions:
       id: 1
       report_type: HOURLY_VALUE_NUMERIC_STATS
       local_aggregation_procedure: MEAN
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_selection: REPORT_ALL
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: per_device_daily_stats
       id: 2
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
+      aggregation_preset: daily_unique_device_numeric_stats
       local_aggregation_procedure: MEAN
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_selection: REPORT_ALL
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    expiration_date: "2027/09/29"
-    max_release_stage: GA
 
 ################################################################################
 # ODPM suspend and resume minimum power consumption in microwatts
@@ -583,20 +519,10 @@ metric_definitions:
       id: 1
       report_type: HOURLY_VALUE_NUMERIC_STATS
       local_aggregation_procedure: MIN_PROCEDURE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_selection: REPORT_ALL
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: per_device_daily_stats
       id: 2
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
+      aggregation_preset: daily_unique_device_numeric_stats
       local_aggregation_procedure: MIN_PROCEDURE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_selection: REPORT_ALL
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    expiration_date: "2027/09/29"
-    max_release_stage: GA
 
 ################################################################################
 # ODPM suspend and resume maximum power consumption in microwatts
@@ -623,20 +549,10 @@ metric_definitions:
       id: 1
       report_type: HOURLY_VALUE_NUMERIC_STATS
       local_aggregation_procedure: MAX_PROCEDURE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_selection: REPORT_ALL
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: per_device_daily_stats
       id: 2
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
+      aggregation_preset: daily_unique_device_numeric_stats
       local_aggregation_procedure: MAX_PROCEDURE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_selection: REPORT_ALL
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    expiration_date: "2027/09/29"
-    max_release_stage: GA
 
 # Deleted metric IDs that must not be reused.
 deleted_metric_ids: [1,2,3,4,5,6,10,101,1000,1001,1002,1003]
