@@ -6,6 +6,28 @@
 # Cobalt Project: audio_drivers
 ################################################################################
 
+project_defaults:
+  expiration_date: "2027/01/05"
+  system_profile_preset: default_system_profile
+  de_identified_only_config:
+    de_identification_only_project: true
+    max_release_stage: GA
+
+system_profile_presets:
+  default_system_profile:
+    system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+
+aggregation_presets:
+  hourly_max_histograms:
+    report_type: HOURLY_VALUE_HISTOGRAMS
+    system_profile_selection: SELECT_LAST
+    local_aggregation_procedure: MAX_PROCEDURE
+  daily_max_unique_device_histograms:
+    report_type: UNIQUE_DEVICE_HISTOGRAMS
+    system_profile_selection: SELECT_LAST
+    local_aggregation_period: WINDOW_1_DAY
+    local_aggregation_procedure: MAX_PROCEDURE
+
 metric_definitions:
 
 ################################################################################
@@ -27,28 +49,18 @@ metric_definitions:
   reports:
     - report_name: histogram
       id: 1
-      report_type: HOURLY_VALUE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_procedure: MAX_PROCEDURE
+      aggregation_preset: hourly_max_histograms
       int_buckets: &error_time_buckets
         exponential:
           floor: 1
           num_buckets: 5
           initial_step: 60
           step_multiplier_float: 60.0
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: histogram_daily
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_procedure: MAX_PROCEDURE
+      aggregation_preset: daily_max_unique_device_histograms
       int_buckets: *error_time_buckets
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2023/11/02"
 
 ################################################################################
@@ -66,28 +78,18 @@ metric_definitions:
   reports:
     - report_name: histogram
       id: 1
-      report_type: HOURLY_VALUE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_procedure: MAX_PROCEDURE
+      aggregation_preset: hourly_max_histograms
       int_buckets: &interrupt_time_buckets
         exponential:
           floor: 30
           num_buckets: 5
           initial_step: 60
           step_multiplier_float: 60.0
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: histogram_daily
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_procedure: MAX_PROCEDURE
+      aggregation_preset: daily_max_unique_device_histograms
       int_buckets: *interrupt_time_buckets
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2023/11/02"
 
 ################################################################################
@@ -105,28 +107,18 @@ metric_definitions:
   reports:
     - report_name: histogram
       id: 1
-      report_type: HOURLY_VALUE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_procedure: MAX_PROCEDURE
+      aggregation_preset: hourly_max_histograms
       int_buckets: &error_time_buckets
         exponential:
           floor: 1
           num_buckets: 5
           initial_step: 60
           step_multiplier_float: 60.0
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: histogram_daily
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_procedure: MAX_PROCEDURE
+      aggregation_preset: daily_max_unique_device_histograms
       int_buckets: *error_time_buckets
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2023/11/02"
 
 ################################################################################
@@ -144,27 +136,17 @@ metric_definitions:
   reports:
     - report_name: histogram
       id: 1
-      report_type: HOURLY_VALUE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_procedure: MAX_PROCEDURE
+      aggregation_preset: hourly_max_histograms
       int_buckets: &count_buckets
         linear:
           floor: 1
           num_buckets: 8
           step_size: 1
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: histogram_daily
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_procedure: MAX_PROCEDURE
+      aggregation_preset: daily_max_unique_device_histograms
       int_buckets: *count_buckets
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2023/11/02"
 
 ################################################################################
@@ -186,14 +168,11 @@ metric_definitions:
     - report_name: total_audio_duration_per_device
       id: 1
       report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      privacy_mechanism: DE_IDENTIFICATION
       local_aggregation_period: WINDOW_1_DAY
       local_aggregation_procedure: SUM_PROCEDURE
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: fleetwide_audio_duration
       id: 2
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
       int_buckets: &audio_duration_buckets
       # (-inf, 0)
       # [0, 2s) [2s, 4s) [4s, 8s) [8s, 16s) [16s, 32s)
@@ -205,10 +184,6 @@ metric_definitions:
           num_buckets: 17 # 2^17 > 1 day in seconds
           initial_step: 2
           step_multiplier_float: 2.0
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/01/05"
 
 ################################################################################
 # overrun_percentage
@@ -226,28 +201,18 @@ metric_definitions:
       id: 1
       # What is the distribution of overrun percentages across the fleet?
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
       # [0, 1) [1, 2) ... [100, inf)
       int_buckets: &percent_buckets
         linear:
           floor: 0
           num_buckets: 101
           step_size: 1
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: histogram_daily
       id: 2
       # What is the worst-case overrun percentage experienced by each device
       # today?
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_procedure: MAX_PROCEDURE
+      aggregation_preset: daily_max_unique_device_histograms
       int_buckets: *percent_buckets
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/01/05"
 
 ################################################################################
 # underrun_percentage
@@ -261,9 +226,6 @@ metric_definitions:
   metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
   metric_dimensions: *audio_element_id_dimension
   reports: *percent_histogram_reports
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/01/05"
 
 ################################################################################
 # average_processing_time
@@ -281,7 +243,6 @@ metric_definitions:
       id: 1
       # What is the distribution of processing durations across the fleet? (e.g. usage patterns)
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
       int_buckets: &exp_duration_buckets
         # [0, 25us), [25us, 150us), [150us, 775us), [775us, 3.9ms), [3.9ms, 19.5ms), [19.5ms, 97.6ms), [97.6ms, 488ms), [488ms, 2.44s), [2.44s, 12.2s), [12.2s, inf)
         exponential:
@@ -289,21 +250,12 @@ metric_definitions:
           num_buckets: 9
           initial_step: 25
           step_multiplier_float: 5.0
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: histogram_daily
       id: 2
       # What is the worst-case processing duration experienced by each device
       # today? (Performance/Glitch tracking)
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_procedure: MAX_PROCEDURE
+      aggregation_preset: daily_max_unique_device_histograms
       int_buckets: *exp_duration_buckets
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/01/05"
 
 ################################################################################
 # average_scheduling_delay
@@ -317,9 +269,6 @@ metric_definitions:
   metric_semantics: [METRIC_SEMANTICS_UNSPECIFIED]
   metric_dimensions: *audio_element_id_dimension
   reports: *latency_histogram_reports
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/01/05"
 
 ################################################################################
 # audio_driver_lifecycle_events
@@ -356,8 +305,6 @@ metric_definitions:
       id: 1
       # How many total events occurred across the entire fleet?
       report_type: FLEETWIDE_OCCURRENCE_COUNTS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: daily_device_histograms
       id: 2
       # For devices that had errors/events, how bad/often was it? (Intensity)
@@ -366,7 +313,6 @@ metric_definitions:
       report_type: UNIQUE_DEVICE_HISTOGRAMS
       system_profile_selection: SELECT_LAST
       local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
       int_buckets:
         # [0, 1), [1, 2), [2, 4), ... [64, 128), [128, inf)
         exponential:
@@ -374,10 +320,6 @@ metric_definitions:
           num_buckets: 8
           initial_step: 1
           step_multiplier_float: 2
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/01/05"
 
 
 # Deleted metric IDs that must not be reused.
