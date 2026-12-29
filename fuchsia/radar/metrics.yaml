@@ -6,6 +6,27 @@
 # Cobalt Project: radar
 ################################################################################
 
+project_defaults:
+  expiration_date: "2023/08/03"
+  system_profile_preset: default_system_profile
+  de_identified_only_config:
+    de_identification_only_project: true
+    max_release_stage: GA
+
+system_profile_presets:
+  default_system_profile:
+    system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+
+aggregation_presets:
+  hourly_max_histograms:
+    report_type: HOURLY_VALUE_HISTOGRAMS
+    system_profile_selection: SELECT_LAST
+    local_aggregation_procedure: MAX_PROCEDURE
+  max_unique_device_histograms:
+    report_type: UNIQUE_DEVICE_HISTOGRAMS
+    system_profile_selection: SELECT_LAST
+    local_aggregation_procedure: MAX_PROCEDURE
+
 metric_definitions:
 
 ################################################################################
@@ -29,10 +50,7 @@ metric_definitions:
   reports:
     - report_name: histogram
       id: 1
-      report_type: HOURLY_VALUE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_procedure: MAX_PROCEDURE
+      aggregation_preset: hourly_max_histograms
       # (-inf, 1) [1, 11) [11, 51) [51, 251) [251, 1251) [1251, 6251)
       #   [6251, 31251) [31251, 156251) [156251, 781251) [781251, inf)
       int_buckets: &radar_error_buckets
@@ -41,28 +59,16 @@ metric_definitions:
           num_buckets: 8
           initial_step: 10
           step_multiplier_float: 5.0
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: histogram_daily
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
+      aggregation_preset: max_unique_device_histograms
       local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_procedure: MAX_PROCEDURE
       int_buckets: *radar_error_buckets
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: histogram_30day
       id: 3
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
+      aggregation_preset: max_unique_device_histograms
       local_aggregation_period: WINDOW_30_DAYS
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_procedure: MAX_PROCEDURE
       int_buckets: *radar_error_buckets
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2023/08/03"
 
 ################################################################################
 # radar_fifo_overflow_error_per_million
@@ -78,33 +84,18 @@ metric_definitions:
   reports:
     - report_name: histogram
       id: 1
-      report_type: HOURLY_VALUE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_procedure: MAX_PROCEDURE
+      aggregation_preset: hourly_max_histograms
       int_buckets: *radar_error_buckets
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: histogram_daily
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
+      aggregation_preset: max_unique_device_histograms
       local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_procedure: MAX_PROCEDURE
       int_buckets: *radar_error_buckets
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: histogram_30day
       id: 3
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
+      aggregation_preset: max_unique_device_histograms
       local_aggregation_period: WINDOW_30_DAYS
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_procedure: MAX_PROCEDURE
       int_buckets: *radar_error_buckets
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2023/08/03"
 
 ################################################################################
 # radar_other_error
@@ -120,30 +111,15 @@ metric_definitions:
   reports:
     - report_name: histogram
       id: 1
-      report_type: HOURLY_VALUE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_procedure: MAX_PROCEDURE
+      aggregation_preset: hourly_max_histograms
       int_buckets: *radar_error_buckets
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: histogram_daily
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
+      aggregation_preset: max_unique_device_histograms
       local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_procedure: MAX_PROCEDURE
       int_buckets: *radar_error_buckets
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: histogram_30day
       id: 3
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
+      aggregation_preset: max_unique_device_histograms
       local_aggregation_period: WINDOW_30_DAYS
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_procedure: MAX_PROCEDURE
       int_buckets: *radar_error_buckets
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2023/08/03"
