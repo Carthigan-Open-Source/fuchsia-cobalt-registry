@@ -2,6 +2,17 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+project_defaults:
+  expiration_date: "2027/11/01"
+  system_profile_preset: default_system_profile
+  de_identified_only_config:
+    de_identification_only_project: true
+    max_release_stage: GA
+
+system_profile_presets:
+  default_system_profile:
+    system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+
 metric_definitions:
 ################################################################################
 # GetNext Requests
@@ -33,11 +44,6 @@ metric_definitions:
     - report_name: batch_iterator_get_next_requests
       id: 1
       report_type: HOURLY_VALUE_NUMERIC_STATS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/11/01"
 ################################################################################
 # GetNext Result Count
 #
@@ -60,11 +66,6 @@ metric_definitions:
     - report_name: batch_iterator_get_next_result_count
       id: 1
       report_type: HOURLY_VALUE_NUMERIC_STATS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/11/01"
 ################################################################################
 # GetNext Result Errors
 #
@@ -87,11 +88,6 @@ metric_definitions:
     - report_name: batch_iterator_get_next_result_errors
       id: 1
       report_type: HOURLY_VALUE_NUMERIC_STATS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/11/01"
 ################################################################################
 # Component timeouts count
 #
@@ -115,11 +111,6 @@ metric_definitions:
     - report_name: component_timeouts_count
       id: 1
       report_type: HOURLY_VALUE_NUMERIC_STATS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/11/01"
 ################################################################################
 # Archive Accessor Connections
 #
@@ -140,11 +131,6 @@ metric_definitions:
     - report_name: archive_accessor_connections_opened
       id: 1
       report_type: HOURLY_VALUE_NUMERIC_STATS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/11/01"
 ################################################################################
 # Syslog buffer duration at capacity (monotonic)
 #
@@ -176,10 +162,5 @@ metric_definitions:
           floor: 0
           step_size: 5 # 5 minutes
           num_buckets: 288 # Up to 24 hours
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/11/01"
 
 deleted_metric_ids: [1,2,3,4,5,6,7,8,102,107,108]
