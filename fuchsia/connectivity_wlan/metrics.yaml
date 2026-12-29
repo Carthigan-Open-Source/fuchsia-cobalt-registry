@@ -6,6 +6,50 @@
 # Cobalt Project: connectivity_wlan
 ################################################################################
 
+project_defaults:
+  # When updating the expiration date, perform a review of all the metrics (formal
+  # or informal). Consult go/tq-wlan-metrics-maintenance for a list of all the
+  # metric categories to faciliate this review.
+  expiration_date: "2026/09/08"
+  system_profile_preset: default_system_profile
+  de_identified_only_config:
+    de_identification_only_project: true
+    max_release_stage: GA
+
+system_profile_presets:
+  default_system_profile:
+    system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+
+aggregation_presets:
+  daily_unique_devices:
+    report_type: UNIQUE_DEVICE_COUNTS
+    system_profile_selection: SELECT_LAST
+    local_aggregation_period: WINDOW_1_DAY
+    local_aggregation_procedure: AT_LEAST_ONCE
+  weekly_unique_devices:
+    report_type: UNIQUE_DEVICE_COUNTS
+    system_profile_selection: SELECT_LAST
+    local_aggregation_period: WINDOW_7_DAYS
+    local_aggregation_procedure: AT_LEAST_ONCE
+  daily_unique_device_histograms:
+    report_type: UNIQUE_DEVICE_HISTOGRAMS
+    system_profile_selection: SELECT_LAST
+    local_aggregation_period: WINDOW_1_DAY
+  daily_max_unique_device_histograms:
+    report_type: UNIQUE_DEVICE_HISTOGRAMS
+    system_profile_selection: SELECT_LAST
+    local_aggregation_period: WINDOW_1_DAY
+    local_aggregation_procedure: MAX_PROCEDURE
+  daily_sum_unique_device_histograms:
+    report_type: UNIQUE_DEVICE_HISTOGRAMS
+    system_profile_selection: SELECT_LAST
+    local_aggregation_period: WINDOW_1_DAY
+    local_aggregation_procedure: SUM_PROCEDURE
+  daily_mean_unique_device_numeric_stats:
+    report_type: UNIQUE_DEVICE_NUMERIC_STATS
+    local_aggregation_period: WINDOW_1_DAY
+    local_aggregation_procedure: MEAN
+
 metric_definitions:
 - id: 321
   metric_name: scan_results_received_migrated
@@ -29,23 +73,10 @@ metric_definitions:
     ############################################################################
     - report_name: saved_networks_in_scan_results_unique_devices_1_day
       id: 1
-      report_type: UNIQUE_DEVICE_COUNTS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_1_DAY
-      local_aggregation_procedure: AT_LEAST_ONCE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: &default_system_profile_field [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      aggregation_preset: daily_unique_devices
     - report_name: saved_networks_in_scan_results_unique_devices_7_days
       id: 2
-      report_type: UNIQUE_DEVICE_COUNTS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_7_DAYS
-      local_aggregation_procedure: AT_LEAST_ONCE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2026/09/08"
+      aggregation_preset: weekly_unique_devices
 
 - id: 322
   metric_name: saved_network_in_scan_result_migrated
@@ -69,23 +100,10 @@ metric_definitions:
     ############################################################################
     - report_name: bss_per_saved_network_in_scan_result_unique_devices_1_day
       id: 1
-      report_type: UNIQUE_DEVICE_COUNTS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_1_DAY
-      local_aggregation_procedure: AT_LEAST_ONCE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
+      aggregation_preset: daily_unique_devices
     - report_name: bss_per_saved_network_in_scan_result_unique_devices_7_days
       id: 2
-      report_type: UNIQUE_DEVICE_COUNTS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_7_DAYS
-      local_aggregation_procedure: AT_LEAST_ONCE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2026/09/08"
+      aggregation_preset: weekly_unique_devices
 
 - id: 323
   metric_name: saved_networks_migrated
@@ -108,23 +126,10 @@ metric_definitions:
     ############################################################################
     - report_name: saved_networks_on_device_unique_devices_1_day
       id: 1
-      report_type: UNIQUE_DEVICE_COUNTS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_1_DAY
-      local_aggregation_procedure: AT_LEAST_ONCE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
+      aggregation_preset: daily_unique_devices
     - report_name: saved_networks_on_device_unique_devices_7_days
       id: 2
-      report_type: UNIQUE_DEVICE_COUNTS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_7_DAYS
-      local_aggregation_procedure: AT_LEAST_ONCE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2026/09/08"
+      aggregation_preset: weekly_unique_devices
 
 - id: 324
   metric_name: saved_configurations_for_saved_network_migrated
@@ -148,23 +153,10 @@ metric_definitions:
     ############################################################################
     - report_name: saved_configurations_per_saved_network_unique_devices_1_day
       id: 1
-      report_type: UNIQUE_DEVICE_COUNTS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_1_DAY
-      local_aggregation_procedure: AT_LEAST_ONCE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
+      aggregation_preset: daily_unique_devices
     - report_name: saved_configurations_per_saved_network_unique_devices_7_days
       id: 2
-      report_type: UNIQUE_DEVICE_COUNTS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_7_DAYS
-      local_aggregation_procedure: AT_LEAST_ONCE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2026/09/08"
+      aggregation_preset: weekly_unique_devices
 
 - id: 325
   metric_name: last_scan_age_when_scan_requested_migrated
@@ -180,11 +172,6 @@ metric_definitions:
           floor: 0
           num_buckets: 60  # combined with the step size, 5 minutes of buckets
           step_size: 5000000  # 5 seconds in microsends
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2026/09/08"
 
 - id: 326
   metric_name: active_scan_requested_for_network_selection_migrated
@@ -209,31 +196,16 @@ metric_definitions:
     ############################################################################
     - report_name: bss_per_saved_network_in_active_scan_result_unique_devices_1_day
       id: 1
-      report_type: UNIQUE_DEVICE_COUNTS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_1_DAY
-      local_aggregation_procedure: AT_LEAST_ONCE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
+      aggregation_preset: daily_unique_devices
     - report_name: bss_per_saved_network_in_active_scan_result_unique_devices_7_days
       id: 2
-      report_type: UNIQUE_DEVICE_COUNTS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_7_DAYS
-      local_aggregation_procedure: AT_LEAST_ONCE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
+      aggregation_preset: weekly_unique_devices
     ############################################################################
     # We report the total number of active scan attempts to find a saved network.
     ############################################################################
     - report_name: active_scan_requested_for_network_selection_ssid_count
       id: 3
       report_type: FLEETWIDE_OCCURRENCE_COUNTS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2026/09/08"
 
 - id: 327
   metric_name: saved_network_in_scan_result_with_active_scan_migrated
@@ -258,20 +230,10 @@ metric_definitions:
     ############################################################################
     - report_name: bss_per_saved_network_in_active_scan_result_unique_devices_1_day
       id: 1
-      report_type: UNIQUE_DEVICE_COUNTS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_1_DAY
-      local_aggregation_procedure: AT_LEAST_ONCE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
+      aggregation_preset: daily_unique_devices
     - report_name: bss_per_saved_network_in_active_scan_result_unique_devices_7_days
       id: 2
-      report_type: UNIQUE_DEVICE_COUNTS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_7_DAYS
-      local_aggregation_procedure: AT_LEAST_ONCE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
+      aggregation_preset: weekly_unique_devices
     ############################################################################
     # We report the total number of active scan successes in finding a saved
     # network.
@@ -279,11 +241,6 @@ metric_definitions:
     - report_name: active_scan_results_for_network_selection_ssid_count
       id: 3
       report_type: FLEETWIDE_OCCURRENCE_COUNTS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2026/09/08"
 
 - id: 329
   metric_name: policy_connection_attempt_migrated
@@ -306,47 +263,28 @@ metric_definitions:
     ############################################################################
     - report_name: policy_connection_reasons_unique_devices_1_day
       id: 1
-      report_type: UNIQUE_DEVICE_COUNTS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_1_DAY
-      local_aggregation_procedure: AT_LEAST_ONCE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
+      aggregation_preset: daily_unique_devices
     - report_name: policy_connection_reasons_unique_devices_7_days
       id: 2
-      report_type: UNIQUE_DEVICE_COUNTS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_7_DAYS
-      local_aggregation_procedure: AT_LEAST_ONCE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
+      aggregation_preset: weekly_unique_devices
     ############################################################################
     # We report the total number of connection reasons
     ############################################################################
     - report_name: policy_connection_reasons_count
       id: 3
       report_type: FLEETWIDE_OCCURRENCE_COUNTS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
     ############################################################################
     # Unique device histogram of connect reasons per day
     ############################################################################
     - report_name: device_daily_occurrence_histogram
       id: 4
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         exponential:
           floor: 0
           initial_step: 1
           step_multiplier_float: 2.0
           num_buckets: 10
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2026/09/08"
 
 - id: 330
   metric_name: policy_disconnection_migrated
@@ -372,31 +310,16 @@ metric_definitions:
     ############################################################################
     - report_name: policy_disconnection_reasons_unique_devices_1_day
       id: 1
-      report_type: UNIQUE_DEVICE_COUNTS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_1_DAY
-      local_aggregation_procedure: AT_LEAST_ONCE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
+      aggregation_preset: daily_unique_devices
     - report_name: policy_disconnection_reasons_unique_devices_7_days
       id: 2
-      report_type: UNIQUE_DEVICE_COUNTS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_7_DAYS
-      local_aggregation_procedure: AT_LEAST_ONCE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
+      aggregation_preset: weekly_unique_devices
     ############################################################################
     # We report the total number of disconnection reasons
     ############################################################################
     - report_name: policy_disconnection_reasons_count
       id: 3
       report_type: FLEETWIDE_OCCURRENCE_COUNTS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2026/09/08"
 
 # TODO(https://fxbug.dev/410061083): Metrics refresh. Deprecate and remove this metric
 - id: 331
@@ -407,21 +330,12 @@ metric_definitions:
   reports:
     - report_name: client_connections_enabled_duration_1_day
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
-      local_aggregation_procedure: MEAN
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
+      aggregation_preset: daily_mean_unique_device_numeric_stats
     - report_name: client_connections_enabled_duration_7_days
       id: 2
       report_type: UNIQUE_DEVICE_NUMERIC_STATS
       local_aggregation_period: WINDOW_7_DAYS
       local_aggregation_procedure: MEAN
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2026/09/08"
 
 - id: 332
   metric_name: access_point_enabled_duration_migrated
@@ -431,21 +345,12 @@ metric_definitions:
   reports:
     - report_name: access_point_enabled_duration_1_day
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
-      local_aggregation_procedure: MEAN
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
+      aggregation_preset: daily_mean_unique_device_numeric_stats
     - report_name: access_point_enabled_duration_7_days
       id: 2
       report_type: UNIQUE_DEVICE_NUMERIC_STATS
       local_aggregation_period: WINDOW_7_DAYS
       local_aggregation_procedure: MEAN
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2026/09/08"
 
 ################################################################################
 # Count the occurrence of all firmware recoveries in brmcfmac driver.
@@ -458,16 +363,6 @@ metric_definitions:
     - report_name: brcmfmac_firmware_recovery_attempt_count
       id: 1
       report_type: FLEETWIDE_OCCURRENCE_COUNTS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
-  # Use a single anchor so every metric shares the same expiration date
-  # When updating the expiration date, perform a review of all the metrics (formal
-  # or informal). Consult go/tq-wlan-metrics-maintenance for a list of all the
-  # metric categories to faciliate this review.
-  <<: &ga_release_metadata
-    meta_data:
-      max_release_stage: GA
-      expiration_date: "2026/09/08"
 
 ################################################################################
 # Count the occurrence of successful firmware recoveries in brmcfmac driver.
@@ -480,9 +375,6 @@ metric_definitions:
     - report_name: brcmfmac_firmware_recovery_total_count
       id: 1
       report_type: FLEETWIDE_OCCURRENCE_COUNTS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
-  <<: *ga_release_metadata
 
 - id: 341
   metric_name: active_scan_requested_for_policy_api
@@ -507,31 +399,16 @@ metric_definitions:
     ############################################################################
     - report_name: active_scan_ssids_requested_for_policy_api_unique_devices_1_day
       id: 1
-      report_type: UNIQUE_DEVICE_COUNTS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_1_DAY
-      local_aggregation_procedure: AT_LEAST_ONCE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
+      aggregation_preset: daily_unique_devices
     - report_name: active_scan_ssids_requested_for_policy_api_unique_devices_7_days
       id: 2
-      report_type: UNIQUE_DEVICE_COUNTS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_7_DAYS
-      local_aggregation_procedure: AT_LEAST_ONCE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
+      aggregation_preset: weekly_unique_devices
     ############################################################################
     # We report the total number of active scan attempts to find a saved network.
     ############################################################################
     - report_name: active_scan_ssids_requested_for_policy_api_counts
       id: 3
       report_type: FLEETWIDE_OCCURRENCE_COUNTS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2026/09/08"
 
 ##############################
 ### 9XX - Template definitions
@@ -549,15 +426,12 @@ metric_definitions:
       metric_type: INTEGER
       metric_units: MICROSECONDS
       metric_semantics: [NETWORK_COMMUNICATION]
-      <<: *ga_release_metadata
     reports:
       - &fleetwide_total_time_quality_metric_template__default_report_1
         report_name: fleetwide_hourly_local_sum
         id: 1
         report_type: HOURLY_VALUE_NUMERIC_STATS
         local_aggregation_procedure: SUM_PROCEDURE
-        privacy_mechanism: DE_IDENTIFICATION
-        system_profile_field: *default_system_profile_field
 
 # Example of how to use above metric's smaller anchors together.
 # This is also a placeholder where additional compatible reports can be defined
@@ -576,12 +450,7 @@ metric_definitions:
           num_buckets: 10
           step_size: 1_000_000
       <<: &fleetwide_total_time_quality_metric_template__report_device_daily_total_histogram
-        report_type: UNIQUE_DEVICE_HISTOGRAMS
-        system_profile_selection: SELECT_LAST
-        local_aggregation_period: WINDOW_1_DAY
-        local_aggregation_procedure: SUM_PROCEDURE
-        privacy_mechanism: DE_IDENTIFICATION
-        system_profile_field: *default_system_profile_field
+        aggregation_preset: daily_sum_unique_device_histograms
 
 # Setup for metrics where a device computes a ratio per day and log that
 # ratio before the end of the day. Only daily reports can be generated
@@ -594,17 +463,12 @@ metric_definitions:
       metric_type: INTEGER
       metric_units_other: "TenThousandth"
       metric_semantics: [NETWORK_COMMUNICATION]
-      <<: *ga_release_metadata
     deleted_report_ids: [1]
     reports:
       - &device_log_local_ratio_once_daily_monitoring_metric_template__default_report_2
         report_name: device_daily_local_avg_stats_system_ver
         id: 2
-        report_type: UNIQUE_DEVICE_NUMERIC_STATS
-        local_aggregation_period: WINDOW_1_DAY
-        local_aggregation_procedure: MEAN
-        privacy_mechanism: DE_IDENTIFICATION
-        system_profile_field: *default_system_profile_field
+        aggregation_preset: daily_mean_unique_device_numeric_stats
 
 # Example of how to use above metric's smaller anchors together.
 # This is also a placeholder where additional compatible reports can be defined
@@ -622,12 +486,7 @@ metric_definitions:
           num_buckets: 150
           step_size: 1000
       <<: &device_log_local_ratio_once_daily_monitoring_metric_template__report_device_daily_max_histograms
-        report_type: UNIQUE_DEVICE_HISTOGRAMS
-        system_profile_selection: SELECT_LAST
-        local_aggregation_period: WINDOW_1_DAY
-        local_aggregation_procedure: MAX_PROCEDURE
-        privacy_mechanism: DE_IDENTIFICATION
-        system_profile_field: *default_system_profile_field
+        aggregation_preset: daily_max_unique_device_histograms
 
 # Setup for metrics that count the number of devices where an event has
 # occurred or a feature has been used at least once, or the device itself
@@ -640,27 +499,16 @@ metric_definitions:
     <<: &device_counts_metric_template__metric_portion
       metric_type: OCCURRENCE
       metric_semantics: [NETWORK_COMMUNICATION, USAGE_COUNTING]
-      <<: *ga_release_metadata
     deleted_report_ids: [1, 3]
     reports:
       - &device_counts_metric_template__default_report_2
         id: 2
         report_name: device_daily_counts_at_least_once_system_ver
-        report_type: UNIQUE_DEVICE_COUNTS
-        system_profile_selection: SELECT_LAST
-        local_aggregation_period: WINDOW_1_DAY
-        local_aggregation_procedure: AT_LEAST_ONCE
-        privacy_mechanism: DE_IDENTIFICATION
-        system_profile_field: *default_system_profile_field
+        aggregation_preset: daily_unique_devices
       - &device_counts_metric_template__default_report_4
         id: 4
         report_name: device_weekly_counts_at_least_once_system_ver
-        report_type: UNIQUE_DEVICE_COUNTS
-        system_profile_selection: SELECT_LAST
-        local_aggregation_period: WINDOW_7_DAYS
-        local_aggregation_procedure: AT_LEAST_ONCE
-        privacy_mechanism: DE_IDENTIFICATION
-        system_profile_field: *default_system_profile_field
+        aggregation_preset: weekly_unique_devices
 
 # Setup for metrics where a device computes a ratio per day and log an
 # occurrence with that ratio as the dimension. Only daily reports can
@@ -674,15 +522,12 @@ metric_definitions:
     <<: &device_one_daily_occurrence_metric_template__metric_portion
       metric_type: OCCURRENCE
       metric_semantics: [NETWORK_COMMUNICATION]
-      <<: *ga_release_metadata
     deleted_report_ids: [1]
     reports:
       - &device_one_daily_occurrence_metric_template__default_report_2
         report_name: device_daily_occurrence_system_ver
         id: 2
         report_type: FLEETWIDE_OCCURRENCE_COUNTS
-        privacy_mechanism: DE_IDENTIFICATION
-        system_profile_field: *default_system_profile_field
 
 # Example of how to use above metric's smaller anchors together.
 # This is also a placeholder where additional compatible reports can be defined
@@ -714,7 +559,6 @@ metric_definitions:
     <<: &detailed_occurrence_metric_template__metric_portion
       metric_type: OCCURRENCE
       metric_semantics: [NETWORK_COMMUNICATION, USAGE_COUNTING]
-      <<: *ga_release_metadata
     deleted_report_ids: [10, 12, 20, 22]
     reports:
       # OBSOLETE, see above. These reports should only be used for existing
@@ -724,17 +568,10 @@ metric_definitions:
         id: 1
         report_name: fleetwide_occurrence_counts
         report_type: FLEETWIDE_OCCURRENCE_COUNTS
-        privacy_mechanism: DE_IDENTIFICATION
-        system_profile_field: *default_system_profile_field
       - &detailed_occurrence_metric_template__default_report_11
         id: 11
         report_name: device_daily_counts_at_least_once_system_ver
-        report_type: UNIQUE_DEVICE_COUNTS
-        system_profile_selection: SELECT_LAST
-        local_aggregation_period: WINDOW_1_DAY
-        local_aggregation_procedure: AT_LEAST_ONCE
-        privacy_mechanism: DE_IDENTIFICATION
-        system_profile_field: *default_system_profile_field
+        aggregation_preset: daily_unique_devices
       - &detailed_occurrence_metric_template__default_report_13
         id: 13
         report_name: device_daily_counts_most_common_system_ver
@@ -742,17 +579,10 @@ metric_definitions:
         system_profile_selection: SELECT_LAST
         local_aggregation_period: WINDOW_1_DAY
         local_aggregation_procedure: SELECT_MOST_COMMON
-        privacy_mechanism: DE_IDENTIFICATION
-        system_profile_field: *default_system_profile_field
       - &detailed_occurrence_metric_template__default_report_21
         id: 21
         report_name: device_weekly_counts_at_least_once_system_ver
-        report_type: UNIQUE_DEVICE_COUNTS
-        system_profile_selection: SELECT_LAST
-        local_aggregation_period: WINDOW_7_DAYS
-        local_aggregation_procedure: AT_LEAST_ONCE
-        privacy_mechanism: DE_IDENTIFICATION
-        system_profile_field: *default_system_profile_field
+        aggregation_preset: weekly_unique_devices
       - &detailed_occurrence_metric_template__default_report_23
         id: 23
         report_name: device_weekly_counts_most_common_system_ver
@@ -760,8 +590,6 @@ metric_definitions:
         system_profile_selection: SELECT_LAST
         local_aggregation_period: WINDOW_7_DAYS
         local_aggregation_procedure: SELECT_MOST_COMMON
-        privacy_mechanism: DE_IDENTIFICATION
-        system_profile_field: *default_system_profile_field
 
 # Example of how to use above metric's smaller anchors together.
 # This is also a placeholder where additional compatible reports can be defined
@@ -782,15 +610,12 @@ metric_definitions:
     <<: &fleetwide_string_counts_metric_template__metric_portion
       metric_type: STRING
       metric_semantics: [NETWORK_COMMUNICATION, USAGE_COUNTING]
-      <<: *ga_release_metadata
     reports:
       - &fleetwide_string_counts_metric_template__default_report_1
         report_name: string_counts
         id: 1
         report_type: STRING_COUNTS
-        privacy_mechanism: DE_IDENTIFICATION
         string_buffer_max: 20
-        system_profile_field: *default_system_profile_field
 
 # Example of how to use above metric's smaller anchors together.
 # This is also a placeholder where additional compatible reports can be defined
@@ -811,7 +636,6 @@ metric_definitions:
     <<: &device_string_counts_metric_template__metric_portion
       metric_type: STRING
       metric_semantics: [NETWORK_COMMUNICATION, USAGE_COUNTING]
-      <<: *ga_release_metadata
     deleted_report_ids: [1]
     reports:
       - &device_string_counts_metric_template__default_report_2
@@ -819,10 +643,8 @@ metric_definitions:
         id: 2
         report_type: UNIQUE_DEVICE_STRING_COUNTS
         system_profile_selection: SELECT_LAST
-        privacy_mechanism: DE_IDENTIFICATION
         string_buffer_max: 20
         local_aggregation_period: WINDOW_1_DAY
-        system_profile_field: *default_system_profile_field
 
 # Example of how to use above metric's smaller anchors together.
 # This is also a placeholder where additional compatible reports can be defined
@@ -846,15 +668,12 @@ metric_definitions:
   <<: &occurrence_metric_template__metric_portion
     metric_type: OCCURRENCE
     metric_semantics: [NETWORK_COMMUNICATION, USAGE_COUNTING]
-    <<: *ga_release_metadata
   deleted_report_ids: [102]
   reports:
     - report_name: fleetwide_occurrence_counts
       id: 100
       <<: &occurrence_metric_template__report_fleetwide_occurrence_counts
         report_type: FLEETWIDE_OCCURRENCE_COUNTS
-        privacy_mechanism: DE_IDENTIFICATION
-        system_profile_field: *default_system_profile_field
     - report_name: device_daily_occurrence_histograms
       id: 101
       int_buckets:
@@ -863,11 +682,7 @@ metric_definitions:
           num_buckets: 10
           step_size: 1
       <<: &occurrence_metric_template__report_device_daily_occurrence_histograms
-        report_type: UNIQUE_DEVICE_HISTOGRAMS
-        system_profile_selection: SELECT_LAST
-        local_aggregation_period: WINDOW_1_DAY
-        privacy_mechanism: DE_IDENTIFICATION
-        system_profile_field: *default_system_profile_field
+        aggregation_preset: daily_unique_device_histograms
     - report_name: device_weekly_occurrence_histograms
       id: 103
       int_buckets:
@@ -879,24 +694,15 @@ metric_definitions:
         report_type: UNIQUE_DEVICE_HISTOGRAMS
         system_profile_selection: SELECT_LAST
         local_aggregation_period: WINDOW_7_DAYS
-        privacy_mechanism: DE_IDENTIFICATION
-        system_profile_field: *default_system_profile_field
     - report_name: device_daily_stats
       id: 104
       <<: &occurrence_metric_template__report_device_daily_stats
         report_type: UNIQUE_DEVICE_NUMERIC_STATS
         local_aggregation_period: WINDOW_1_DAY
-        privacy_mechanism: DE_IDENTIFICATION
-        system_profile_field: *default_system_profile_field
     - report_name: device_daily_counts
       id: 105
       <<: &occurrence_metric_template__report_device_daily_counts
-        report_type: UNIQUE_DEVICE_COUNTS
-        system_profile_selection: SELECT_LAST
-        local_aggregation_period: WINDOW_1_DAY
-        local_aggregation_procedure: AT_LEAST_ONCE
-        privacy_mechanism: DE_IDENTIFICATION
-        system_profile_field: *default_system_profile_field
+        aggregation_preset: daily_unique_devices
 
 ###############################################################################
 # integer_metric_template
@@ -911,7 +717,6 @@ metric_definitions:
   <<: &integer_metric_template__metric_portion
     metric_type: INTEGER
     metric_semantics: [NETWORK_COMMUNICATION]
-    <<: *ga_release_metadata
   reports:
     - report_name: fleetwide_histogram
       id: 100
@@ -922,8 +727,6 @@ metric_definitions:
           step_size: 1
       <<: &integer_metric_template__report_fleetwide_histograms
         report_type: FLEETWIDE_HISTOGRAMS
-        privacy_mechanism: DE_IDENTIFICATION
-        system_profile_field: *default_system_profile_field
     - report_name: device_daily_median_histogram
       id: 101
       int_buckets:
@@ -936,8 +739,6 @@ metric_definitions:
         system_profile_selection: SELECT_LAST
         local_aggregation_procedure: MEDIAN
         local_aggregation_period: WINDOW_1_DAY
-        privacy_mechanism: DE_IDENTIFICATION
-        system_profile_field: *default_system_profile_field
     - report_name: device_daily_mean_histogram
       id: 102
       int_buckets:
@@ -950,8 +751,6 @@ metric_definitions:
         system_profile_selection: SELECT_LAST
         local_aggregation_procedure: MEAN
         local_aggregation_period: WINDOW_1_DAY
-        privacy_mechanism: DE_IDENTIFICATION
-        system_profile_field: *default_system_profile_field
     - report_name: device_daily_max_histogram
       id: 103
       int_buckets:
@@ -960,12 +759,7 @@ metric_definitions:
           num_buckets: 10
           step_size: 1
       <<: &integer_metric_template__report_device_daily_max_histograms
-        report_type: UNIQUE_DEVICE_HISTOGRAMS
-        system_profile_selection: SELECT_LAST
-        local_aggregation_procedure: MAX_PROCEDURE
-        local_aggregation_period: WINDOW_1_DAY
-        privacy_mechanism: DE_IDENTIFICATION
-        system_profile_field: *default_system_profile_field
+        aggregation_preset: daily_max_unique_device_histograms
     - report_name: device_daily_min_histogram
       id: 104
       int_buckets:
@@ -978,16 +772,12 @@ metric_definitions:
         system_profile_selection: SELECT_LAST
         local_aggregation_procedure: MIN_PROCEDURE
         local_aggregation_period: WINDOW_1_DAY
-        privacy_mechanism: DE_IDENTIFICATION
-        system_profile_field: *default_system_profile_field
     - report_name: device_daily_median_stats
       id: 105
       <<: &integer_metric_template__report_device_daily_median_stats
         report_type: UNIQUE_DEVICE_NUMERIC_STATS
         local_aggregation_period: WINDOW_1_DAY
         local_aggregation_procedure: MEDIAN
-        privacy_mechanism: DE_IDENTIFICATION
-        system_profile_field: *default_system_profile_field
     - report_name: device_daily_sum_histogram
       id: 106
       int_buckets:
@@ -996,20 +786,13 @@ metric_definitions:
           num_buckets: 10
           step_size: 1
       <<: &integer_metric_template__report_device_daily_sum_histograms
-        report_type: UNIQUE_DEVICE_HISTOGRAMS
-        system_profile_selection: SELECT_LAST
-        local_aggregation_procedure: SUM_PROCEDURE
-        local_aggregation_period: WINDOW_1_DAY
-        privacy_mechanism: DE_IDENTIFICATION
-        system_profile_field: *default_system_profile_field
+        aggregation_preset: daily_sum_unique_device_histograms
     - report_name: device_daily_sum_stats
       id: 107
       <<: &integer_metric_template__report_device_daily_sum_stats
         report_type: UNIQUE_DEVICE_NUMERIC_STATS
         local_aggregation_period: WINDOW_1_DAY
         local_aggregation_procedure: SUM_PROCEDURE
-        privacy_mechanism: DE_IDENTIFICATION
-        system_profile_field: *default_system_profile_field
 
 ###############################################################################
 # metric_template_for_histogram_bucket_anchors
@@ -1020,7 +803,6 @@ metric_definitions:
   metric_name: metric_template_for_histogram_bucket_anchors
   metric_type: OCCURRENCE
   metric_semantics: [NETWORK_COMMUNICATION, USAGE_COUNTING]
-  <<: *ga_release_metadata
   reports:
     - report_name: histogram_10k_contrast
       id: 1
@@ -1038,11 +820,7 @@ metric_definitions:
             step_multiplier_float: 1.1
             num_buckets: 98
         sparse_output: true
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
+      aggregation_preset: daily_unique_device_histograms
     - report_name: histogram_100k_contrast
       id: 2
       int_buckets:
@@ -1058,11 +836,7 @@ metric_definitions:
             step_multiplier_float: 1.1
             num_buckets: 122
         sparse_output: true
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
+      aggregation_preset: daily_unique_device_histograms
     - report_name: histogram_1mil_contrast
       id: 3
       int_buckets:
@@ -1077,11 +851,7 @@ metric_definitions:
             step_multiplier_float: 1.1
             num_buckets: 146
         sparse_output: true
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
+      aggregation_preset: daily_unique_device_histograms
 
 ##########################
 ### 1XXX - Quality metrics
@@ -1741,9 +1511,6 @@ metric_definitions:
       system_profile_selection: SELECT_FIRST
       local_aggregation_period: WINDOW_1_DAY
       local_aggregation_procedure: AT_LEAST_ONCE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
-  <<: *ga_release_metadata
 
 #############################################
 ### 3XXX - Monitoring metrics (device counts)
@@ -1874,9 +1641,6 @@ metric_definitions:
     - report_name: fleetwide_means
       id: 1
       report_type: FLEETWIDE_MEANS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
-  <<: *ga_release_metadata
 
 ################################################################################
 # Connect attempt breakdown by status code
@@ -2307,9 +2071,6 @@ metric_definitions:
     - id: 1
       report_name: fleetwide_histograms
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
-  <<: *ga_release_metadata
 
 ################################################################################
 # RSSI velocity
@@ -2333,9 +2094,6 @@ metric_definitions:
     - id: 1
       report_name: fleetwide_histograms
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
-  <<: *ga_release_metadata
 
 ################################################################################
 # Policy roam reconnect duration
@@ -2683,16 +2441,10 @@ metric_definitions:
   metric_units: METRIC_UNITS_OTHER
   metric_units_other: "count"
   metric_semantics: [USAGE_COUNTING]
-  <<: *ga_release_metadata
   reports:
     - id: 1
       report_name: device_daily_max_histograms
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_1_DAY
-      local_aggregation_procedure: MAX_PROCEDURE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
+      aggregation_preset: daily_max_unique_device_histograms
       int_buckets:
         linear:
           floor: 0
@@ -4927,12 +4679,7 @@ metric_definitions:
   reports:
     - id: 1
       report_name: device_daily_max_histograms
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_1_DAY
-      local_aggregation_procedure: MAX_PROCEDURE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: *default_system_profile_field
+      aggregation_preset: daily_max_unique_device_histograms
       int_buckets:
         linear:
           floor: 0

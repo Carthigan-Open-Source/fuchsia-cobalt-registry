@@ -2,6 +2,22 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+project_defaults:
+  expiration_date: "2027/10/01"
+  system_profile_preset: default_system_profile
+  de_identified_only_config:
+    de_identification_only_project: true
+    max_release_stage: GA
+
+system_profile_presets:
+  default_system_profile:
+    system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+
+aggregation_presets:
+  hourly_percentile_numeric_stats:
+    report_type: HOURLY_VALUE_NUMERIC_STATS
+    local_aggregation_procedure: PERCENTILE_N
+
 metric_definitions:
 
 #####################################################################
@@ -33,11 +49,6 @@ metric_definitions:
     - report_name: crash_state_event_counts
       id: 1
       report_type: FLEETWIDE_OCCURRENCE_COUNTS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/10/01"
 
 #####################################################################
 # crash_upload_attempts
@@ -79,16 +90,11 @@ metric_definitions:
       id: 1
       report_type: HOURLY_VALUE_HISTOGRAMS
       system_profile_selection: SELECT_LAST
-      privacy_mechanism: DE_IDENTIFICATION
       int_buckets:
         linear:
           floor: 1
           num_buckets: 64
           step_size: 1
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/10/01"
 
 #####################################################################
 # feedback_data_collection_timeout
@@ -123,11 +129,6 @@ metric_definitions:
     - report_name: counts
       id: 1
       report_type: FLEETWIDE_OCCURRENCE_COUNTS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/10/01"
 
 #####################################################################
 # snapshot_generation_duration_usecs
@@ -162,16 +163,11 @@ metric_definitions:
     - report_name: histogram
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
       int_buckets:
         linear:
           floor: 0
           num_buckets: 120
           step_size: 1000000 # 1 second
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/10/01"
 
 #####################################################################
 # last_reboot_uptime
@@ -234,17 +230,12 @@ metric_definitions:
     - report_name: histogram
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
       int_buckets:
         exponential:
           floor: 0
           num_buckets: 25
           initial_step: 60000000 # 1 minute
           step_multiplier_float: 2.0
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/10/01"
 
 #####################################################################
 # previous_boot_log_compression_ratio
@@ -276,45 +267,28 @@ metric_definitions:
       #####################################################################
     - report_name: stats_10
       id: 1
-      report_type: HOURLY_VALUE_NUMERIC_STATS
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_procedure: PERCENTILE_N
+      aggregation_preset: hourly_percentile_numeric_stats
       local_aggregation_procedure_percentile_n: 10
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: stats_25
       id: 2
-      report_type: HOURLY_VALUE_NUMERIC_STATS
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_procedure: PERCENTILE_N
+      aggregation_preset: hourly_percentile_numeric_stats
       local_aggregation_procedure_percentile_n: 25
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: stats_75
       id: 3
-      report_type: HOURLY_VALUE_NUMERIC_STATS
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_procedure: PERCENTILE_N
+      aggregation_preset: hourly_percentile_numeric_stats
       local_aggregation_procedure_percentile_n: 75
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: stats_90
       id: 4
-      report_type: HOURLY_VALUE_NUMERIC_STATS
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_procedure: PERCENTILE_N
+      aggregation_preset: hourly_percentile_numeric_stats
       local_aggregation_procedure_percentile_n: 90
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: fleetwide_histogram
       id: 5
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
       int_buckets:
         linear:
           floor: 0
           num_buckets: 100 # up to 50x
           step_size: 50 # every 0.5x
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/10/01"
 
 
 #####################################################################
@@ -346,45 +320,28 @@ metric_definitions:
       #####################################################################
     - report_name: stats_10
       id: 1
-      report_type: HOURLY_VALUE_NUMERIC_STATS
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_procedure: PERCENTILE_N
+      aggregation_preset: hourly_percentile_numeric_stats
       local_aggregation_procedure_percentile_n: 10
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: stats_25
       id: 2
-      report_type: HOURLY_VALUE_NUMERIC_STATS
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_procedure: PERCENTILE_N
+      aggregation_preset: hourly_percentile_numeric_stats
       local_aggregation_procedure_percentile_n: 25
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: stats_75
       id: 3
-      report_type: HOURLY_VALUE_NUMERIC_STATS
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_procedure: PERCENTILE_N
+      aggregation_preset: hourly_percentile_numeric_stats
       local_aggregation_procedure_percentile_n: 75
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: stats_90
       id: 4
-      report_type: HOURLY_VALUE_NUMERIC_STATS
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_procedure: PERCENTILE_N
+      aggregation_preset: hourly_percentile_numeric_stats
       local_aggregation_procedure_percentile_n: 90
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: fleetwide_histogram
       id: 5
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
       int_buckets:
         linear:
           floor: 0
           num_buckets: 100 # Up to ~10 MiB
           step_size: 102400 # 100 KiB (~0.1 MiB)
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/10/01"
 
 #####################################################################
 # max_input_inspect_budget
@@ -410,12 +367,7 @@ metric_definitions:
     - report_name: stats_min
       id: 1
       report_type: HOURLY_VALUE_NUMERIC_STATS
-      privacy_mechanism: DE_IDENTIFICATION
       local_aggregation_procedure: MIN_PROCEDURE
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/10/01"
 
 #####################################################################
 # syslog_bytes_at_capacity
@@ -438,16 +390,11 @@ metric_definitions:
     - report_name: fleetwide_histogram
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
       int_buckets:
         linear:
           floor: 0
           num_buckets: 192 # Up to 12 MiB
           step_size: 65536 # 64 KiB
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/10/01"
 
 #####################################################################
 # syslog_duration_at_capacity
@@ -470,16 +417,11 @@ metric_definitions:
     - report_name: fleetwide_histogram
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
       int_buckets:
         linear:
           floor: 0
           num_buckets: 288 # Up to 24 hours
           step_size: 5 # 5 minutes
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/10/01"
 
 #####################################################################
 # report_upload_duration
@@ -533,16 +475,11 @@ metric_definitions:
     - report_name: fleetwide_histogram
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
       int_buckets:
         linear:
           floor: 0
           num_buckets: 120 # Up to 10 minutes
           step_size: 5
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/10/01"
 
 #####################################################################
 # previous_boot_log_message_count_at_capacity
@@ -571,16 +508,11 @@ metric_definitions:
     - report_name: fleetwide_histogram
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
       int_buckets:
         linear:
           floor: 0
           num_buckets: 200 # Up to 200,000 messages
           step_size: 1000
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/10/01"
 
 #####################################################################
 # previous_boot_log_deduplicated_message_count_at_capacity
@@ -608,16 +540,11 @@ metric_definitions:
     - report_name: fleetwide_histogram
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
       int_buckets:
         linear:
           floor: 0
           num_buckets: 200 # Up to 200,000 messages
           step_size: 1000
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/10/01"
 
 #####################################################################
 # previous_boot_log_duration_at_capacity
@@ -645,16 +572,11 @@ metric_definitions:
     - report_name: fleetwide_histogram
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
       int_buckets:
         linear:
           floor: 0
           num_buckets: 288 # Up to 24 hours
           step_size: 5 # 5 minutes
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/10/01"
 
 #####################################################################
 # previous_boot_log_last_timestamp_delta
@@ -683,16 +605,11 @@ metric_definitions:
     - report_name: fleetwide_histogram
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
       int_buckets:
         linear:
           floor: 0
           num_buckets: 200 # Up to 20 seconds
           step_size: 100 # 100 milliseconds
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/10/01"
 
 # Deleted metric IDs that must not be reused.
 deleted_metric_ids: [1,2,3,4,5,6,7,8,9,10,11,107]

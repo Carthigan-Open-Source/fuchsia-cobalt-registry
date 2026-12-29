@@ -2,6 +2,36 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+project_defaults:
+  expiration_date: "2027/12/01"
+  system_profile_preset: default_system_profile
+  de_identified_only_config:
+    de_identification_only_project: true
+    max_release_stage: GA
+
+system_profile_presets:
+  default_system_profile:
+    system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+
+aggregation_presets:
+  daily_unique_devices:
+    report_type: UNIQUE_DEVICE_COUNTS
+    system_profile_selection: SELECT_LAST
+    local_aggregation_period: WINDOW_1_DAY
+    local_aggregation_procedure: AT_LEAST_ONCE
+  daily_unique_device_histograms:
+    report_type: UNIQUE_DEVICE_HISTOGRAMS
+    system_profile_selection: SELECT_LAST
+    local_aggregation_period: WINDOW_1_DAY
+  daily_sum_report_all_unique_device_histograms:
+    report_type: UNIQUE_DEVICE_HISTOGRAMS
+    system_profile_selection: REPORT_ALL
+    local_aggregation_period: WINDOW_1_DAY
+    local_aggregation_procedure: SUM_PROCEDURE
+  daily_unique_device_numeric_stats:
+    report_type: UNIQUE_DEVICE_NUMERIC_STATS
+    local_aggregation_period: WINDOW_1_DAY
+
 metric_definitions:
 
 #####################################################################
@@ -26,20 +56,13 @@ metric_definitions:
   reports:
     - report_name: "bytes_uploaded_per_device_histogram"
       id: 1
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      privacy_mechanism: DE_IDENTIFICATION
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         linear:
           floor: 0
           step_size: 100000  # 100KB
           num_buckets: 1000  # max: 100MB
         sparse_output: true
-      local_aggregation_period: 1
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 ####################################################################
 # per_project_bytes_stored_migrated
@@ -108,21 +131,13 @@ metric_definitions:
   reports:
     - report_name: "unique_device_histograms"
       id: 1
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      aggregation_preset: daily_sum_report_all_unique_device_histograms
       int_buckets:
         linear:
           floor: 0
           step_size: 1000000 # 1MB
           num_buckets: 100  # max: 100MB
         sparse_output: true
-      local_aggregation_procedure: SUM_PROCEDURE
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_selection: REPORT_ALL
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 #####################################################################
 # inaccurate_clock_events_cached_migrated
@@ -138,14 +153,8 @@ metric_definitions:
   reports:
     - report_name: per_device_numeric_stats
       id: 2
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_period: WINDOW_1_DAY
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      aggregation_preset: daily_unique_device_numeric_stats
   deleted_report_ids: [1]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 #####################################################################
 # inaccurate_clock_events_dropped_migrated
@@ -161,14 +170,8 @@ metric_definitions:
   reports:
     - report_name: per_device_numeric_stats
       id: 2
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_period: WINDOW_1_DAY
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      aggregation_preset: daily_unique_device_numeric_stats
   deleted_report_ids: [1]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 #####################################################################
 # per_project_bytes_uploaded_migrated
@@ -199,35 +202,22 @@ metric_definitions:
   reports:
     - report_name: "unique_device_histogram_5MB_buckets"
       id: 1
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      aggregation_preset: daily_sum_report_all_unique_device_histograms
       int_buckets:
         linear:
           floor: 0
           step_size: 5000000 # 5MB
           num_buckets: 20  # max: 100MB
         sparse_output: true
-      local_aggregation_procedure: SUM_PROCEDURE
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_selection: REPORT_ALL
-      system_profile_field: [ BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION ]
     - report_name: "unique_device_histogram_500KB_buckets"
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      aggregation_preset: daily_sum_report_all_unique_device_histograms
       int_buckets:
         linear:
           floor: 0
           step_size: 500000 # 500KB
           num_buckets: 20  # max: 10MB
         sparse_output: true
-      local_aggregation_procedure: SUM_PROCEDURE
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_selection: REPORT_ALL
-      system_profile_field: [ BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION ]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 #####################################################################
 # logger_calls_made_migrated
@@ -264,27 +254,16 @@ metric_definitions:
   reports:
     - report_name: histogram
       id: 1
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      privacy_mechanism: DE_IDENTIFICATION
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         linear:
           floor: 0
           step_size: 2000  # 2K
           num_buckets: 20  # max: 40K
-      local_aggregation_period: WINDOW_1_DAY
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: unique_device_count
       id: 2
-      report_type: UNIQUE_DEVICE_COUNTS
-      system_profile_selection: SELECT_LAST
-      local_aggregation_period: WINDOW_1_DAY
-      local_aggregation_procedure: AT_LEAST_ONCE
-      privacy_mechanism: DE_IDENTIFICATION
+      aggregation_preset: daily_unique_devices
       system_profile_field: [OS]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 #####################################################################
 # set_software_distribution_info_called_migrated
@@ -310,29 +289,19 @@ metric_definitions:
   reports:
     - report_name: stats_per_device_channel
       id: 2
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      privacy_mechanism: DE_IDENTIFICATION
+      aggregation_preset: daily_unique_device_numeric_stats
       system_profile_field: [PRODUCT_NAME, CHANNEL]
-      local_aggregation_period: WINDOW_1_DAY
     - report_name: histogram
       id: 3
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
-      privacy_mechanism: DE_IDENTIFICATION
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         linear:
           floor: 0
           step_size: 5
           num_buckets: 25
-      local_aggregation_period: WINDOW_1_DAY
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
 
   # Deleted report IDs that must not be reused.
   deleted_report_ids: [1]
-
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 ############################################################################
 # store_usage
@@ -355,15 +324,11 @@ metric_definitions:
   reports:
     - id: 1
       report_name: per_device_max
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
+      aggregation_preset: daily_unique_device_numeric_stats
       local_aggregation_procedure: MAX_PROCEDURE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - id: 2
       report_name: per_device_histogram
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         # Powers of 2 from 2^0 -> 2^21
         exponential:
@@ -372,13 +337,7 @@ metric_definitions:
           initial_step: 2
           step_multiplier_float: 2.0
         sparse_output: true
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_period: WINDOW_1_DAY
       local_aggregation_procedure: MAX_PROCEDURE
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 ############################################################################
 # store_fullness
@@ -396,28 +355,18 @@ metric_definitions:
   reports:
     - id: 1
       report_name: per_device_max
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
+      aggregation_preset: daily_unique_device_numeric_stats
       local_aggregation_procedure: MAX_PROCEDURE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - id: 2
       report_name: per_device_histogram
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: SELECT_LAST
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         linear:
           floor: 0
           num_buckets: 1000
           step_size: 1
         sparse_output: true
-      privacy_mechanism: DE_IDENTIFICATION
-      local_aggregation_period: WINDOW_1_DAY
       local_aggregation_procedure: MAX_PROCEDURE
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 ############################################################################
 # key_fetch_status
@@ -442,12 +391,7 @@ metric_definitions:
     # Number of devices that saw each fetch result at least once per day.
     - id: 1
       report_name: unique_device_counts
-      report_type: UNIQUE_DEVICE_COUNTS
-      local_aggregation_period: WINDOW_1_DAY
-      local_aggregation_procedure: AT_LEAST_ONCE
-      system_profile_selection: SELECT_LAST
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      aggregation_preset: daily_unique_devices
     # Distribution of the daily per-device count of each fetch result. A
     # healthy device fetches once per day, or hourly when its keys are close
     # to expiring. A failing device retries about 27 times per day on backoff
@@ -455,20 +399,13 @@ metric_definitions:
     # overflow bucket.
     - id: 2
       report_name: per_device_histogram
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      local_aggregation_period: WINDOW_1_DAY
-      system_profile_selection: SELECT_LAST
-      privacy_mechanism: DE_IDENTIFICATION
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         linear:
           floor: 1
           step_size: 1
           num_buckets: 40
         sparse_output: true
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 # Deleted metric IDs that must not be reused.
 deleted_metric_ids: [1,2,3,4,5,6,7,8,9,10,11,16,18,111]

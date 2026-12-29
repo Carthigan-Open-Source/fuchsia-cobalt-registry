@@ -6,6 +6,17 @@
 # Cobalt Project: media
 ################################################################################
 
+project_defaults:
+  expiration_date: "2024/03/05"
+  system_profile_preset: default_system_profile
+  de_identified_only_config:
+    de_identification_only_project: true
+    max_release_stage: GA
+
+system_profile_presets:
+  default_system_profile:
+    system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+
 metric_definitions:
 
 #####################################################################
@@ -38,8 +49,6 @@ metric_definitions:
     - report_name: audio_session_duration_stats
       id: 1
       report_type: FLEETWIDE_MEANS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: audio_session_duration_histograms
       id: 2
       report_type: FLEETWIDE_HISTOGRAMS
@@ -52,12 +61,6 @@ metric_definitions:
           num_buckets: 27
           initial_step: 1000000
           step_multiplier_float: 2.0
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2024/03/05"
 
 ################################################################################
 # audio_overflow_duration
@@ -76,8 +79,6 @@ metric_definitions:
     - report_name: audio_overflow_duration_stats
       id: 1
       report_type: FLEETWIDE_MEANS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: audio_overflow_duration_histograms
       id: 2
       report_type: FLEETWIDE_HISTOGRAMS
@@ -90,12 +91,6 @@ metric_definitions:
           num_buckets: 20
           initial_step: 1000000
           step_multiplier_float: 2.0
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2024/03/05"
 
 ################################################################################
 # audio_underflow_duration
@@ -114,18 +109,10 @@ metric_definitions:
     - report_name: audio_underflow_duration_stats
       id: 1
       report_type: FLEETWIDE_MEANS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: audio_underflow_duration_histograms
       id: 2
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       int_buckets: *nanosecond_duration_buckets_ten_minutes
-
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2024/03/05"
 
 ################################################################################
 # audio_time_since_last_overflow_or_session_start
@@ -151,16 +138,10 @@ metric_definitions:
     - report_name: audio_time_since_last_overflow_or_session_start_histograms
       id: 2
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       int_buckets: *nanosecond_duration_buckets_one_day
 
   # Deleted report IDs that must not be reused.
   deleted_report_ids: [1]
-
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2024/03/05"
 
 ################################################################################
 # audio_time_since_last_underflow_or_session_start
@@ -186,16 +167,10 @@ metric_definitions:
     - report_name: audio_time_since_last_overflow_or_session_start_histograms
       id: 2
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       int_buckets: *nanosecond_duration_buckets_one_day
 
   # Deleted report IDs that must not be reused.
   deleted_report_ids: [1]
-
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2024/03/05"
 
 ################################################################################
 # audio_objects_created
@@ -237,12 +212,6 @@ metric_definitions:
     - report_name: audio_objects_created_stats
       id: 1
       report_type: HOURLY_VALUE_NUMERIC_STATS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2024/03/05"
 
 ################################################################################
 # stream_processor_events_2
@@ -381,14 +350,10 @@ metric_definitions:
           initial_step: 1
           step_multiplier_float: 2.0
       local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: stream_processor_events_device_stats
       id: 2
       report_type: UNIQUE_DEVICE_NUMERIC_STATS
       local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: stream_processor_events_fleet_histogram
       id: 3
       report_type: HOURLY_VALUE_HISTOGRAMS
@@ -399,21 +364,14 @@ metric_definitions:
           num_buckets: 48
           initial_step: 1
           step_multiplier_float: 2.0
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: stream_processor_events_fleet_stats
       id: 4
       report_type: HOURLY_VALUE_NUMERIC_STATS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     # This report is not supported in Cobalt 1.1, as it uses component strings
     # - report_name: stream_processor_events_component_occurrence_count
     #   id: 5
     #   report_type: EVENT_COMPONENT_OCCURRENCE_COUNT
     #   system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2024/03/05"
 
 ################################################################################
 # audio_thermal_state_duration
@@ -439,12 +397,6 @@ metric_definitions:
     - report_name: audio_thermal_state_duration_stats
       id: 1
       report_type: FLEETWIDE_MEANS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2024/03/05"
 
 ################################################################################
 # audio_thermal_state_transitions
@@ -470,12 +422,6 @@ metric_definitions:
     - report_name: audio_thermal_state_transitions_histograms
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2024/03/05"
 
 # Deleted metric IDs that must not be reused.
 deleted_metric_ids: [1,2,3,4,5,6,7,8,9,10,11,12]

@@ -6,6 +6,26 @@
 # Cobalt Project: software_delivery
 ################################################################################
 
+project_defaults:
+  expiration_date: "2025/09/20"
+  system_profile_preset: default_system_profile
+  de_identified_only_config:
+    de_identification_only_project: true
+    max_release_stage: GA
+
+system_profile_presets:
+  default_system_profile:
+    system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+
+aggregation_presets:
+  daily_unique_device_histograms:
+    report_type: UNIQUE_DEVICE_HISTOGRAMS
+    system_profile_selection: REPORT_ALL
+    local_aggregation_period: WINDOW_1_DAY
+  daily_unique_device_numeric_stats:
+    report_type: UNIQUE_DEVICE_NUMERIC_STATS
+    local_aggregation_period: WINDOW_1_DAY
+
 metric_definitions:
 
 ################################################################################
@@ -29,24 +49,16 @@ metric_definitions:
   reports:
     - report_name: ota_start_stats
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      aggregation_preset: daily_unique_device_numeric_stats
     - report_name: ota_start_hist
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: REPORT_ALL
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         linear:
           floor: 0
           num_buckets: 50
           step_size: 1
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2024/06/09"
 
 ################################################################################
@@ -87,24 +99,16 @@ metric_definitions:
   reports:
     - report_name: ota_result_attempts_stats
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      aggregation_preset: daily_unique_device_numeric_stats
     - report_name: ota_result_attempts_hist
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: REPORT_ALL
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         linear:
           floor: 0
           num_buckets: 50
           step_size: 1
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2024/06/09"
 
 
@@ -136,29 +140,21 @@ metric_definitions:
   reports:
     - report_name: ota_result_duration_stats
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
+      aggregation_preset: daily_unique_device_numeric_stats
       local_aggregation_procedure: SUM_PROCEDURE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: ota_result_duration_hist2
       id: 3
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: REPORT_ALL
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         exponential:
           floor: 0
           num_buckets: 30
           initial_step: 1000
           step_multiplier_float: 2.0
-      local_aggregation_period: WINDOW_1_DAY
       local_aggregation_procedure: MAX_PROCEDURE
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
 # Deleted report IDs that must not be reused.
   deleted_report_ids: [2]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2024/06/09"
 
 
@@ -232,24 +228,16 @@ metric_definitions:
   reports:
     - report_name: fetch_blob_stats
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      aggregation_preset: daily_unique_device_numeric_stats
     - report_name: fetch_blob_hist
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: REPORT_ALL
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         linear:
           floor: 0
           num_buckets: 50
           step_size: 1
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2024/06/09"
 
 ################################################################################
@@ -266,8 +254,7 @@ metric_definitions:
   reports:
     - report_name: pkg_resolver_startup_duration_hist2
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: REPORT_ALL
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         exponential:
           floor: 0
@@ -275,13 +262,9 @@ metric_definitions:
           initial_step: 1000
           step_multiplier_float: 2.0
       local_aggregation_procedure: MAX_PROCEDURE
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
 # Deleted report IDs that must not be reused.
   deleted_report_ids: [1]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2024/06/09"
 
 
@@ -305,24 +288,16 @@ metric_definitions:
   reports:
     - report_name: repository_manager_load_static_configs_stats
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      aggregation_preset: daily_unique_device_numeric_stats
     - report_name: repository_manager_load_static_configs_hist
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: REPORT_ALL
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         linear:
           floor: 0
           num_buckets: 30
           step_size: 1
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2024/06/09"
 
 ################################################################################
@@ -377,24 +352,16 @@ metric_definitions:
   reports:
     - report_name: create_tuf_client_stats
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      aggregation_preset: daily_unique_device_numeric_stats
     - report_name: create_tuf_client_hist
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: REPORT_ALL
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         linear:
           floor: 0
           num_buckets: 30
           step_size: 1
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2024/06/09"
 
 ################################################################################
@@ -413,24 +380,16 @@ metric_definitions:
   reports:
     - report_name: update_tuf_client_stats
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      aggregation_preset: daily_unique_device_numeric_stats
     - report_name: update_tuf_client_hist
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: REPORT_ALL
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         linear:
           floor: 0
           num_buckets: 50
           step_size: 1
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2024/06/09"
 
 ################################################################################
@@ -462,24 +421,16 @@ metric_definitions:
   reports:
     - report_name: stats
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      aggregation_preset: daily_unique_device_numeric_stats
     - report_name: hist
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: REPORT_ALL
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         linear:
           floor: 0
           num_buckets: 100
           step_size: 1
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2024/06/09"
 
 ################################################################################
@@ -506,15 +457,11 @@ metric_definitions:
   reports:
     - report_name: resolve_duration_stats
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
+      aggregation_preset: daily_unique_device_numeric_stats
       local_aggregation_procedure: MAX_PROCEDURE
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: resolve_duration_hist2
       id: 3
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: REPORT_ALL
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         exponential:
           floor: 0
@@ -522,13 +469,9 @@ metric_definitions:
           initial_step: 1000
           step_multiplier_float: 2.0
       local_aggregation_procedure: MAX_PROCEDURE
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
 # Deleted report IDs that must not be reused.
   deleted_report_ids: [2]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2024/06/09"
 
 ################################################################################
@@ -550,24 +493,16 @@ metric_definitions:
   reports:
     - report_name: pkg_cache_open_stats
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      aggregation_preset: daily_unique_device_numeric_stats
     - report_name: pkg_cache_open_hist
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: REPORT_ALL
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         linear:
           floor: 0
           num_buckets: 1000
           step_size: 1
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2024/06/09"
 
 ################################################################################
@@ -596,25 +531,17 @@ metric_definitions:
   reports:
     - report_name: merkle_for_url_stats
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      aggregation_preset: daily_unique_device_numeric_stats
     - report_name: merkle_for_url_hist
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: REPORT_ALL
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         linear:
           floor: 0
           num_buckets: 1000
           step_size: 1
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
 
   meta_data:
-    max_release_stage: GA
     expiration_date: "2024/06/09"
 
 ################################################################################
@@ -634,24 +561,16 @@ metric_definitions:
   reports:
     - report_name: update_channel_control_set_target_count
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      aggregation_preset: daily_unique_device_numeric_stats
     - report_name: update_channel_control_set_target_histogram
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: REPORT_ALL
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         linear:
           floor: 0
           num_buckets: 100
           step_size: 1
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2024/06/09"
 
 ################################################################################
@@ -671,24 +590,16 @@ metric_definitions:
   reports:
     - report_name: update_manager_connection_count
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      aggregation_preset: daily_unique_device_numeric_stats
     - report_name: update_manager_connection_histogram
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: REPORT_ALL
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         linear:
           floor: 0
           num_buckets: 100
           step_size: 1
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2024/06/09"
 
 ################################################################################
@@ -712,24 +623,16 @@ metric_definitions:
   reports:
     - report_name: update_manager_check_now_count
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      aggregation_preset: daily_unique_device_numeric_stats
     - report_name: update_manager_check_now_histogram
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: REPORT_ALL
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         linear:
           floor: 0
           num_buckets: 100
           step_size: 1
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2024/06/09"
 
 #####################################################################
@@ -768,8 +671,7 @@ metric_definitions:
     #####################################################################
     - report_name: ota_verification_duration_histogram2
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: REPORT_ALL
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         exponential:
           floor: 0
@@ -777,13 +679,9 @@ metric_definitions:
           initial_step: 10000
           step_multiplier_float: 2.0
       local_aggregation_procedure: MAX_PROCEDURE
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
 # Deleted report IDs that must not be reused.
   deleted_report_ids: [1]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2024/06/09"
 #####################################################################
 # OTA Verification Failure
@@ -821,18 +719,13 @@ metric_definitions:
     #####################################################################
     - report_name: per_device_linear_histogram
       id: 1
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: REPORT_ALL
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         linear:
           floor: 0
           num_buckets: 10
           step_size: 1
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2024/06/09"
 ################################################################################
 # fuchsia.pkg.Cup.Write
@@ -856,24 +749,16 @@ metric_definitions:
   reports:
     - report_name: stats
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      aggregation_preset: daily_unique_device_numeric_stats
     - report_name: hist
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: REPORT_ALL
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         linear:
           floor: 0
           num_buckets: 10
           step_size: 1
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2023/07/28"
 
 ################################################################################
@@ -896,24 +781,16 @@ metric_definitions:
   reports:
     - report_name: stats
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      aggregation_preset: daily_unique_device_numeric_stats
     - report_name: hist
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: REPORT_ALL
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         linear:
           floor: 0
           num_buckets: 20
           step_size: 1
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2023/07/28"
 
 ################################################################################
@@ -944,24 +821,16 @@ metric_definitions:
   reports:
     - report_name: stats
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+      aggregation_preset: daily_unique_device_numeric_stats
     - report_name: hist
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: REPORT_ALL
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         linear:
           floor: 0
           num_buckets: 20
           step_size: 1
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2023/07/28"
 
 #####################################################################
@@ -996,15 +865,11 @@ metric_definitions:
   reports:
     - report_name: stats
       id: 1
-      report_type: UNIQUE_DEVICE_NUMERIC_STATS
+      aggregation_preset: daily_unique_device_numeric_stats
       local_aggregation_procedure: MAX_PROCEDURE
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: hist
       id: 2
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: REPORT_ALL
+      aggregation_preset: daily_unique_device_histograms
       int_buckets:
         # [0, 7]
         linear:
@@ -1012,12 +877,6 @@ metric_definitions:
           num_buckets: 8
           step_size: 1
       local_aggregation_procedure: MAX_PROCEDURE
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2025/09/20"
 
 
 # Deleted metric IDs that must not be reused.
