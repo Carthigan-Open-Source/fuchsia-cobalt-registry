@@ -6,6 +6,17 @@
 # Cobalt Project: input_pipeline
 ################################################################################
 
+project_defaults:
+  expiration_date: "2027/12/01"
+  system_profile_preset: default_system_profile
+  de_identified_only_config:
+    de_identification_only_project: true
+    max_release_stage: GA
+
+system_profile_presets:
+  default_system_profile:
+    system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+
 metric_definitions:
 
 #####################################################################
@@ -87,16 +98,9 @@ metric_definitions:
     - report_name: error_counts
       id: 1
       report_type: FLEETWIDE_OCCURRENCE_COUNTS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
     - report_name: unique_device_daily_error_counts
       id: 2
       report_type: UNIQUE_DEVICE_COUNTS
       local_aggregation_procedure: AT_LEAST_ONCE
       local_aggregation_period: WINDOW_1_DAY
       system_profile_selection: SELECT_LAST
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"

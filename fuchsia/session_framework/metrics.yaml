@@ -6,6 +6,16 @@
 # Cobalt Project: session_framework
 #########################################################################################
 
+project_defaults:
+  system_profile_preset: default_system_profile
+  de_identified_only_config:
+    de_identification_only_project: true
+    max_release_stage: GA
+
+system_profile_presets:
+  default_system_profile:
+    system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+
 metric_definitions:
 
 #########################################################################################
@@ -37,10 +47,7 @@ metric_definitions:
     - report_name: session_launch_time_stats
       id: 1
       report_type: FLEETWIDE_MEANS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2022/01/07"
 
 # Deleted metric IDs that must not be reused.

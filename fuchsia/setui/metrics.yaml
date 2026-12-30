@@ -6,6 +6,17 @@
 # Cobalt Project: setui
 ################################################################################
 
+project_defaults:
+  expiration_date: "2027/10/01"
+  system_profile_preset: default_system_profile
+  de_identified_only_config:
+    de_identification_only_project: true
+    max_release_stage: GA
+
+system_profile_presets:
+  default_system_profile:
+    system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+
 metric_definitions:
 
 #####################################################################
@@ -62,11 +73,6 @@ metric_definitions:
           floor: 1
           num_buckets: 10 # past 10 failures a day, it will just be the overflow bucket.
           step_size: 1
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/10/01"
 
 #####################################################################
 # request_responses
@@ -127,11 +133,6 @@ metric_definitions:
           num_buckets: 10
           # The power to which the step increases by.
           step_multiplier_float: 2.0
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/10/01"
 ######################################################################
 # active_listeners
 #
@@ -156,13 +157,8 @@ metric_definitions:
     - report_name: max_listeners_day
       id: 1
       report_type: UNIQUE_DEVICE_NUMERIC_STATS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
       local_aggregation_procedure: MAX_PROCEDURE
       local_aggregation_period: WINDOW_1_DAY
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/10/01"
 #####################################################################
 # api_usage_counts
 #
@@ -194,7 +190,6 @@ metric_definitions:
       report_type: UNIQUE_DEVICE_HISTOGRAMS
       system_profile_selection: REPORT_ALL
       local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
       int_buckets:
         exponential:
           floor: 0
@@ -203,10 +198,6 @@ metric_definitions:
           num_buckets: 14
           # The power to which the step increases by.
           step_multiplier_float: 2.0
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/10/01"
 
 # Deleted metric IDs that must not be reused.
 deleted_metric_ids: [4,5,6,7,8,9]

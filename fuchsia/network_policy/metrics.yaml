@@ -126,6 +126,10 @@ metric_definitions:
         report_type: UNIQUE_DEVICE_HISTOGRAMS
         system_profile_selection: SELECT_LAST
         local_aggregation_period: WINDOW_1_DAY
+    - report_name: fleetwide_occurrence_counts
+      id: 102
+      <<: &occurrence_metric_template__report_fleetwide_occurrence_counts
+        report_type: FLEETWIDE_OCCURRENCE_COUNTS
 
 
 ##################
@@ -313,3 +317,229 @@ metric_definitions:
     - report_name: fleetwide_histograms_hourly_buckets
       id: 103
       <<: *duration_metric_template__report_fleetwide_histograms_hourly_buckets
+
+###############################################################################
+# Sampler -> Cobalt metrics (IDs 200-203)
+###############################################################################
+
+###############################################################################
+# netpol_network_transitions
+#
+# Tracks default-network transitions (same-transport roams, delegated
+# cross-transport switches, default drops) and concurrent delegated
+# FullConnectivity events. Exported via Sampler from netcfg Inspect.
+###############################################################################
+- id: 200
+  metric_name: netpol_network_transitions
+  metric_type: OCCURRENCE
+  metric_semantics: [NETWORK_COMMUNICATION]
+  metric_dimensions:
+    - dimension: transition_type
+      event_codes:
+        0: SameTransport
+        1: CrossTransport
+        2: DefaultLost
+        3: ConcurrentFullConnectivity
+  reports:
+    - id: 1
+      report_name: fleetwide_occurrence_counts
+      <<: *occurrence_metric_template__report_fleetwide_occurrence_counts
+    - id: 2
+      report_name: device_daily_sum_histograms
+      <<: *occurrence_metric_template__report_device_daily_sum_histograms
+      int_buckets: &netpol_daily_sum_exp_buckets
+        exponential:
+          floor: 1
+          num_buckets: 12
+          initial_step: 1
+          step_multiplier_float: 2.0
+
+###############################################################################
+# netpol_delegated_registry_errors
+#
+# Contract alarm for delegated network registry errors in netcfg. Exported via
+# Sampler from netcfg Inspect.
+###############################################################################
+- id: 201
+  metric_name: netpol_delegated_registry_errors
+  metric_type: OCCURRENCE
+  metric_semantics: [NETWORK_COMMUNICATION]
+  metric_dimensions:
+    - dimension: operation
+      event_codes:
+        0: Add
+        1: Update
+        2: Remove
+        3: SetDefault
+  reports:
+    - id: 1
+      report_name: fleetwide_occurrence_counts
+      <<: *occurrence_metric_template__report_fleetwide_occurrence_counts
+    - id: 2
+      report_name: device_daily_sum_histograms
+      <<: *occurrence_metric_template__report_device_daily_sum_histograms
+      int_buckets: *netpol_daily_sum_exp_buckets
+
+###############################################################################
+# netpol_connector_lookups
+#
+# Measures PrivilegedNetworkLookup hit/miss rates in netcfg. Exported via
+# Sampler from netcfg Inspect.
+###############################################################################
+- id: 202
+  metric_name: netpol_connector_lookups
+  metric_type: OCCURRENCE
+  metric_semantics: [NETWORK_COMMUNICATION, USAGE_COUNTING]
+  metric_dimensions:
+    - dimension: outcome
+      event_codes:
+        0: Hit
+        1: Miss
+  reports:
+    - id: 1
+      report_name: fleetwide_occurrence_counts
+      <<: *occurrence_metric_template__report_fleetwide_occurrence_counts
+    - id: 2
+      report_name: device_daily_sum_histograms
+      <<: *occurrence_metric_template__report_device_daily_sum_histograms
+      int_buckets: *netpol_daily_sum_exp_buckets
+
+###############################################################################
+# netpol_bound_socket_creations
+#
+# Tracks SocketProviderConnector bound socket creations and NOT_FOUND
+# stale-token rejections. Exported via Sampler from socket-proxy Inspect.
+###############################################################################
+- id: 203
+  metric_name: netpol_bound_socket_creations
+  metric_type: OCCURRENCE
+  metric_semantics: [NETWORK_COMMUNICATION, USAGE_COUNTING]
+  metric_dimensions:
+    - dimension: outcome
+      event_codes:
+        0: Created
+        1: InvalidToken
+  reports:
+    - id: 1
+      report_name: fleetwide_occurrence_counts
+      <<: *occurrence_metric_template__report_fleetwide_occurrence_counts
+    - id: 2
+      report_name: device_daily_sum_histograms
+      <<: *occurrence_metric_template__report_device_daily_sum_histograms
+      int_buckets: *netpol_daily_sum_exp_buckets
+
+###############################################################################
+# Direct Cobalt metrics from netcfg (IDs 204-206)
+###############################################################################
+
+###############################################################################
+# netpol_registered_network_count
+#
+# Number of registered networks in netcfg logged periodically by transport and
+# connectivity filter (All vs FullConnectivity). Logging transport=All on each
+# tick provides the active-device denominator, while per-transport and
+# FullConnectivity slices show fleet transport mix and concurrent availability.
+###############################################################################
+- id: 204
+  metric_name: netpol_registered_network_count
+  metric_type: INTEGER
+  metric_units_other: "networks"
+  metric_semantics: [NETWORK_COMMUNICATION, USAGE_COUNTING]
+  metric_dimensions:
+    - dimension: transport
+      event_codes:
+        0: All
+        1: Wifi
+        2: Cellular
+        3: Ethernet
+        4: Bluetooth
+        5: Unknown
+    - dimension: connectivity_filter
+      event_codes:
+        0: All
+        1: FullConnectivity
+  reports:
+    - id: 1
+      report_name: fleetwide_histograms
+      report_type: FLEETWIDE_HISTOGRAMS
+      int_buckets:
+        linear:
+          floor: 0
+          num_buckets: 16
+          step_size: 1
+    - id: 2
+      report_name: device_daily_max_histograms
+      report_type: UNIQUE_DEVICE_HISTOGRAMS
+      system_profile_selection: SELECT_LAST
+      local_aggregation_period: WINDOW_1_DAY
+      local_aggregation_procedure: MAX_PROCEDURE
+      int_buckets:
+        linear:
+          floor: 0
+          num_buckets: 16
+          step_size: 1
+
+###############################################################################
+# default_network_transport_transitions
+#
+# Logs directional default-network transport transitions (from_transport ->
+# to_transport) directly from netcfg to Cobalt.
+###############################################################################
+- id: 205
+  metric_name: default_network_transport_transitions
+  metric_type: OCCURRENCE
+  metric_semantics: [NETWORK_COMMUNICATION]
+  metric_dimensions:
+    - dimension: from_transport
+      event_codes:
+        0: None
+        1: Wifi
+        2: Cellular
+        3: Ethernet
+        4: Bluetooth
+        5: Unknown
+    - dimension: to_transport
+      event_codes:
+        0: None
+        1: Wifi
+        2: Cellular
+        3: Ethernet
+        4: Bluetooth
+        5: Unknown
+  reports:
+    - id: 1
+      report_name: fleetwide_occurrence_counts
+      <<: *occurrence_metric_template__report_fleetwide_occurrence_counts
+    - id: 2
+      report_name: device_daily_sum_histograms
+      <<: *occurrence_metric_template__report_device_daily_sum_histograms
+      int_buckets: *netpol_daily_sum_exp_buckets
+
+###############################################################################
+# default_network_state_duration
+#
+# Logs incremental elapsed awake monotonic microseconds spent in each
+# default-network transport (including None when offline). netcfg flushes the
+# delta since the previous flush on every default-network transition and on a
+# 5-minute periodic timer (resetting the reference timestamp on each flush).
+# Cobalt aggregates flushes locally per hour via SUM_PROCEDURE, so `sum`
+# captures 100% of total awake time per transport while `mean` and percentiles
+# reflect per-device-hour duration independent of the flush interval.
+###############################################################################
+- id: 206
+  metric_name: default_network_state_duration
+  <<: *duration_metric_template__metric_portion
+  metric_dimensions:
+    - dimension: transport
+      event_codes:
+        0: None
+        1: Wifi
+        2: Cellular
+        3: Ethernet
+        4: Bluetooth
+        5: Unknown
+  reports:
+    - id: 1
+      report_name: fleetwide_hourly_local_sum
+      report_type: HOURLY_VALUE_NUMERIC_STATS
+      local_aggregation_procedure: SUM_PROCEDURE

@@ -2,6 +2,17 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+project_defaults:
+  expiration_date: "2026/05/28"
+  system_profile_preset: default_system_profile
+  de_identified_only_config:
+    de_identification_only_project: true
+    max_release_stage: GA
+
+system_profile_presets:
+  default_system_profile:
+    system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+
 metric_definitions:
 
 ################################################################################
@@ -45,10 +56,7 @@ metric_definitions:
       report_name: fleetwide_histogram
       report_type: FLEETWIDE_HISTOGRAMS
       event_vector_buffer_max: 500
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2025/11/01"
 
 #####################################################################
@@ -73,10 +81,7 @@ metric_definitions:
       report_name: fleetwide_crashes
       report_type: HOURLY_VALUE_NUMERIC_STATS
       event_vector_buffer_max: 500
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2025/11/01"
 
 #####################################################################
@@ -110,10 +115,7 @@ metric_definitions:
       report_name: fleetwide_histogram
       report_type: FLEETWIDE_HISTOGRAMS
       event_vector_buffer_max: 500
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2025/11/01"
 
 #####################################################################
@@ -147,10 +149,7 @@ metric_definitions:
       report_name: fleetwide_histogram
       report_type: FLEETWIDE_HISTOGRAMS
       event_vector_buffer_max: 500
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
   meta_data:
-    max_release_stage: GA
     expiration_date: "2025/11/01"
 
 #####################################################################
@@ -180,10 +179,5 @@ metric_definitions:
       report_type: HOURLY_VALUE_NUMERIC_STATS
       local_aggregation_procedure: MAX_PROCEDURE
       event_vector_buffer_max: 500
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2026/05/28"
 
 deleted_metric_ids: [3,4]

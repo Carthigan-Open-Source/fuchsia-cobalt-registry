@@ -6,6 +6,23 @@
 # Cobalt Project: usb
 ################################################################################
 
+project_defaults:
+  expiration_date: "2026/01/03"
+  system_profile_preset: default_system_profile
+  de_identified_only_config:
+    de_identification_only_project: true
+    max_release_stage: GA
+
+system_profile_presets:
+  default_system_profile:
+    system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+
+aggregation_presets:
+  daily_report_all_unique_device_histograms:
+    report_type: UNIQUE_DEVICE_HISTOGRAMS
+    system_profile_selection: REPORT_ALL
+    local_aggregation_period: WINDOW_1_DAY
+
 metric_definitions:
 
 ################################################################################
@@ -25,10 +42,7 @@ metric_definitions:
   reports:
     - report_name: occurences_per_device
       id: 1
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: REPORT_ALL
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
+      aggregation_preset: daily_report_all_unique_device_histograms
       # (-inf, 0) [0, 1) [1, 2) [2, 4) [4, 8) [8, 16) [16, 32) [32, 64)
       # [64, 128) [128, 256) [256, inf)
       int_buckets: &usb_event_buckets
@@ -37,10 +51,6 @@ metric_definitions:
           num_buckets: 9
           initial_step: 1
           step_multiplier_float: 2.0
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2026/01/03"
 
 #####################################################################
 # erratic_errors
@@ -55,15 +65,8 @@ metric_definitions:
   reports:
     - report_name: occurences_per_device
       id: 1
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: REPORT_ALL
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
+      aggregation_preset: daily_report_all_unique_device_histograms
       int_buckets: *usb_event_buckets
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2026/01/03"
 
 #####################################################################
 # suspends
@@ -78,15 +81,8 @@ metric_definitions:
   reports:
     - report_name: occurences_per_device
       id: 1
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: REPORT_ALL
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
+      aggregation_preset: daily_report_all_unique_device_histograms
       int_buckets: *usb_event_buckets
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2026/01/03"
 
 #####################################################################
 # resets
@@ -101,12 +97,5 @@ metric_definitions:
   reports:
     - report_name: occurences_per_device
       id: 1
-      report_type: UNIQUE_DEVICE_HISTOGRAMS
-      system_profile_selection: REPORT_ALL
-      local_aggregation_period: WINDOW_1_DAY
-      privacy_mechanism: DE_IDENTIFICATION
+      aggregation_preset: daily_report_all_unique_device_histograms
       int_buckets: *usb_event_buckets
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2026/01/03"
