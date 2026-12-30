@@ -2,6 +2,17 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+project_defaults:
+  expiration_date: "2027/12/01"
+  system_profile_preset: default_system_profile
+  de_identified_only_config:
+    de_identification_only_project: true
+    max_release_stage: GA
+
+system_profile_presets:
+  default_system_profile:
+    system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
+
 metric_definitions:
 
 #####################################################################
@@ -36,11 +47,6 @@ metric_definitions:
     - report_name: scenic_latch_to_actual_presentation_histogram
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 #####################################################################
 # Records the scenic frame rendering time for all recorded frames (
@@ -68,11 +74,6 @@ metric_definitions:
     - report_name: scenic_render_time_histogram
       id: 1
       report_type: FLEETWIDE_HISTOGRAMS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 #####################################################################
 # Records the occurrence of rare events.  The expected frequencies vary
@@ -94,10 +95,5 @@ metric_definitions:
     - report_name: scenic_rare_event_counts
       id: 1
       report_type: FLEETWIDE_OCCURRENCE_COUNTS
-      privacy_mechanism: DE_IDENTIFICATION
-      system_profile_field: [BOARD_NAME, PRODUCT_NAME, CHANNEL, SYSTEM_VERSION]
-  meta_data:
-    max_release_stage: GA
-    expiration_date: "2027/12/01"
 
 deleted_metric_ids: [1, 2, 3]
